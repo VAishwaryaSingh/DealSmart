@@ -2,6 +2,8 @@
 
 **Live demo (read-only):** https://vaishwaryasingh.github.io/DealSmart/
 
+**Try it with your own files:** https://dealsmart-sx5j.onrender.com (free hosting, so the first visit can take about a minute; do not upload confidential data)
+
 A portfolio project showing financial due diligence workflows. All sample company data is synthetic.
 
 ## What is built
