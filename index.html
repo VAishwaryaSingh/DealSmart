@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal Room — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Deal Room</h1>
+    <p class="page-subtitle">Every target company you're working, one card each.</p>
+  </div>
+</div>
+
+<div class="deal-grid">
+  <div class="new-deal-card write-only" id="new-deal-trigger">+ New Deal</div>
+  
+  <div class="deal-card card" style="position:relative;">
+    <button class="btn btn-ghost delete-deal-btn write-only" data-deal-id="1" title="Delete deal"
+            style="position:absolute; top:8px; right:8px; padding:2px 8px;">&times;</button>
+    <a href="deals-1.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:10px;">
+      <div class="deal-name">Project Alder (synthetic demo)</div>
+      <div class="deal-industry">IT services</div>
+      <div class="deal-meta">
+        
+        
+          <span class="pill pill-forest">FDD Complete</span>
+        
+      </div>
+    </a>
+  </div>
+  
+</div>
+
+<div class="modal-overlay hidden" id="new-deal-modal">
+  <div class="modal">
+    <h2>New Deal</h2>
+    <div class="field">
+      <label for="deal-name">Target company name</label>
+      <input id="deal-name" type="text" placeholder="e.g. Northgate Manufacturing">
+    </div>
+    <div class="field">
+      <label for="deal-industry">Industry</label>
+      <input id="deal-industry" type="text" placeholder="e.g. Industrial Services">
+    </div>
+    <div class="field">
+      <label for="deal-description">Notes (optional)</label>
+      <textarea id="deal-description" rows="2"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="new-deal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="new-deal-submit">Create Deal</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  
+<script src="static/js/deal_room.js"></script>
+
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

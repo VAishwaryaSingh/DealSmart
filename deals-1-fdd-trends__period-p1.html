@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+<div class="stack">
+  <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+  <div class="subnav">
+    
+    <a class="" href="deals-1-fdd__period-p1.html">EBITDA statement</a>
+    
+    <a class="" href="deals-1-fdd-reconciliation__period-p1.html">Reconciliation</a>
+    
+    <a class="on" href="deals-1-fdd-trends__period-p1.html">Trends &amp; bridge</a>
+    
+    <a class="" href="deals-1-fdd-flags__period-p1.html">Red flags</a>
+    
+    <a class="" href="deals-1-fdd-industry__period-p1.html">Industry measures</a>
+    
+    <a class="" href="deals-1-fdd-charts__period-p1.html">Revenue deep-dive</a>
+    
+  </div>
+  
+  <form method="get" data-page="deals-1-fdd-trends" action="#">
+    
+    
+    
+    
+    
+    
+    
+    <label for="period"><strong>Period</strong></label>
+    <select id="period" name="period" class="filter" onchange="go(this.form)">
+      <option value="p0" >LTM to Jun 2025</option><option value="p1" selected>12 months to Jun 2024</option><option value="all" >All 24 months</option>
+    </select>
+    <noscript><button type="submit">Apply</button></noscript>
+  </form>
+  
+</div>
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">EBITDA bridge: 12 months to Jun 2024</h3>
+    <div style="height:340px;"><canvas id="bridge"></canvas></div>
+  </div>
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly revenue, adjusted EBITDA and gross margin</h3>
+    <p class="page-subtitle">All months in the ledger. Manual adjustments carry no date, so they are not in this chart.</p>
+    <div style="height:340px;"><canvas id="trend"></canvas></div>
+  </div>
+</div>
+<script>window.__TRENDS__ = {"bridge": [{"color": "#24262B", "from": 0, "label": "Reported EBITDA", "to": 1068265.5599999998}, {"color": "#7B4FA0", "from": 1068265.5599999998, "label": "Non-recurring items", "to": 1115265.5599999998}, {"color": "#1F6F8B", "from": 1115265.5599999998, "label": "Owner \u0026 related party", "to": 1160265.5599999998}, {"color": "#C77D12", "from": 1160265.5599999998, "label": "Cut-off \u0026 accounting", "to": 1133265.5599999998}, {"color": "#3558B0", "from": 1133265.5599999998, "label": "Non-operating items", "to": 1001965.5599999998}, {"color": "#B8863B", "from": 0, "label": "Adjusted EBITDA", "to": 1001965.5599999998}], "monthly": [{"ebitda": 71123.04, "gross_margin": 78.3, "month": "2023-07", "revenue": 176764.94}, {"ebitda": 82037.7, "gross_margin": 77.6, "month": "2023-08", "revenue": 191567.98}, {"ebitda": 92578.81, "gross_margin": 79.6, "month": "2023-09", "revenue": 200173.93}, {"ebitda": 87649.2, "gross_margin": 79.1, "month": "2023-10", "revenue": 199083.41}, {"ebitda": 87839.4, "gross_margin": 79.7, "month": "2023-11", "revenue": 199189.23}, {"ebitda": 107152.74, "gross_margin": 80.9, "month": "2023-12", "revenue": 211019.09}, {"ebitda": 80833.81, "gross_margin": 77.1, "month": "2024-01", "revenue": 188214.64}, {"ebitda": 27814.83, "gross_margin": 74.4, "month": "2024-02", "revenue": 170534.07}, {"ebitda": 88994.78, "gross_margin": 79.7, "month": "2024-03", "revenue": 200153.71}, {"ebitda": 83764.83, "gross_margin": 78.3, "month": "2024-04", "revenue": 192150.44}, {"ebitda": 100433.38, "gross_margin": 79.7, "month": "2024-05", "revenue": 208288.91}, {"ebitda": 91743.04, "gross_margin": 79.2, "month": "2024-06", "revenue": 200226.15}, {"ebitda": 87876.69, "gross_margin": 79.7, "month": "2024-07", "revenue": 198233.77}, {"ebitda": 116056.95, "gross_margin": 81.2, "month": "2024-08", "revenue": 228666.61}, {"ebitda": 109429.43, "gross_margin": 81.1, "month": "2024-09", "revenue": 214141.76}, {"ebitda": 81281.38, "gross_margin": 78.7, "month": "2024-10", "revenue": 189812.21}, {"ebitda": 69221.4, "gross_margin": 77.2, "month": "2024-11", "revenue": 178904.23}, {"ebitda": 119012.08, "gross_margin": 83.2, "month": "2024-12", "revenue": 226402.33}, {"ebitda": 86642.92, "gross_margin": 80.0, "month": "2025-01", "revenue": 194681.53}, {"ebitda": 98781.54, "gross_margin": 79.8, "month": "2025-02", "revenue": 207151.32}, {"ebitda": 110337.84, "gross_margin": 81.2, "month": "2025-03", "revenue": 218239.13}, {"ebitda": 103961.77, "gross_margin": 79.9, "month": "2025-04", "revenue": 217233.15}, {"ebitda": 108020.27, "gross_margin": 81.9, "month": "2025-05", "revenue": 213949.64}, {"ebitda": 82513.48, "gross_margin": 78.6, "month": "2025-06", "revenue": 190304.16}]};</script>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  <script src="static/js/fdd_trends.js"></script>
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

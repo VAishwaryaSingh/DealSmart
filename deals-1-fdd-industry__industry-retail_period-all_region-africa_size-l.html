@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+<div class="stack">
+  <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+  <div class="subnav">
+    
+    <a class="" href="deals-1-fdd__period-all.html">EBITDA statement</a>
+    
+    <a class="" href="deals-1-fdd-reconciliation__period-all.html">Reconciliation</a>
+    
+    <a class="" href="deals-1-fdd-trends__period-all.html">Trends &amp; bridge</a>
+    
+    <a class="" href="deals-1-fdd-flags__period-all.html">Red flags</a>
+    
+    <a class="on" href="deals-1-fdd-industry__period-all.html">Industry measures</a>
+    
+    <a class="" href="deals-1-fdd-charts__period-all.html">Revenue deep-dive</a>
+    
+  </div>
+  
+  <form method="get" data-page="deals-1-fdd-industry" action="#">
+    
+    <input type="hidden" name="industry" value="retail">
+    
+    <input type="hidden" name="size" value="l">
+    
+    <input type="hidden" name="region" value="africa">
+    
+    <label for="period"><strong>Period</strong></label>
+    <select id="period" name="period" class="filter" onchange="go(this.form)">
+      <option value="p0" >LTM to Jun 2025</option><option value="p1" >12 months to Jun 2024</option><option value="all" selected>All 24 months</option>
+    </select>
+    <noscript><button type="submit">Apply</button></noscript>
+  </form>
+  
+</div>
+  <div class="card card-pad">
+    <div class="subnav">
+      
+      <a class="" href="deals-1-fdd-industry__period-all_region-africa_size-l.html">Professional / IT services</a>
+      
+      <a class="" href="deals-1-fdd-industry__industry-saas_period-all_region-africa_size-l.html">Software (SaaS)</a>
+      
+      <a class="" href="deals-1-fdd-industry__industry-manufacturing_period-all_region-africa_size-l.html">Manufacturing</a>
+      
+      <a class="on" href="deals-1-fdd-industry__industry-retail_period-all_region-africa_size-l.html">Retail / consumer</a>
+      
+      <a class="" href="deals-1-fdd-industry__industry-healthcare_period-all_region-africa_size-l.html">Healthcare</a>
+      
+    </div>
+    <form method="get" data-page="deals-1-fdd-industry" action="#" style="margin-top:14px;">
+      <input type="hidden" name="period" value="all">
+      <input type="hidden" name="industry" value="retail">
+      <label for="size"><strong>Revenue size band</strong></label>
+      <select id="size" name="size" onchange="go(this.form)">
+        <option value="s" >Under £5M (this company)</option><option value="m" >£5M – £20M</option><option value="l" selected>£20M – £50M</option><option value="xl" >Over £50M</option>
+      </select>
+      <label for="region" style="margin-left:18px;"><strong>Region</strong></label>
+      <select id="region" name="region" onchange="go(this.form)">
+        <option value="global" >Global</option><option value="europe" >Europe</option><option value="uk" >Europe – United Kingdom</option><option value="north_america" >North America</option><option value="us" >North America – United States</option><option value="south_america" >South America</option><option value="asia" >Asia</option><option value="africa" selected>Africa</option><option value="oceania" >Oceania</option>
+      </select>
+      <noscript><button type="submit">Apply</button></noscript>
+    </form>
+    
+    <p class="page-subtitle">You are comparing against a different size band from this company's own (Under £5M).</p>
+  </div>
+
+  <div class="card card-pad">
+    <strong>What the region changes:</strong> the public-company average margins.
+    The benchmark ranges and the green / red results do <strong>not</strong> change by region.
+    <div class="page-subtitle">No published figures for Africa in the sources used.</div>
+  </div>
+
+  
+  
+  <div class="card card-pad" style="background: var(--amber-tint); border-color: var(--amber-flag);">
+    <strong>8 of 8 ranges on this page are illustrative placeholders, not published benchmarks.</strong>
+    Their green and red results are indicative only, shown dashed and in italics. Replace them with a sourced benchmark before using this in a deal.
+  </div>
+  
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Retail / consumer, £20M – £50M: All 24 months</h3>
+    <p class="page-subtitle">
+      <span class="pos"><strong>4 good</strong></span> &middot;
+      <span class="neg"><strong>0 lacking</strong></span> &middot;
+      4 not compared
+    </p>
+    <table class="data-table bench">
+      <thead><tr><th>Measure</th><th>Industry benchmark</th><th class="amount">This company</th><th>Position</th><th>Comment</th></tr></thead>
+      <tbody>
+        <tr class="indicative">
+          <td>Gross margin</td>
+          <td><span class="mono">28% to 40%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">79.5%</td>
+          <td><span class="pill pill-forest">Above range (indicative)</span></td>
+          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Adjusted EBITDA margin</td>
+          <td><span class="mono">6% to 11%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">45.2%</td>
+          <td><span class="pill pill-forest">Above range (indicative)</span></td>
+          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Revenue growth</td>
+          <td><span class="mono">2% to 8%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">Needs a full 12 months before this period</td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Rent % of revenue</td>
+          <td><span class="mono">5% to 8%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">4.9%</td>
+          <td><span class="pill pill-forest">Below range (indicative)</span></td>
+          <td class="tone-good">Better than the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Rent Expense</div></td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Marketing % of revenue</td>
+          <td><span class="mono">2% to 5%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">2.1%</td>
+          <td><span class="pill pill-forest">Within range (indicative)</span></td>
+          <td class="tone-good">In line with the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Marketing and Advertising</div></td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Same-store sales growth</td>
+          <td><span class="mono">1% to 4%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">Needs revenue tagged by store</td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Inventory turns</td>
+          <td><span class="mono">4x to 8x</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">Needs monthly balance sheets</td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Shrinkage % of sales</td>
+          <td><span class="mono">1% to 1.8%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">Needs stock count results</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="footnotes">
+      
+      
+    </div>
+  </div>
+
+  
+  
+</div>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+<div style="display:flex; flex-direction:column; gap:20px;" data-deal-id="1" id="dashboard-root">
+  <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+  <div class="subnav">
+    
+    <a class="" href="deals-1-fdd.html">EBITDA statement</a>
+    
+    <a class="" href="deals-1-fdd-reconciliation.html">Reconciliation</a>
+    
+    <a class="" href="deals-1-fdd-trends.html">Trends &amp; bridge</a>
+    
+    <a class="" href="deals-1-fdd-flags.html">Red flags</a>
+    
+    <a class="" href="deals-1-fdd-industry.html">Industry measures</a>
+    
+    <a class="on" href="deals-1-fdd-charts.html">Revenue deep-dive</a>
+    
+  </div>
+  
+  <form method="get" data-page="deals-1-fdd-charts" action="#">
+    
+    
+    
+    
+    
+    
+    
+    <label for="period"><strong>Period</strong></label>
+    <select id="period" name="period" class="filter" onchange="go(this.form)">
+      <option value="p0" selected>LTM to Jun 2025</option><option value="p1" >12 months to Jun 2024</option><option value="all" >All 24 months</option>
+    </select>
+    <noscript><button type="submit">Apply</button></noscript>
+  </form>
+  
+</div>
+
+  <div class="card card-pad" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">
+        Reported EBITDA (GL-derived): LTM to Jun 2025
+      </div>
+      <div class="mono" style="font-size:22px; font-weight:600;">£1,121,136</div>
+    </div>
+    <div style="font-size:22px; color:var(--rule);">&rarr;</div>
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Management-Adjusted</div>
+      <div class="mono" id="mgmt-adjusted-ebitda-value" style="font-size:22px; font-weight:600;">—</div>
+    </div>
+    <div style="font-size:22px; color:var(--rule);">&rarr;</div>
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color: var(--brass-hover);">Normalized EBITDA</div>
+      <div class="mono" id="normalized-ebitda-value" style="font-size:26px; font-weight:700; color:var(--brass-hover);">—</div>
+    </div>
+    <a class="btn btn-secondary" href="dealscout_databook.xlsx">Export Excel (all months)</a>
+    <a class="btn btn-ghost write-only" href="deals-1-fdd__reupload-1.html">Re-run with new GL</a>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">EBITDA Bridge: LTM to Jun 2025</h3>
+    <div style="height: 340px;"><canvas id="bridge-chart"></canvas></div>
+  </div>
+
+  <div class="card card-pad">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="font-family: var(--font-display); margin:0;">QofE Adjustment Schedule</h3>
+      <button class="btn btn-ghost write-only" id="add-manual-btn" >+ Add Management Adjustment</button>
+    </div>
+    <table class="data-table">
+      <thead><tr>
+        <th></th><th>Tier</th><th>Type</th><th>Description</th><th>Amount</th><th>Confidence</th><th>Rationale</th><th></th>
+      </tr></thead>
+      <tbody id="adjustments-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Revenue Quality: LTM to Jun 2025</h3>
+    
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+      <div>
+        <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
+          <strong>Top Customer Concentration</strong>
+          <span class="pill pill-amber">HHI 1099.4</span>
+        </div>
+        
+        <div style="height:220px;"><canvas id="concentration-chart"></canvas></div>
+      </div>
+      <div>
+        <strong>Customer Revenue Bridge</strong>
+        <p style="font-size:12px; color:var(--text-muted); margin: 2px 0 0;">LTM to Jun 2025 v 12 months to Jun 2024</p>
+        <div style="height:220px; margin-top:8px;"><canvas id="bridge-customer-chart"></canvas></div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: minmax(0, 1fr); gap:26px; margin-top:26px;">
+      <div>
+        <strong>Cohort Retention</strong>
+        <p style="font-size:12px; color:var(--text-muted); margin: 2px 0 0;">Tracked from the start of the ledger to the end of the selected period.</p>
+        <div id="cohort-table-wrap" style="overflow-x:auto; margin-top:8px;"></div>
+      </div>
+      <div>
+        <strong>Pricing vs. Volume Decomposition</strong>
+        <p style="font-size:12px; color:var(--text-muted); margin: 2px 0 8px;">Volume is proxied by transaction count (no unit/quantity column detected).</p>
+        <div style="height:260px;"><canvas id="price-volume-chart"></canvas></div>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="card card-pad" style="background: var(--brass-tint); border-color: var(--brass);">
+    <strong>How This Works</strong>
+    <p style="font-size: 13.5px; margin: 6px 0 0; color: var(--ink);">
+      LTM to Jun 2025 has 1 adjustment; the ledger has
+      1344 parsed rows. Local embeddings + an Isolation Forest score statistical
+      outliers. Adjustments are proposed by Claude when an API key is set, otherwise by keyword rules, and
+      management adjustments can be added by hand. Every adjustment above is a toggle.
+      <a href="methodology.html">Read the full methodology &rarr;</a>
+    </p>
+  </div>
+
+</div>
+
+<div class="modal-overlay hidden" id="manual-adj-modal">
+  <div class="modal">
+    <h2>Add Management Adjustment</h2>
+    <div class="field">
+      <label for="manual-label">Description</label>
+      <input id="manual-label" type="text" placeholder="e.g. Owner salary normalization">
+    </div>
+    <div class="field">
+      <label for="manual-amount">EBITDA Impact (£, negative to deduct)</label>
+      <input id="manual-amount" type="text" placeholder="e.g. 50000">
+    </div>
+    <div class="field">
+      <label for="manual-rationale">Rationale (optional)</label>
+      <textarea id="manual-rationale" rows="2"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="manual-adj-cancel">Cancel</button>
+      <button class="btn btn-primary" id="manual-adj-submit">Add</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__FDD_DATA__ = {
+  summary: {"hhi": 1099.4, "reported_ebitda": 1121135.75, "reported_ebitda_source": "gl_derived"},
+  adjustments: [{"account_name": "Salaries and Wages", "adjustment_type": "restructuring_one_time", "confidence": null, "created_at": "2026-12-07 22:43:10", "deal_id": 1, "group": "non_recurring", "id": 4, "impact_amount": 52000.0, "included": 1, "label": "Employee severance - department closure, one-time restructuring", "rationale": "Described as one-time, so removed from run-rate earnings.", "source": "rule", "tier": "diligence", "transaction_id": 782}],
+  concentration: [{"customer": "Meridian Industrial Group", "pct_of_total": 25.29, "rank": 1, "revenue": 626611.05}, {"customer": "Harbor Point Enterprises", "pct_of_total": 7.02, "rank": 2, "revenue": 173962.22}, {"customer": "Atlas Freight Solutions", "pct_of_total": 6.97, "rank": 3, "revenue": 172762.12}, {"customer": "Silverline Distribution", "pct_of_total": 6.9, "rank": 4, "revenue": 170904.38}, {"customer": "Union Manufacturing Co", "pct_of_total": 6.84, "rank": 5, "revenue": 169597.42}, {"customer": "Pinnacle Foodservice", "pct_of_total": 6.67, "rank": 6, "revenue": 165178.46}, {"customer": "Redwood Consulting", "pct_of_total": 6.56, "rank": 7, "revenue": 162572.9}, {"customer": "Northfield Logistics", "pct_of_total": 6.26, "rank": 8, "revenue": 155123.51}, {"customer": "Cascade Retail Partners", "pct_of_total": 5.9, "rank": 9, "revenue": 146299.47}, {"customer": "Vantage Business Services", "pct_of_total": 5.86, "rank": 10, "revenue": 145163.62}],
+  revenue_bridge: [{"amount": 46944.14, "category": "growth", "customer": "Meridian Industrial Group", "rank": 1}, {"amount": 14390.13, "category": "growth", "customer": "Harbor Point Enterprises", "rank": 2}, {"amount": 30136.73, "category": "growth", "customer": "Atlas Freight Solutions", "rank": 3}, {"amount": 8837.52, "category": "growth", "customer": "Silverline Distribution", "rank": 4}, {"amount": 42627.84, "category": "growth", "customer": "Union Manufacturing Co", "rank": 5}, {"amount": 22346.88, "category": "growth", "customer": "Pinnacle Foodservice", "rank": 6}, {"amount": 11670.7, "category": "growth", "customer": "Redwood Consulting", "rank": 7}, {"amount": 371.58, "category": "growth", "customer": "Northfield Logistics", "rank": 8}, {"amount": -4080.38, "category": "contraction", "customer": "Cascade Retail Partners", "rank": 9}, {"amount": 12178.03, "category": "growth", "customer": "Vantage Business Services", "rank": 10}, {"amount": -72069.83, "category": "contraction", "customer": "All Other Customers", "rank": 11}],
+  cohort_retention: [{"cohort_period": "2023-07", "period_offset": 0, "retention_pct": 100.0, "revenue_amount": 176764.94}, {"cohort_period": "2023-07", "period_offset": 1, "retention_pct": 123.6, "revenue_amount": 218567.98}, {"cohort_period": "2023-07", "period_offset": 2, "retention_pct": 113.2, "revenue_amount": 200173.93}, {"cohort_period": "2023-07", "period_offset": 3, "retention_pct": 112.6, "revenue_amount": 199083.41}, {"cohort_period": "2023-07", "period_offset": 4, "retention_pct": 112.7, "revenue_amount": 199189.23}, {"cohort_period": "2023-07", "period_offset": 5, "retention_pct": 119.4, "revenue_amount": 211019.09}, {"cohort_period": "2023-07", "period_offset": 6, "retention_pct": 106.5, "revenue_amount": 188214.64}, {"cohort_period": "2023-07", "period_offset": 7, "retention_pct": 96.5, "revenue_amount": 170534.07}, {"cohort_period": "2023-07", "period_offset": 8, "retention_pct": 113.2, "revenue_amount": 200153.71}, {"cohort_period": "2023-07", "period_offset": 9, "retention_pct": 108.7, "revenue_amount": 192150.44}, {"cohort_period": "2023-07", "period_offset": 10, "retention_pct": 117.8, "revenue_amount": 208288.91}, {"cohort_period": "2023-07", "period_offset": 11, "retention_pct": 113.3, "revenue_amount": 200226.15}, {"cohort_period": "2024-10", "period_offset": 0, "retention_pct": 100.0, "revenue_amount": 20945.39}, {"cohort_period": "2024-10", "period_offset": 1, "retention_pct": 46.8, "revenue_amount": 9797.08}, {"cohort_period": "2024-10", "period_offset": 2, "retention_pct": 60.3, "revenue_amount": 12627.01}, {"cohort_period": "2024-10", "period_offset": 3, "retention_pct": 45.9, "revenue_amount": 9616.58}, {"cohort_period": "2024-10", "period_offset": 4, "retention_pct": 66.1, "revenue_amount": 13839.35}, {"cohort_period": "2024-10", "period_offset": 5, "retention_pct": 64.6, "revenue_amount": 13533.53}, {"cohort_period": "2024-10", "period_offset": 6, "retention_pct": 86.1, "revenue_amount": 18032.63}, {"cohort_period": "2024-10", "period_offset": 7, "retention_pct": 106.8, "revenue_amount": 22379.95}, {"cohort_period": "2024-10", "period_offset": 8, "retention_pct": 97.3, "revenue_amount": 20370.49}, {"cohort_period": "2025-01", "period_offset": 0, "retention_pct": 100.0, "revenue_amount": 13781.45}, {"cohort_period": "2025-01", "period_offset": 1, "retention_pct": 129.0, "revenue_amount": 17783.97}, {"cohort_period": "2025-01", "period_offset": 2, "retention_pct": 119.3, "revenue_amount": 16445.18}, {"cohort_period": "2025-01", "period_offset": 3, "retention_pct": 96.4, "revenue_amount": 13291.74}, {"cohort_period": "2025-01", "period_offset": 4, "retention_pct": 110.4, "revenue_amount": 15208.55}, {"cohort_period": "2025-01", "period_offset": 5, "retention_pct": 41.1, "revenue_amount": 5660.41}],
+  price_volume: [{"period": "2024-07", "price_effect": 14527.1, "total_growth": -1992.38, "volume_effect": -16519.48}, {"period": "2024-08", "price_effect": 51220.71, "total_growth": 30432.84, "volume_effect": -20787.87}, {"period": "2024-09", "price_effect": -20823.14, "total_growth": -14524.85, "volume_effect": 6298.29}, {"period": "2024-10", "price_effect": -48664.45, "total_growth": -24329.55, "volume_effect": 24334.9}, {"period": "2024-11", "price_effect": 21620.06, "total_growth": -10907.98, "volume_effect": -32528.04}, {"period": "2024-12", "price_effect": 28631.24, "total_growth": 47498.1, "volume_effect": 18866.86}, {"period": "2025-01", "price_effect": -51188.95, "total_growth": -31720.8, "volume_effect": 19468.15}, {"period": "2025-02", "price_effect": 42062.84, "total_growth": 12469.79, "volume_effect": -29593.05}, {"period": "2025-03", "price_effect": -6141.59, "total_growth": 11087.81, "volume_effect": 17229.4}, {"period": "2025-04", "price_effect": -11867.64, "total_growth": -1005.98, "volume_effect": 10861.66}, {"period": "2025-05", "price_effect": 7977.0, "total_growth": -3283.51, "volume_effect": -11260.51}, {"period": "2025-06", "price_effect": -33160.69, "total_growth": -23645.48, "volume_effect": 9515.21}],
+  adjustment_type_labels: {"asset_disposal_gain_loss": "Gain / Loss on Asset Disposal", "capitalized_cost_misclassification": "Capitalized Cost Misclassification", "covid_era_grant": "COVID-Era Grant Income", "discretionary_owner_expense": "Discretionary Owner Expense", "fx_gain_loss": "FX Gain / Loss", "insurance_proceeds": "Insurance Proceeds", "non_recurring_legal_settlement": "Non-Recurring Legal Settlement", "not_an_adjustment": "Not an Adjustment (Reviewed)", "other_addback": "Other Add-Back", "owner_compensation_normalization": "Owner Compensation Normalization", "related_party_transaction": "Related-Party Transaction (Non-Market)", "restructuring_one_time": "One-Time Restructuring Cost", "revenue_cutoff_out_of_period": "Revenue Cutoff / Out-of-Period"},
+  deal_id: 1
+};
+</script>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  
+<script src="static/js/fdd_dashboard.js"></script>
+
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

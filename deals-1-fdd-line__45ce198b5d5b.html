@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+<div class="stack" id="fdd-root" data-deal-id="1">
+  <div><a class="btn btn-secondary" href="deals-1-fdd__period-all.html">&larr; EBITDA statement</a> <span class="pill pill-brass">All 24 months</span></div>
+
+
+  <div class="card card-pad">
+    <h2 style="font-family: var(--font-display); margin-top:0;">Direct Labor - COGS</h2>
+    <div class="stats">
+      <div><div class="page-subtitle">Reported</div><div class="value">(330,651.63)</div></div>
+      <div><div class="page-subtitle">Change</div><div class="value"><span style="color:var(--text-muted)">&ndash;</span></div></div>
+      <div><div class="page-subtitle">Adjusted</div><div class="value">(330,651.63)</div></div>
+    </div>
+    <p>No adjustments and 0 risk flags on this line.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Reported to adjusted</h3>
+    <table class="data-table stmt">
+      <tbody>
+        <tr><td>Reported</td><td></td><td class="amount">(330,651.63)</td></tr>
+        
+        <tr class="total"><td>Adjusted</td><td></td><td class="amount">(330,651.63)</td></tr>
+      </tbody>
+    </table>
+    
+    <form id="add-form" class="write-only" data-account="Direct Labor - COGS" style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+      <input class="edit-input" style="width:260px; text-align:left;" id="n-label" placeholder="New adjustment description" required>
+      <input class="edit-input" id="n-amount" type="number" step="0.01" placeholder="+/- amount" required>
+      <select id="n-type"><option value="non_recurring_legal_settlement" >Non-Recurring Legal Settlement</option><option value="restructuring_one_time" >One-Time Restructuring Cost</option><option value="covid_era_grant" >COVID-Era Grant Income</option><option value="owner_compensation_normalization" >Owner Compensation Normalization</option><option value="related_party_transaction" >Related-Party Transaction (Non-Market)</option><option value="discretionary_owner_expense" >Discretionary Owner Expense</option><option value="revenue_cutoff_out_of_period" >Revenue Cutoff / Out-of-Period</option><option value="capitalized_cost_misclassification" >Capitalized Cost Misclassification</option><option value="fx_gain_loss" >FX Gain / Loss</option><option value="insurance_proceeds" >Insurance Proceeds</option><option value="asset_disposal_gain_loss" >Gain / Loss on Asset Disposal</option><option value="other_addback" selected>Other Add-Back</option></select>
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+    
+  </div>
+
+  
+
+  <div class="card card-pad stmt-wrap" id="risks" style="border-left: 5px solid #B0306A;">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Risks to review</h3>
+    <p class="page-subtitle">No unbooked risk flags on this line.</p>
+  </div>
+
+  
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly trend (as reported)</h3>
+    
+    <div class="bar-row"><span class="mono">2023-07</span>
+      <span><div class="bar" style="width: 85.17852701747377%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,048.95)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-08</span>
+      <span><div class="bar" style="width: 95.00898526260269%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,554.93)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-09</span>
+      <span><div class="bar" style="width: 85.61666056334626%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,116.07)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-10</span>
+      <span><div class="bar" style="width: 98.38337076920767%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(15,071.87)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-11</span>
+      <span><div class="bar" style="width: 92.24225547389509%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,131.08)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-12</span>
+      <span><div class="bar" style="width: 94.24610285041382%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,438.06)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-01</span>
+      <span><div class="bar" style="width: 96.44773697365389%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,775.34)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-02</span>
+      <span><div class="bar" style="width: 95.31486932040345%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,601.79)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-03</span>
+      <span><div class="bar" style="width: 84.8670944865802%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,001.24)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-04</span>
+      <span><div class="bar" style="width: 93.03549129770953%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,252.60)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-05</span>
+      <span><div class="bar" style="width: 88.74012453384665%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,594.57)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-06</span>
+      <span><div class="bar" style="width: 90.96773856639204%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,935.83)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-07</span>
+      <span><div class="bar" style="width: 83.89604641917865%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(12,852.48)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-08</span>
+      <span><div class="bar" style="width: 93.518469561403%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,326.59)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-09</span>
+      <span><div class="bar" style="width: 87.59113367054994%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,418.55)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-10</span>
+      <span><div class="bar" style="width: 93.14913708188175%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(14,270.01)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-11</span>
+      <span><div class="bar" style="width: 90.27665992363994%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,829.96)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-12</span>
+      <span><div class="bar" style="width: 83.24191407960949%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(12,752.27)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-01</span>
+      <span><div class="bar" style="width: 82.37746197174457%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(12,619.84)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-02</span>
+      <span><div class="bar" style="width: 87.51547860802518%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,406.96)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-03</span>
+      <span><div class="bar" style="width: 86.06145227693017%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,184.21)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-04</span>
+      <span><div class="bar" style="width: 100.0%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(15,319.53)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-05</span>
+      <span><div class="bar" style="width: 85.0708213633186%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,032.45)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-06</span>
+      <span><div class="bar" style="width: 85.61914105719953%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(13,116.45)</span></div>
+    
+  </div>
+  
+
+  
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Largest entries (24 of 24)</h3>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th class="amount">Ledger amount</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2025-04-27</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2025-04</td><td class="amount">15,319.53</td></tr>
+      
+        <tr><td class="mono">2023-10-07</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2023-10</td><td class="amount">15,071.87</td></tr>
+      
+        <tr><td class="mono">2024-01-02</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-01</td><td class="amount">14,775.34</td></tr>
+      
+        <tr><td class="mono">2024-02-04</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-02</td><td class="amount">14,601.79</td></tr>
+      
+        <tr><td class="mono">2023-08-21</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2023-08</td><td class="amount">14,554.93</td></tr>
+      
+        <tr><td class="mono">2023-12-20</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2023-12</td><td class="amount">14,438.06</td></tr>
+      
+        <tr><td class="mono">2024-08-15</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-08</td><td class="amount">14,326.59</td></tr>
+      
+        <tr><td class="mono">2024-10-16</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-10</td><td class="amount">14,270.01</td></tr>
+      
+        <tr><td class="mono">2024-04-22</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-04</td><td class="amount">14,252.60</td></tr>
+      
+        <tr><td class="mono">2023-11-13</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2023-11</td><td class="amount">14,131.08</td></tr>
+      
+        <tr><td class="mono">2024-06-02</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-06</td><td class="amount">13,935.83</td></tr>
+      
+        <tr><td class="mono">2024-11-26</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-11</td><td class="amount">13,829.96</td></tr>
+      
+        <tr><td class="mono">2024-05-08</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-05</td><td class="amount">13,594.57</td></tr>
+      
+        <tr><td class="mono">2024-09-24</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-09</td><td class="amount">13,418.55</td></tr>
+      
+        <tr><td class="mono">2025-02-01</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2025-02</td><td class="amount">13,406.96</td></tr>
+      
+        <tr><td class="mono">2025-03-21</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2025-03</td><td class="amount">13,184.21</td></tr>
+      
+        <tr><td class="mono">2025-06-25</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2025-06</td><td class="amount">13,116.45</td></tr>
+      
+        <tr><td class="mono">2023-09-01</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2023-09</td><td class="amount">13,116.07</td></tr>
+      
+        <tr><td class="mono">2023-07-15</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2023-07</td><td class="amount">13,048.95</td></tr>
+      
+        <tr><td class="mono">2025-05-16</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2025-05</td><td class="amount">13,032.45</td></tr>
+      
+        <tr><td class="mono">2024-03-24</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-03</td><td class="amount">13,001.24</td></tr>
+      
+        <tr><td class="mono">2024-07-12</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-07</td><td class="amount">12,852.48</td></tr>
+      
+        <tr><td class="mono">2024-12-14</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2024-12</td><td class="amount">12,752.27</td></tr>
+      
+        <tr><td class="mono">2025-01-09</td><td>Direct Labor - COGS</td><td>Direct Labor - COGS - 2025-01</td><td class="amount">12,619.84</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  <script src="static/js/fdd_statement.js"></script>
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

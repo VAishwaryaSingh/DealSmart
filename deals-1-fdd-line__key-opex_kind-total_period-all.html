@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+<div class="stack" id="fdd-root" data-deal-id="1">
+  <div><a class="btn btn-secondary" href="deals-1-fdd__period-all.html">&larr; EBITDA statement</a> <span class="pill pill-brass">All 24 months</span></div>
+
+
+  <div class="card card-pad">
+    <h2 style="font-family: var(--font-display); margin-top:0;">Total operating expenses</h2>
+    <div class="stats">
+      <div><div class="page-subtitle">Reported</div><div class="value">(1,667,438.66)</div></div>
+      <div><div class="page-subtitle">Change</div><div class="value"><span class="pos">+12,700.00</span></div></div>
+      <div><div class="page-subtitle">Adjusted</div><div class="value">(1,654,738.66)</div></div>
+    </div>
+    <p>8 adjustments and 2 risk flags on this line.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Reported to adjusted</h3>
+    <table class="data-table stmt">
+      <tbody>
+        <tr><td>Reported</td><td></td><td class="amount">(1,667,438.66)</td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-4.html">Employee severance - department closure, one-time restructuring</a></td>
+            <td><span class="chip" style="--c: #7B4FA0">One-Time Restructuring Cost</span></td>
+            <td class="amount"><span class="pos">+52,000.00</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-3.html">Owner discretionary bonus - non-market compensation</a></td>
+            <td><span class="chip" style="--c: #1F6F8B">Owner Compensation Normalization</span></td>
+            <td class="amount"><span class="pos">+45,000.00</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-1.html">Rent paid to Owner Holdings LLC - related party, above market rate</a></td>
+            <td><span class="chip" style="--c: #1F6F8B">Related-Party Transaction (Non-Market)</span></td>
+            <td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-2.html">Legal fees - one-off restructuring settlement</a></td>
+            <td><span class="chip" style="--c: #7B4FA0">Non-Recurring Legal Settlement</span></td>
+            <td class="amount"><span class="pos">+85,000.00</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-6.html">Insurance payout - business interruption claim</a></td>
+            <td><span class="chip" style="--c: #3558B0">Insurance Proceeds</span></td>
+            <td class="amount"><span class="neg">&minus;120,000.00</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-5.html">COVID-19 furlough (CJRS) grant income</a></td>
+            <td><span class="chip" style="--c: #7B4FA0">COVID-Era Grant Income</span></td>
+            <td class="amount"><span class="neg">&minus;38,000.00</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-7.html">FX gain on EUR contract settlement</a></td>
+            <td><span class="chip" style="--c: #3558B0">FX Gain / Loss</span></td>
+            <td class="amount"><span class="neg">&minus;19,500.00</span></td></tr>
+        
+        <tr><td class="line-label"><a href="deals-1-fdd-item-8.html">Loss on sale of delivery van</a></td>
+            <td><span class="chip" style="--c: #3558B0">Gain / Loss on Asset Disposal</span></td>
+            <td class="amount"><span class="pos">+8,200.00</span></td></tr>
+        
+        <tr class="total"><td>Adjusted</td><td></td><td class="amount">(1,654,738.66)</td></tr>
+      </tbody>
+    </table>
+    
+  </div>
+
+  
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Made up of</h3>
+    <table class="data-table stmt">
+      <thead><tr><th>Account</th><th class="amount">Reported</th><th class="amount">Change</th><th class="amount">Adjusted</th></tr></thead>
+      <tbody>
+        <tr><td class="line-label"><a href="deals-1-fdd-line__9c291d5bbffb.html">Salaries and Wages</a></td>
+            <td class="amount">(1,016,636.32)</td><td class="amount"><span class="pos">+97,000.00</span></td><td class="amount">(919,636.32)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__7f17e3d08620.html">Rent Expense</a></td>
+            <td class="amount">(235,876.01)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(235,876.01)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__7447f4c563a9.html">Professional Fees</a></td>
+            <td class="amount">(159,234.10)</td><td class="amount"><span class="pos">+85,000.00</span></td><td class="amount">(74,234.10)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__b85b2e3a86a9.html">General and Administrative Expense</a></td>
+            <td class="amount">113,858.05</td><td class="amount"><span class="neg">&minus;169,300.00</span></td><td class="amount">(55,441.95)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__c93606febd6e.html">Marketing and Advertising</a></td>
+            <td class="amount">(100,413.41)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(100,413.41)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__de4397ddf35b.html">Software Subscriptions</a></td>
+            <td class="amount">(93,916.11)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(93,916.11)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__70faeba97fe3.html">Utilities Expense</a></td>
+            <td class="amount">(51,090.19)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(51,090.19)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__c2e910243ff9.html">Insurance Expense</a></td>
+            <td class="amount">(43,543.66)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(43,543.66)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__8551e7f2451e.html">Travel Expense</a></td>
+            <td class="amount">(33,235.89)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(33,235.89)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__d0f3ed2c7c46.html">Repairs and Maintenance</a></td>
+            <td class="amount">(25,869.09)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(25,869.09)</td></tr>
+      
+        <tr><td class="line-label"><a href="deals-1-fdd-line__c28751536fde.html">Office Supplies</a></td>
+            <td class="amount">(21,481.93)</td><td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td><td class="amount">(21,481.93)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+  <div class="card card-pad stmt-wrap" id="risks" style="border-left: 5px solid #B0306A;">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Risks to review</h3>
+    
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Why flagged</th><th class="amount">EBITDA effect</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2023-11-20</td><td>Rent Expense</td><td>Rent paid to Owner Holdings LLC - related party, above market rate</td><td>Related-party entry. Market-rate excess not yet quantified.</td><td class="amount">(6,000.00)</td></tr>
+      
+        <tr><td class="mono">2024-02-15</td><td>Software Subscriptions</td><td>Capitalized software development costs expensed in error</td><td>11.8x the typical entry in this account (£2,628).</td><td class="amount">(31,000.00)</td></tr>
+      </tbody>
+    </table>
+    
+  </div>
+
+  
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly trend (as reported)</h3>
+    
+    <div class="bar-row"><span class="mono">2023-07</span>
+      <span><div class="bar" style="width: 43.29489471965015%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(67,305.49)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-08</span>
+      <span><div class="bar" style="width: 42.84490898071289%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(66,605.95)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-09</span>
+      <span><div class="bar" style="width: 18.539831849398027%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(28,821.70)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-10</span>
+      <span><div class="bar" style="width: 44.87226989418252%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(69,757.65)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-11</span>
+      <span><div class="bar" style="width: 45.64167899473466%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(70,953.76)</span></div>
+    
+    <div class="bar-row"><span class="mono">2023-12</span>
+      <span><div class="bar" style="width: 40.856593917878655%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(63,514.95)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-01</span>
+      <span><div class="bar" style="width: 70.31649524444697%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(109,312.80)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-02</span>
+      <span><div class="bar" style="width: 63.712368837783195%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(99,046.14)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-03</span>
+      <span><div class="bar" style="width: 100.0%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(155,458.26)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-04</span>
+      <span><div class="bar" style="width: 30.36953456188175%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(47,211.95)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-05</span>
+      <span><div class="bar" style="width: 47.45145738798311%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(73,767.21)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-06</span>
+      <span><div class="bar" style="width: 34.146040229705385%; background: var(--forest);"></div></span>
+      <span class="mono" style="text-align:right;">53,082.84</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-07</span>
+      <span><div class="bar" style="width: 78.5065714745553%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(122,044.95)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-08</span>
+      <span><div class="bar" style="width: 44.83376438151308%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(69,697.79)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-09</span>
+      <span><div class="bar" style="width: 41.27491199245379%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(64,165.26)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-10</span>
+      <span><div class="bar" style="width: 43.82467679748892%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(68,129.08)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-11</span>
+      <span><div class="bar" style="width: 44.33662128985619%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(68,924.94)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-12</span>
+      <span><div class="bar" style="width: 44.65241666798534%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(69,415.87)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-01</span>
+      <span><div class="bar" style="width: 44.399300493907496%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(69,022.38)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-02</span>
+      <span><div class="bar" style="width: 42.74143426023165%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(66,445.09)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-03</span>
+      <span><div class="bar" style="width: 43.084349458176106%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(66,978.18)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-04</span>
+      <span><div class="bar" style="width: 44.75712001407966%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(69,578.64)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-05</span>
+      <span><div class="bar" style="width: 43.27449052884034%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(67,273.77)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-06</span>
+      <span><div class="bar" style="width: 43.15607932315723%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(67,089.69)</span></div>
+    
+  </div>
+  
+
+  
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Largest entries (25 of 273)</h3>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th class="amount">Ledger amount</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2024-06-05</td><td>General and Administrative Expense</td><td>Insurance payout - business interruption claim</td><td class="amount">(120,000.00)</td></tr>
+      
+        <tr><td class="mono">2024-03-14</td><td>Professional Fees</td><td>Legal fees - one-off restructuring settlement</td><td class="amount">85,000.00</td></tr>
+      
+        <tr><td class="mono">2024-07-01</td><td>Salaries and Wages</td><td>Employee severance - department closure, one-time restructuring</td><td class="amount">52,000.00</td></tr>
+      
+        <tr><td class="mono">2024-01-10</td><td>Salaries and Wages</td><td>Owner discretionary bonus - non-market compensation</td><td class="amount">45,000.00</td></tr>
+      
+        <tr><td class="mono">2024-03-19</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-03</td><td class="amount">40,958.47</td></tr>
+      
+        <tr><td class="mono">2023-10-11</td><td>Salaries and Wages</td><td>Salaries and Wages - 2023-10</td><td class="amount">40,890.46</td></tr>
+      
+        <tr><td class="mono">2024-08-10</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-08</td><td class="amount">40,835.09</td></tr>
+      
+        <tr><td class="mono">2024-07-07</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-07</td><td class="amount">40,794.86</td></tr>
+      
+        <tr><td class="mono">2024-12-04</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-12</td><td class="amount">40,595.74</td></tr>
+      
+        <tr><td class="mono">2024-11-09</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-11</td><td class="amount">40,387.65</td></tr>
+      
+        <tr><td class="mono">2025-01-07</td><td>Salaries and Wages</td><td>Salaries and Wages - 2025-01</td><td class="amount">40,193.47</td></tr>
+      
+        <tr><td class="mono">2025-04-16</td><td>Salaries and Wages</td><td>Salaries and Wages - 2025-04</td><td class="amount">39,923.45</td></tr>
+      
+        <tr><td class="mono">2024-10-10</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-10</td><td class="amount">39,045.08</td></tr>
+      
+        <tr><td class="mono">2024-02-09</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-02</td><td class="amount">38,848.13</td></tr>
+      
+        <tr><td class="mono">2024-06-25</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-06</td><td class="amount">38,341.81</td></tr>
+      
+        <tr><td class="mono">2025-05-21</td><td>Salaries and Wages</td><td>Salaries and Wages - 2025-05</td><td class="amount">38,126.81</td></tr>
+      
+        <tr><td class="mono">2023-09-30</td><td>General and Administrative Expense</td><td>COVID-19 furlough (CJRS) grant income</td><td class="amount">(38,000.00)</td></tr>
+      
+        <tr><td class="mono">2023-08-22</td><td>Salaries and Wages</td><td>Salaries and Wages - 2023-08</td><td class="amount">37,835.15</td></tr>
+      
+        <tr><td class="mono">2025-06-24</td><td>Salaries and Wages</td><td>Salaries and Wages - 2025-06</td><td class="amount">37,823.39</td></tr>
+      
+        <tr><td class="mono">2023-07-16</td><td>Salaries and Wages</td><td>Salaries and Wages - 2023-07</td><td class="amount">37,812.33</td></tr>
+      
+        <tr><td class="mono">2025-03-22</td><td>Salaries and Wages</td><td>Salaries and Wages - 2025-03</td><td class="amount">37,630.41</td></tr>
+      
+        <tr><td class="mono">2023-09-20</td><td>Salaries and Wages</td><td>Salaries and Wages - 2023-09</td><td class="amount">37,350.96</td></tr>
+      
+        <tr><td class="mono">2024-04-06</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-04</td><td class="amount">37,319.37</td></tr>
+      
+        <tr><td class="mono">2025-02-08</td><td>Salaries and Wages</td><td>Salaries and Wages - 2025-02</td><td class="amount">37,006.96</td></tr>
+      
+        <tr><td class="mono">2024-05-21</td><td>Salaries and Wages</td><td>Salaries and Wages - 2024-05</td><td class="amount">36,627.41</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  <script src="static/js/fdd_statement.js"></script>
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

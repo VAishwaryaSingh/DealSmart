@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header"><div>
+  <h1 class="page-title">How DealSmart works</h1>
+  <p class="page-subtitle">What is calculated, what is proposed by rules or AI, and what still needs a person.</p>
+</div></div>
+<div class="stack">
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">1. Reading the ledger</h3><p style="margin:0;">A CSV or Excel general ledger is parsed (common column names and debit/credit splits are recognised). Accounts are classified into revenue, cost of sales, operating expenses and other by keyword rules, with Claude used for unclear account names only when an API key is set.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">2. EBITDA statement</h3><p style="margin:0;">Reported figures are ledger totals for rolling 12-month periods. Adjusted is always Reported plus Change. Each line opens its entries and adjustments.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">3. Proposing adjustments</h3><p style="margin:0;">With no API key, which is how this demo runs, keyword rules on entry descriptions propose the adjustments (for example insurance proceeds, one-off settlements, owner-related items). With a key, flagged entries are sent to Claude for classification instead. Either way they are proposals to check against documents.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">4. Flagging unusual entries</h3><p style="margin:0;">On upload, a small language model running on the same machine and an Isolation Forest score each entry for how unusual it is. Separate rule tests cover month-end spikes, round-number or weekend postings, duplicates, missing costs and customer concentration.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">5. Ledger reconciliation</h3><p style="margin:0;">Ledger revenue and costs are compared with figures typed in from the company accounts, with a 0.5% tolerance per line.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">6. Revenue quality and industry measures</h3><p style="margin:0;">Customer concentration, revenue bridge, cohort retention and price against volume (transaction count stands in for volume). Industry ranges marked Illustrative are placeholders, not published benchmarks.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">7. Net debt and equity bridge</h3><p style="margin:0;">Reported debt and cash are adjusted for debt-like items and restricted cash, then bridged from enterprise value to equity value, with buyer and seller positions. Treatment notes follow ICAEW Corporate Finance Faculty Best-Practice Guideline 64, Completion Mechanisms.</p></div>
+
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">What it does not do</h3><p style="margin:0;">It does not audit the data, inspect source documents or replace professional judgement. Working capital peg, proof of cash and pro forma modules are not built yet. If an API key is set, account names, flagged entries and customer concentration figures are sent to Anthropic.</p></div>
+
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>

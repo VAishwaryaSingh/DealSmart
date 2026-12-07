@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+<div class="stack" id="fdd-root" data-deal-id="1">
+  <div><a class="btn btn-secondary" href="deals-1-fdd.html">&larr; EBITDA statement</a> <span class="pill pill-brass">LTM to Jun 2025</span></div>
+
+
+  <div class="card card-pad">
+    <h2 style="font-family: var(--font-display); margin-top:0;">Travel Expense</h2>
+    <div class="stats">
+      <div><div class="page-subtitle">Reported</div><div class="value">(17,005.31)</div></div>
+      <div><div class="page-subtitle">Change</div><div class="value"><span style="color:var(--text-muted)">&ndash;</span></div></div>
+      <div><div class="page-subtitle">Adjusted</div><div class="value">(17,005.31)</div></div>
+    </div>
+    <p>No adjustments and 0 risk flags on this line.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Reported to adjusted</h3>
+    <table class="data-table stmt">
+      <tbody>
+        <tr><td>Reported</td><td></td><td class="amount">(17,005.31)</td></tr>
+        
+        <tr class="total"><td>Adjusted</td><td></td><td class="amount">(17,005.31)</td></tr>
+      </tbody>
+    </table>
+    
+    <form id="add-form" class="write-only" data-account="Travel Expense" style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+      <input class="edit-input" style="width:260px; text-align:left;" id="n-label" placeholder="New adjustment description" required>
+      <input class="edit-input" id="n-amount" type="number" step="0.01" placeholder="+/- amount" required>
+      <select id="n-type"><option value="non_recurring_legal_settlement" >Non-Recurring Legal Settlement</option><option value="restructuring_one_time" >One-Time Restructuring Cost</option><option value="covid_era_grant" >COVID-Era Grant Income</option><option value="owner_compensation_normalization" >Owner Compensation Normalization</option><option value="related_party_transaction" >Related-Party Transaction (Non-Market)</option><option value="discretionary_owner_expense" >Discretionary Owner Expense</option><option value="revenue_cutoff_out_of_period" >Revenue Cutoff / Out-of-Period</option><option value="capitalized_cost_misclassification" >Capitalized Cost Misclassification</option><option value="fx_gain_loss" >FX Gain / Loss</option><option value="insurance_proceeds" >Insurance Proceeds</option><option value="asset_disposal_gain_loss" >Gain / Loss on Asset Disposal</option><option value="other_addback" selected>Other Add-Back</option></select>
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+    
+  </div>
+
+  
+
+  <div class="card card-pad stmt-wrap" id="risks" style="border-left: 5px solid #B0306A;">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Risks to review</h3>
+    <p class="page-subtitle">No unbooked risk flags on this line.</p>
+  </div>
+
+  
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly trend (as reported)</h3>
+    
+    <div class="bar-row"><span class="mono">2024-07</span>
+      <span><div class="bar" style="width: 89.47267243379405%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,349.74)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-08</span>
+      <span><div class="bar" style="width: 85.75850982731762%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,293.71)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-09</span>
+      <span><div class="bar" style="width: 85.76911603858008%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,293.87)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-10</span>
+      <span><div class="bar" style="width: 92.5166550661231%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,395.66)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-11</span>
+      <span><div class="bar" style="width: 99.07659673196115%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,494.62)</span></div>
+    
+    <div class="bar-row"><span class="mono">2024-12</span>
+      <span><div class="bar" style="width: 89.11736435650128%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,344.38)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-01</span>
+      <span><div class="bar" style="width: 100.0%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,508.55)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-02</span>
+      <span><div class="bar" style="width: 98.77829704020417%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,490.12)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-03</span>
+      <span><div class="bar" style="width: 97.82771535580524%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,475.78)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-04</span>
+      <span><div class="bar" style="width: 97.40678134632596%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,469.43)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-05</span>
+      <span><div class="bar" style="width: 92.4105929534984%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,394.06)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-06</span>
+      <span><div class="bar" style="width: 99.12763912366181%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(1,495.39)</span></div>
+    
+  </div>
+  
+
+  
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Largest entries (12 of 12)</h3>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th class="amount">Ledger amount</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2025-01-16</td><td>Travel Expense</td><td>Travel Expense - 2025-01</td><td class="amount">1,508.55</td></tr>
+      
+        <tr><td class="mono">2025-06-14</td><td>Travel Expense</td><td>Travel Expense - 2025-06</td><td class="amount">1,495.39</td></tr>
+      
+        <tr><td class="mono">2024-11-24</td><td>Travel Expense</td><td>Travel Expense - 2024-11</td><td class="amount">1,494.62</td></tr>
+      
+        <tr><td class="mono">2025-02-26</td><td>Travel Expense</td><td>Travel Expense - 2025-02</td><td class="amount">1,490.12</td></tr>
+      
+        <tr><td class="mono">2025-03-20</td><td>Travel Expense</td><td>Travel Expense - 2025-03</td><td class="amount">1,475.78</td></tr>
+      
+        <tr><td class="mono">2025-04-14</td><td>Travel Expense</td><td>Travel Expense - 2025-04</td><td class="amount">1,469.43</td></tr>
+      
+        <tr><td class="mono">2024-10-16</td><td>Travel Expense</td><td>Travel Expense - 2024-10</td><td class="amount">1,395.66</td></tr>
+      
+        <tr><td class="mono">2025-05-01</td><td>Travel Expense</td><td>Travel Expense - 2025-05</td><td class="amount">1,394.06</td></tr>
+      
+        <tr><td class="mono">2024-07-01</td><td>Travel Expense</td><td>Travel Expense - 2024-07</td><td class="amount">1,349.74</td></tr>
+      
+        <tr><td class="mono">2024-12-14</td><td>Travel Expense</td><td>Travel Expense - 2024-12</td><td class="amount">1,344.38</td></tr>
+      
+        <tr><td class="mono">2024-09-08</td><td>Travel Expense</td><td>Travel Expense - 2024-09</td><td class="amount">1,293.87</td></tr>
+      
+        <tr><td class="mono">2024-08-02</td><td>Travel Expense</td><td>Travel Expense - 2024-08</td><td class="amount">1,293.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  <script src="static/js/fdd_statement.js"></script>
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>
