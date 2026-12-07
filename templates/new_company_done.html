@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} added — DealSmart{% endblock %}
+{% block content %}
+<div class="card card-pad">
+  <h2 style="font-family: var(--font-display); margin-top:0;">{{ name }} is ready</h2>
+  {% if notes %}<h3 style="font-family: var(--font-display);">Check these before relying on the results</h3>
+  <ul>{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  <a class="btn btn-primary" href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal_id) }}">Open the EBITDA statement</a>
+  <a class="btn btn-secondary" href="{{ url_for('dealscout_fdd.tieout_page', deal_id=deal_id) }}">Reconciliation</a>
+  {% if has_net_debt %}<a class="btn btn-secondary" href="{{ url_for('net_debt.schedule_page', deal_id=deal_id) }}">Net debt schedule</a>{% endif %}
+</div>
+{% endblock %}

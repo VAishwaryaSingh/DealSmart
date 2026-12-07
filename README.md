@@ -23,8 +23,10 @@ Without an Anthropic API key, adjustments are proposed by keyword rules. Industr
 
 The local app has no login. Keep it on your own machine.
 
-## Hosted demo
-`render.yaml` runs `wsgi.py`: a read-only copy of `seed/demo.db`, with uploads, edits and deletes refused.
+## Try it with your own files
+**New Deal** takes a general ledger and/or a trial balance, plus optional financial statements (CSV, Excel, or PDF with your own Anthropic key).
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/VAishwaryaSingh/DealSmart) runs `wsgi.py` as a public test site: each browser gets a private temporary workspace, keys are held in memory only, and the small server uses simpler text matching than the local language model. Do not upload confidential data.
 Rebuild the demo data with `python3 scripts/build_demo_db.py` (needs the full local install).
 
 The GitHub Pages demo is a static snapshot of that read-only app: `python3 scripts/build_static_site.py` writes it to `site/`.

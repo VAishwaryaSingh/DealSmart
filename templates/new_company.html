@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}New deal — DealSmart{% endblock %}
+{% block content %}
+<div class="page-header"><div>
+  <h1 class="page-title">New deal</h1>
+  <p class="page-subtitle">Add the company's files now, or leave them out and upload later. A general ledger gives the full analysis; a trial balance gives the annual EBITDA statement and a starting net debt schedule.</p>
+</div></div>
+{% if try_mode %}<div class="card card-pad nd-warn" style="margin-bottom:16px;"><strong>Do not upload confidential or personal data.</strong> This is a public test site. Your files are processed on its server, visible only to this browser, and removed after a few hours or on restart.</div>{% endif %}
+{% if error %}<div class="card card-pad nd-warn" style="margin-bottom:16px;"><strong>{{ error }}</strong> Choose your files again.</div>{% endif %}
+<div class="card card-pad">
+  <form method="post" action="{{ url_for('new_company.create') }}" enctype="multipart/form-data" class="nd-form" id="new-company"
+        onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent='Processing…';">
+    <label>Company name<input name="name" required maxlength="80" value="{{ values.get('name', '') }}"></label>
+    <label>Industry<select name="industry">{% for key, title in industries.items() %}<option value="{{ key }}" {{ 'selected' if values.get('industry') == key }}>{{ title }}</option>{% endfor %}</select></label>
+    <label>Notes (optional)<input name="description" maxlength="300" value="{{ values.get('description', '') }}"></label>
+    <label>General ledger (.csv, .xlsx)<input type="file" name="ledger" accept=".csv,.xlsx"></label>
+    <label>Trial balance (.csv, .xlsx)<input type="file" name="trial_balance" accept=".csv,.xlsx"></label>
+    <label>Trial balance year end<input type="date" name="year_end" value="{{ values.get('year_end', '') }}"></label>
+    <label>Financial statements (.csv, .xlsx, .pdf)<input type="file" name="statements" accept=".csv,.xlsx,.pdf"></label>
+    <label>Your Anthropic API key (optional{{ ', already added' if has_key }})<input type="password" name="api_key" autocomplete="off" placeholder="sk-ant-..."></label>
+    <div><button class="btn btn-primary" type="submit">Create deal</button></div>
+  </form>
+  <p class="page-subtitle" style="margin-top:14px;">Templates: <a href="{{ url_for('new_company.tb_template') }}">trial balance</a> &middot; <a href="{{ url_for('new_company.statements_template') }}">financial statements</a>. Financial statements are compared with them on the Reconciliation tab.</p>
+  <p class="page-subtitle">Without a key, transparent keyword rules propose the adjustments. With your key, Claude helps classify accounts and adjustments and can read PDF statements; account names, flagged entries, customer concentration and any PDF are sent to Anthropic and charged to your account.{% if try_mode %} The key is held in memory only, never written to disk.{% endif %}</p>
+</div>
+{% endblock %}

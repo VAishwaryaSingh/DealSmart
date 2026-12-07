@@ -4,11 +4,11 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements-demo.txt
-    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 wsgi:app
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 180 wsgi:app
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
-      - key: DEMO_MODE
+      - key: TRY_MODE
         value: "1"
       - key: SECRET_KEY
         generateValue: true

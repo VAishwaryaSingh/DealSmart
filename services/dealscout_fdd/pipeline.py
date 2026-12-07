@@ -1,3 +1,5 @@
+import contextvars
+import os
 import threading
 import pandas as pd
 
@@ -23,6 +25,8 @@ def run_fdd_pipeline(deal_id, file_bytes, filename, ext, reported_ebitda_overrid
         fdd_db.clear_ai_run_data(deal_id)
 
         df, column_mapping, sign_convention = parse_ledger(file_bytes, ext)
+        if os.environ.get("TRY_MODE") == "1" and len(df) > 30000:
+            raise ValueError("The test site accepts ledgers of up to 30,000 rows.")
         upload_id = fdd_db.save_ledger_upload(deal_id, filename, len(df), column_mapping)
 
         set_module_status(deal_id, MODULE_KEY, "processing", step="classifying_accounts")
@@ -96,9 +100,10 @@ def run_fdd_pipeline(deal_id, file_bytes, filename, ext, reported_ebitda_overrid
 
 
 def start_fdd_pipeline(deal_id, file_bytes, filename, ext, reported_ebitda_override=None):
+    # the copied context carries the visitor's database and API key into the thread
     t = threading.Thread(
-        target=run_fdd_pipeline,
-        args=(deal_id, file_bytes, filename, ext, reported_ebitda_override),
+        target=contextvars.copy_context().run,
+        args=(run_fdd_pipeline, deal_id, file_bytes, filename, ext, reported_ebitda_override),
         daemon=True,
     )
     t.start()

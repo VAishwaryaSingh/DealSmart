@@ -154,6 +154,7 @@ def industry_page(deal_id):
 def _context(deal, module_statuses=None):
     return dict(
         deal=deal, modules=MODULE_REGISTRY, active_module=MODULE_KEY,
+        tb_only=(get_module_status(deal["id"], MODULE_KEY) or {}).get("step") == "tb_only",
         module_statuses=module_statuses or get_module_statuses(deal["id"]),
         groups=stmt.GROUPS, type_labels=fdd_db.ADJUSTMENT_TYPE_LABELS, type_group=stmt.TYPE_GROUP,
     )

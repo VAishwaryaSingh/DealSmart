@@ -3,15 +3,15 @@ from services.dealscout_fdd.claude_utils import has_api_key, get_client, extract
 ACCOUNT_TYPES = ["revenue", "cogs", "opex", "da", "interest", "tax", "other"]
 
 RULE_KEYWORDS = {
-    "revenue": ["revenue", "sales", "service income", "fees earned", "income - "],
-    "cogs": ["cost of goods", "cost of sales", "cogs", "direct materials", "direct labor"],
+    "revenue": ["revenue", "turnover", "sales", "service income", "fees earned", "income - "],
+    "cogs": ["cost of goods", "cost of sales", "cogs", "direct materials", "direct labor", "direct labour"],
     "opex": [
         "salaries", "wages", "rent", "utilities", "marketing", "advertising", "office",
         "insurance", "professional fees", "legal fees", "travel", "supplies", "software",
         "subscriptions", "repairs", "maintenance", "general and administrative", "g&a",
         "selling expense", "payroll",
     ],
-    "da": ["depreciation", "amortization"],
+    "da": ["depreciation", "amortization", "amortisation"],
     "interest": ["interest expense", "interest income"],
     "tax": ["income tax", "tax expense", "tax provision"],
     "other": [
@@ -24,7 +24,11 @@ RULE_KEYWORDS = {
 
 def _rule_classify(account_name):
     name = account_name.lower()
-    for acct_type, keywords in RULE_KEYWORDS.items():
+    if any(k in name for k in ("deferred revenue", "deferred income", "accumulated", "accounts receivable",
+                               "accounts payable", "prepaid", "accrued")):
+        return "other"
+    order = ("cogs", "revenue", "da", "interest", "tax", "opex", "other")
+    for acct_type, keywords in ((t, RULE_KEYWORDS[t]) for t in order):
         for kw in keywords:
             if kw in name:
                 return acct_type

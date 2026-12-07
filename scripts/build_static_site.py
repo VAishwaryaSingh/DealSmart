@@ -54,7 +54,7 @@ function go(form) {
 
 
 def skipped(path):
-    return path.startswith(("/static", "/api")) or path.endswith("/net-debt/inputs")
+    return path.startswith(("/static", "/api", "/new")) or path.endswith("/net-debt/inputs")
 
 
 def rewrite(page):

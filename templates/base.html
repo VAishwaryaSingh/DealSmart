@@ -8,6 +8,7 @@
 {% block head %}{% endblock %}
 </head>
 <body class="{{ 'demo-mode' if demo }}">
+  {% if try_mode %}<div class="demo-banner">Public test site: your uploads are private to this browser and temporary. Do not upload confidential data.</div>{% endif %}
   {% if demo %}<div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>{% endif %}
   <div class="topbar">
     <a href="{{ url_for('views.deal_room') }}" class="wordmark">Deal<span class="accent">Smart</span></a>

@@ -1,12 +1,17 @@
 import sqlite3
 import os
 from contextlib import contextmanager
+from contextvars import ContextVar
 
 DB_PATH = os.environ.get("DEALSMART_DB") or os.path.join(os.path.dirname(os.path.dirname(__file__)), "dealsmart.db")
 
 
+# set per request in "try it" mode, so each visitor has a separate database
+current_db = ContextVar("current_db", default=None)
+
+
 def get_db():
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn = sqlite3.connect(current_db.get() or DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

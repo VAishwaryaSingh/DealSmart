@@ -1,7 +1,9 @@
 <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
   <div class="subnav">
     {% for ep, label in [('upload_page', 'EBITDA statement'), ('tieout_page', 'Reconciliation'), ('trends_page', 'Trends & bridge'), ('flags_page', 'Red flags'), ('industry_page', 'Industry measures'), ('charts_page', 'Revenue deep-dive')] %}
+    {% if not (tb_only and ep in ('trends_page', 'flags_page', 'charts_page')) %}
     <a class="{{ 'on' if tab == ep }}" href="{{ url_for('dealscout_fdd.' ~ ep, deal_id=deal.id, period=period.key if period else none) }}">{{ label }}</a>
+    {% endif %}
     {% endfor %}
   </div>
   {% if period %}

@@ -27,6 +27,8 @@ def periods(transactions):
     months = sorted({_month(t) for t in transactions if _month(t)})
     if not months:
         return [{"key": "all", "label": "All periods", "months": [], "full": False}]
+    # a trial balance upload holds one entry per account per year
+    annual = all((t.get("description") or "").startswith("Trial balance:") for t in transactions)
     index = lambda m: int(m[:4]) * 12 + int(m[5:7]) - 1
     last = index(months[-1])
     windows = {}
@@ -35,11 +37,11 @@ def periods(transactions):
     result = []
     for n in sorted(windows):
         ms = windows[n]
-        full = len(ms) == 12
-        name = "LTM to" if n == 0 else "12 months to"
+        full = len(ms) == 12 or annual
+        name = "Year to" if annual else "LTM to" if n == 0 else "12 months to"
         label = f"{name} {_label(ms[-1])}" if full else f"{_label(ms[0])} – {_label(ms[-1])} ({len(ms)}m)"
         result.append({"key": f"p{n}", "label": label, "months": ms, "full": full})
-    result.append({"key": "all", "label": f"All {len(months)} months", "months": months, "full": False})
+    result.append({"key": "all", "label": "All uploaded years" if annual else f"All {len(months)} months", "months": months, "full": False})
     return result
 
 

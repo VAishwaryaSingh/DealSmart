@@ -9,7 +9,7 @@
 </div>
 
 <div class="deal-grid">
-  <div class="new-deal-card write-only" id="new-deal-trigger">+ New Deal</div>
+  <a class="new-deal-card write-only" href="{{ url_for('new_company.form') }}" style="text-decoration:none;">+ New Deal</a>
   {% for deal in deals %}
   <div class="deal-card card" style="position:relative;">
     <button class="btn btn-ghost delete-deal-btn write-only" data-deal-id="{{ deal.id }}" title="Delete deal"
@@ -32,28 +32,6 @@
     </a>
   </div>
   {% endfor %}
-</div>
-
-<div class="modal-overlay hidden" id="new-deal-modal">
-  <div class="modal">
-    <h2>New Deal</h2>
-    <div class="field">
-      <label for="deal-name">Target company name</label>
-      <input id="deal-name" type="text" placeholder="e.g. Northgate Manufacturing">
-    </div>
-    <div class="field">
-      <label for="deal-industry">Industry</label>
-      <input id="deal-industry" type="text" placeholder="e.g. Industrial Services">
-    </div>
-    <div class="field">
-      <label for="deal-description">Notes (optional)</label>
-      <textarea id="deal-description" rows="2"></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="new-deal-cancel">Cancel</button>
-      <button class="btn btn-primary" id="new-deal-submit">Create Deal</button>
-    </div>
-  </div>
 </div>
 {% endblock %}
 {% block scripts %}
