@@ -1,0 +1,8 @@
+<div class="card card-pad write-only">
+  <h3 style="font-family: var(--font-display); margin-top:0;">Upload balance sheet lines (CSV)</h3>
+  <p class="page-subtitle"><a href="{{ url_for('net_debt.template', deal_id=deal.id) }}">Download the template</a>. Uploading replaces the lines and mapping shown here.</p>
+  <form method="post" action="{{ url_for('net_debt.start', deal_id=deal.id) }}" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button class="btn btn-secondary" type="submit">Upload</button>
+  </form>
+</div>

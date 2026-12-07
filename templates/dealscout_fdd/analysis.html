@@ -1,0 +1,133 @@
+{% extends "deal_workspace.html" %}
+{% from "dealscout_fdd/_macros.html" import money, change %}
+{% block module_content %}
+<div class="stack" id="fdd-root" data-deal-id="{{ deal.id }}">
+  <div><a class="btn btn-secondary" href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal.id, period=period.key) }}">&larr; EBITDA statement</a> <span class="pill pill-brass">{{ period.label }}</span></div>
+
+{% if item %}
+  <div class="card card-pad" style="border-left: 5px solid {{ groups[item.group].color }};">
+    <span class="chip" style="--c: {{ groups[item.group].color }}">{{ groups[item.group].label }}</span>
+    <h2 style="font-family: var(--font-display); margin:8px 0;">{{ item.label }}</h2>
+    <p><strong>{{ type_labels.get(item.adjustment_type, item.adjustment_type) }}</strong> &middot; EBITDA effect {{ change(item.impact_amount) }}
+       {% if not item.included %}<span class="pill pill-muted">excluded</span>{% endif %}</p>
+    <h4>Why it is adjusted</h4>
+    <p>{{ item.rationale or 'No rationale recorded yet.' }}</p>
+    {% if question %}<h4>Diligence follow-up</h4><p>{{ question }}</p>{% endif %}
+    {% if txn %}
+    <h4>Ledger entry</h4>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th class="amount">EBITDA effect as booked</th></tr></thead>
+      <tbody><tr><td class="mono">{{ txn.txn_date[:10] }}</td><td>{{ txn.account_name }}</td><td>{{ txn.description }}</td><td class="amount">{{ money(effect) }}</td></tr></tbody>
+    </table>
+    {% endif %}
+    {% if line %}
+    <h4>Effect on {{ line.label }}</h4>
+    <div class="stats">
+      <div><div class="page-subtitle">Reported</div><div class="value">{{ money(line.reported) }}</div></div>
+      <div><div class="page-subtitle">All changes on this line</div><div class="value">{{ change(line.change) }}</div></div>
+      <div><div class="page-subtitle">Adjusted</div><div class="value">{{ money(line.adjusted) }}</div></div>
+    </div>
+    <p><a href="{{ url_for('dealscout_fdd.line_analysis', deal_id=deal.id, kind='account', key=line.key, period=period.key) }}">Full analysis of {{ line.label }} &rarr;</a></p>
+    {% endif %}
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Edit this adjustment</h3>
+    <form id="edit-form" class="write-only" data-id="{{ item.id }}">
+      <div class="field"><label for="f-amount">EBITDA effect (negative lowers EBITDA)</label>
+        <input id="f-amount" type="number" step="0.01" required value="{{ item.impact_amount }}"></div>
+      <div class="field"><label for="f-type">Category</label>
+        <select id="f-type">{% for key in type_group if key != 'analyst_override' %}<option value="{{ key }}" {{ 'selected' if key == item.adjustment_type }}>{{ type_labels[key] }} ({{ groups[type_group[key]].label }})</option>{% endfor %}</select></div>
+      <div class="field"><label for="f-rationale">Analysis notes</label>
+        <textarea id="f-rationale" rows="3">{{ item.rationale or '' }}</textarea></div>
+      <p><label><input id="f-included" type="checkbox" {{ 'checked' if item.included }}> Include in adjusted EBITDA</label></p>
+      <button class="btn btn-primary" type="submit">Save</button>
+      {% if item.source == 'manual' %}<button class="btn btn-ghost" type="button" id="delete-btn">Delete</button>{% endif %}
+    </form>
+  </div>
+
+{% else %}
+  <div class="card card-pad">
+    <h2 style="font-family: var(--font-display); margin-top:0;">{{ line.label }}</h2>
+    <div class="stats">
+      <div><div class="page-subtitle">Reported</div><div class="value">{{ money(line.reported) }}</div></div>
+      <div><div class="page-subtitle">Change</div><div class="value">{{ change(line.change) }}</div></div>
+      <div><div class="page-subtitle">Adjusted</div><div class="value">{{ money(line.adjusted) }}</div></div>
+    </div>
+    <p>{% if line['items'] %}{{ line['items']|length }} adjustment{{ 's' if line['items']|length > 1 }}{% else %}No adjustments{% endif %} and {{ line.risks|length }} risk flag{{ '' if line.risks|length == 1 else 's' }} on this line.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Reported to adjusted</h3>
+    <table class="data-table stmt">
+      <tbody>
+        <tr><td>Reported</td><td></td><td class="amount">{{ money(line.reported) }}</td></tr>
+        {% for a in line['items'] %}
+        <tr><td class="line-label"><a href="{{ url_for('dealscout_fdd.item_analysis', deal_id=deal.id, adjustment_id=a.id) }}">{{ a.label }}</a>{% if not a.included %} <span class="pill pill-muted">excluded</span>{% endif %}</td>
+            <td><span class="chip" style="--c: {{ groups[a.group].color }}">{{ type_labels.get(a.adjustment_type, a.adjustment_type) }}</span></td>
+            <td class="amount">{{ change(a.impact_amount if a.included else 0) }}</td></tr>
+        {% endfor %}
+        <tr class="total"><td>Adjusted</td><td></td><td class="amount">{{ money(line.adjusted) }}</td></tr>
+      </tbody>
+    </table>
+    {% if line.kind == 'account' and period.key in ('p0', 'all') %}
+    <form id="add-form" class="write-only" data-account="{{ line.key }}" style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+      <input class="edit-input" style="width:260px; text-align:left;" id="n-label" placeholder="New adjustment description" required>
+      <input class="edit-input" id="n-amount" type="number" step="0.01" placeholder="+/- amount" required>
+      <select id="n-type">{% for key in type_group if key != 'analyst_override' %}<option value="{{ key }}" {{ 'selected' if key == 'other_addback' }}>{{ type_labels[key] }}</option>{% endfor %}</select>
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if breakdown %}
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Made up of</h3>
+    <table class="data-table stmt">
+      <thead><tr><th>Account</th><th class="amount">Reported</th><th class="amount">Change</th><th class="amount">Adjusted</th></tr></thead>
+      <tbody>{% for r in breakdown %}
+        <tr><td class="line-label"><a href="{{ url_for('dealscout_fdd.line_analysis', deal_id=deal.id, kind='account', key=r.key, period=period.key) }}">{{ r.label }}</a></td>
+            <td class="amount">{{ money(r.reported) }}</td><td class="amount">{{ change(r.change) }}</td><td class="amount">{{ money(r.adjusted) }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <div class="card card-pad stmt-wrap" id="risks" style="border-left: 5px solid {{ groups.risk.color }};">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Risks to review</h3>
+    {% if line.risks %}
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Why flagged</th><th class="amount">EBITDA effect</th></tr></thead>
+      <tbody>{% for r in line.risks %}
+        <tr><td class="mono">{{ r.txn_date[:10] }}</td><td>{{ r.account_name }}</td><td>{{ r.description }}</td><td>{{ r.reason }}</td><td class="amount">{{ money(r.effect) }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% else %}<p class="page-subtitle">No unbooked risk flags on this line.</p>{% endif %}
+  </div>
+
+  {% if monthly %}
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly trend (as reported)</h3>
+    {% for month, value, width in monthly %}
+    <div class="bar-row"><span class="mono">{{ month }}</span>
+      <span><div class="bar" style="width: {{ width }}%; background: {{ 'var(--forest)' if value >= 0 else 'var(--graphite-2)' }};"></div></span>
+      <span class="mono" style="text-align:right;">{{ money(value) }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if entries %}
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Largest entries ({{ entries|length }} of {{ entry_count }})</h3>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th class="amount">Ledger amount</th></tr></thead>
+      <tbody>{% for t in entries %}
+        <tr><td class="mono">{{ t.txn_date[:10] }}</td><td>{{ t.account_name }}</td><td>{{ t.description }}</td><td class="amount">{{ money(t.amount) }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/fdd_statement.js') }}"></script>{% endblock %}

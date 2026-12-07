@@ -1,0 +1,8 @@
+.env
+*.db
+!seed/demo.db
+__pycache__/
+*.pyc
+.venv/
+services/dealscout_fdd/us_ratios_local.json
+site/

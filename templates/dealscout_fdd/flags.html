@@ -1,0 +1,20 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="stack">
+  {% include "dealscout_fdd/_nav.html" %}
+  {% for f in flags %}
+  <div class="card card-pad stmt-wrap" style="border-left: 5px solid {{ groups.risk.color if f.rows else 'var(--forest)' }};">
+    <h3 style="font-family: var(--font-display); margin:0;">{{ f.title }}
+      <span class="pill {{ 'pill-red' if f.rows else 'pill-forest' }}">{{ f.rows|length ~ ' found' if f.rows else 'none found' }}</span></h3>
+    <p class="page-subtitle">{{ f.test }}</p>
+    {% if f.rows %}
+    <table class="data-table">
+      <thead><tr>{% for c in f.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in f.rows %}<tr>{% for cell in row %}<td>{{ type_labels.get(cell, cell) if f.labels else cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <p class="page-subtitle">These are screening tests. A flag is a question to ask, not a finding.</p>
+</div>
+{% endblock %}

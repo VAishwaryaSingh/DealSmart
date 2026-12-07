@@ -1,0 +1,34 @@
+{% extends "deal_workspace.html" %}
+{% from "dealscout_fdd/_macros.html" import money %}
+{% block module_content %}
+<div class="stack">
+  {% include "dealscout_fdd/_nav.html" %}
+  {% if error %}<div class="card card-pad nd-warn">{{ error }}</div>{% endif %}
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin:0 0 4px;">Ledger reconciliation</h3>
+    <p class="page-subtitle">Does the uploaded ledger agree to the company's accounts? Differences over {{ '%.1f'|format(tolerance * 100) }}% of a line need explaining before relying on the EBITDA analysis. Costs are positive here.</p>
+  </div>
+  {% for v in views %}
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">{{ v.period.label }}
+      <span class="pill {{ {'ok': 'pill-forest', 'differences': 'pill-red', 'none': 'pill-muted'}[v.status] }}">{{ {'ok': 'Agrees', 'differences': 'Differences', 'none': 'Not reconciled'}[v.status] }}</span></h3>
+    <table class="data-table">
+      <thead><tr><th>Line</th><th class="amount">Per ledger</th><th class="amount">Per accounts</th><th class="amount">Difference</th><th>Check</th></tr></thead>
+      <tbody>{% for c in v.lines %}
+        <tr><td>{{ c.title }}</td><td class="amount">{{ money(c.ledger) }}</td>
+          <td class="amount">{% if c.accounts is not none %}{{ money(c.accounts) }}{% else %}&ndash;{% endif %}</td>
+          <td class="amount">{% if c.difference is not none %}{{ money(c.difference) }}{% else %}&ndash;{% endif %}</td>
+          <td>{% if c.ok is not none %}<span class="pill {{ 'pill-forest' if c.ok else 'pill-red' }}">{{ 'Within tolerance' if c.ok else 'Investigate' }}</span>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% if v.figures %}<p class="page-subtitle">Accounts source: {{ v.figures.source or 'not stated' }}</p>{% endif %}
+    <form method="post" action="{{ url_for('dealscout_fdd.tieout_page', deal_id=deal.id) }}" class="nd-form write-only">
+      <input type="hidden" name="period_label" value="{{ v.period.label }}">
+      {% for key, title in lines %}<label>{{ title }} per accounts<input name="{{ key }}" required value="{{ '%.2f'|format(v.figures[key]) if v.figures }}"></label>{% endfor %}
+      <label>Source of the figures<input name="source" placeholder="e.g. FY25 signed accounts" value="{{ v.figures.source if v.figures }}"></label>
+      <div><button class="btn btn-primary" type="submit">Save and compare</button></div>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

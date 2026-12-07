@@ -1,0 +1,4 @@
+# Full local install, including uploads. Install torch first (CPU build):
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+-r requirements-demo.txt
+sentence-transformers==5.6.0

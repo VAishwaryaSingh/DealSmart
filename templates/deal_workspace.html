@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ deal.name }} — DealSmart{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ deal.name }}</h1>
+    <p class="page-subtitle">{{ deal.industry or 'No industry set' }}{% if deal.description %} &middot; {{ deal.description }}{% endif %}</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    {% for key, mod in modules.items() %}
+      {% set status = module_statuses.get(key) %}
+      {% if mod.available %}
+      <a class="module-tile {% if key == active_module %}active{% endif %}"
+         href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal.id) if key == 'dealscout_fdd' else url_for('net_debt.schedule_page', deal_id=deal.id) if key == 'net_debt_builder' else '#' }}">
+        <div class="tile-label">{{ mod.label }}</div>
+        <div class="tile-tagline">{{ mod.tagline }}</div>
+        {% if status %}
+          {% if status.status == 'complete' %}<span class="pill pill-forest" style="margin-top:6px;">Complete</span>{% endif %}
+          {% if status.status == 'processing' %}<span class="pill pill-amber" style="margin-top:6px;">Processing</span>{% endif %}
+          {% if status.status == 'error' %}<span class="pill pill-red" style="margin-top:6px;">Error</span>{% endif %}
+        {% endif %}
+      </a>
+      {% else %}
+      <div class="module-tile disabled">
+        <div class="tile-label">{{ mod.label }}</div>
+        <div class="tile-tagline">{{ mod.tagline }}</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="module-pane">
+    {% block module_content %}
+    <div class="card coming-soon-panel">
+      <div class="icon">&#128193;</div>
+      <p>Select a module from the left to get started.</p>
+    </div>
+    {% endblock %}
+  </div>
+</div>
+{% endblock %}

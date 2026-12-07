@@ -1,0 +1,75 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="stack">
+  {% include "dealscout_fdd/_nav.html" %}
+  <div class="card card-pad">
+    <div class="subnav">
+      {% for key, label in industries.items() %}
+      <a class="{{ 'on' if key == industry }}" href="{{ url_for('dealscout_fdd.industry_page', deal_id=deal.id, period=period.key, industry=key, size=size, region=region) }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+    <form method="get" action="{{ url_for('dealscout_fdd.industry_page', deal_id=deal.id) }}" style="margin-top:14px;">
+      <input type="hidden" name="period" value="{{ period.key }}">
+      <input type="hidden" name="industry" value="{{ industry }}">
+      <label for="size"><strong>Revenue size band</strong></label>
+      <select id="size" name="size" onchange="this.form.submit()">
+        {% for key, label in size_bands.items() %}<option value="{{ key }}" {{ 'selected' if key == size }}>{{ label }}{{ ' (this company)' if key == own_size }}</option>{% endfor %}
+      </select>
+      <label for="region" style="margin-left:18px;"><strong>Region</strong></label>
+      <select id="region" name="region" onchange="this.form.submit()">
+        {% for key, label in regions.items() %}<option value="{{ key }}" {{ 'selected' if key == region }}>{{ label }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit">Apply</button></noscript>
+    </form>
+    {% if assumed %}<p class="page-subtitle">This deal's industry isn't recognised, so Professional / IT services is shown by default. Pick the right one above.</p>{% endif %}
+    {% if size != own_size %}<p class="page-subtitle">You are comparing against a different size band from this company's own ({{ size_bands[own_size] }}).</p>{% endif %}
+  </div>
+
+  <div class="card card-pad">
+    <strong>What the region changes:</strong> the public-company average margins{% if uk_sectors %} and the UK balance sheet tables{% endif %}{% if us_sector %} and the US ratio table{% endif %}.
+    The benchmark ranges and the green / red results do <strong>not</strong> change by region.
+    {% if reference %}<div class="page-subtitle">{{ regions[region] }}: {{ reference.note }}</div>
+    {% elif region == 'uk' %}<div class="page-subtitle">The UK source (CFO Pal) covers balance sheet figures only, so there are no UK margin averages. See the tables at the bottom.</div>
+    {% else %}<div class="page-subtitle">No published figures for {{ regions[region] }} in the sources used.</div>{% endif %}
+  </div>
+
+  {% set illustrative = measures|selectattr('illustrative')|list|length %}
+  {% if illustrative %}
+  <div class="card card-pad" style="background: var(--amber-tint); border-color: var(--amber-flag);">
+    <strong>{{ illustrative }} of {{ measures|length }} ranges on this page are illustrative placeholders, not published benchmarks.</strong>
+    Their green and red results are indicative only, shown dashed and in italics. Replace them with a sourced benchmark before using this in a deal.
+  </div>
+  {% endif %}
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">{{ industries[industry] }}, {{ size_bands[size] }}: {{ period.label }}</h3>
+    <p class="page-subtitle">
+      <span class="pos"><strong>{{ measures|selectattr('tone', 'equalto', 'good')|list|length }} good</strong></span> &middot;
+      <span class="neg"><strong>{{ measures|selectattr('tone', 'equalto', 'bad')|list|length }} lacking</strong></span> &middot;
+      {{ measures|selectattr('tone', 'equalto', 'none')|list|length }} not compared
+    </p>
+    <table class="data-table bench">
+      <thead><tr><th>Measure</th><th>Industry benchmark</th><th class="amount">This company</th><th>Position</th><th>Comment</th></tr></thead>
+      <tbody>{% for m in measures %}
+        <tr class="{{ 'indicative' if m.illustrative }}">
+          <td>{{ m.name }}</td>
+          <td><span class="mono">{{ m.benchmark }}</span><br>
+              {% if m.source.url %}<a class="pill pill-forest" href="{{ m.source.url }}" target="_blank" rel="noopener">{{ m.source.label }}</a>
+              {% else %}<span class="pill {{ 'pill-amber' if m.illustrative else 'pill-muted' }}">{{ m.source.label }}</span>{% endif %}
+              {% if m.public is not none %}<div class="page-subtitle" style="font-size:11.5px;">{{ m.public }}</div>{% endif %}</td>
+          <td class="amount">{% if m.client %}{{ m.client }}{% else %}&ndash;{% endif %}</td>
+          <td><span class="pill {{ {'good': 'pill-forest', 'bad': 'pill-red', 'none': 'pill-muted'}[m.tone] }}">{{ m.position }}{{ ' (indicative)' if m.illustrative and m.tone != 'none' }}</span></td>
+          <td class="tone-{{ m.tone }}">{{ m.comment }}{% if m.basis %}<div class="page-subtitle" style="font-size:11.5px;">{{ m.basis }}</div>{% endif %}</td>
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+    <div class="footnotes">
+      {% if reference %}<p><strong>Public-company average:</strong> <a href="{{ public_url }}" target="_blank" rel="noopener">NYU Stern (Damodaran)</a>, sector "{{ reference.sector }}", {{ regions[region] }}, {{ '{:,}'.format(reference.firms) }} firms, January 2026. Listed companies, not split by size, shown for context and not used in the verdict.</p>{% endif %}
+      {% if industry == 'saas' %}<p><strong>The SaaS CFO 2026:</strong> modeled 25th to 75th percentile planning estimates by recurring-revenue band, not pooled survey results. Retention and payback use midpoints of its source ranges. Its bands are published in US dollars and are applied here without currency conversion: "Under £5M" uses its $1&ndash;5M column and "Over £50M" its $50&ndash;100M column. This company's figures come from billed revenue in the ledger.</p>{% endif %}
+    </div>
+  </div>
+
+  {% include "dealscout_fdd/_uk_balance.html" %}
+  {% include "dealscout_fdd/_us_ratios.html" %}
+</div>
+{% endblock %}

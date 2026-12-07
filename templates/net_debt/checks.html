@@ -1,0 +1,38 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="stack">
+  {% include "net_debt/_nav.html" %}
+  {% for w in warnings %}<div class="card card-pad nd-warn">{{ w }}</div>{% endfor %}
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">No double counting: net debt v NWC v excluded</h3>
+    <p class="page-subtitle">Each balance sheet line needs exactly one tick. This checks only the lines listed, so add any that are missing from the trial balance.</p>
+    <form method="post" action="{{ url_for('net_debt.save_mapping', deal_id=deal.id) }}">
+      <table class="data-table">
+        <thead><tr><th>Ref</th><th>Account</th><th>Net debt</th><th>NWC</th><th>Excluded</th><th>Check</th></tr></thead>
+        <tbody>{% for m in mapping %}
+          <tr><td>{{ m.ref }}</td><td>{{ m.name }}</td>
+            {% for key in ('net_debt', 'nwc', 'excluded') %}<td><input type="checkbox" name="{{ key }}:{{ m.ref }}" aria-label="{{ m.ref }} {{ key }}" {{ 'checked' if m[key] }}></td>{% endfor %}
+            <td><span class="pill {{ 'pill-forest' if m.status == 'OK' else 'pill-red' }}">{{ m.status }}</span></td></tr>
+        {% endfor %}
+          <tr><td><input name="new_ref" placeholder="Add ref" size="8"></td><td colspan="5"><input name="new_name" placeholder="Account name"></td></tr>
+        </tbody>
+      </table>
+      <button class="btn btn-primary" type="submit">Save mapping</button>
+    </form>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Completeness: debt and debt-like items</h3>
+    <p class="page-subtitle">Matched on line names, so confirm each one. "Not in schedule" means ask management and record that there is none.</p>
+    <table class="data-table">
+      <thead><tr><th>Item</th><th>Usual treatment</th><th>In this schedule</th></tr></thead>
+      <tbody>{% for label, status, found in checklist %}
+        <tr><td>{{ label }}</td><td>{{ status }}</td>
+          <td>{% if found %}{{ found|join('; ') }}{% else %}<span class="pill pill-amber">Not in schedule</span>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <p class="page-subtitle">Also consider cash-like items (non-core investments, refundable deposits, agreed tax repayments, surplus assets for sale) and trapped cash (tills, overseas, security deposits, regulatory ring-fencing, client money, limited distributable reserves). VAT and payroll taxes are usually working capital unless in arrears.</p>
+    <div class="footnotes">Treatment per ICAEW Best-Practice Guideline 64. The final classification is negotiated deal by deal.</div>
+  </div>
+</div>
+{% endblock %}

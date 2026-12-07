@@ -1,0 +1,18 @@
+{% if us_sector and us_link_only %}
+<div class="card card-pad">
+  <h3 style="font-family: var(--font-display); margin-top:0;">US listed-company ratios: {{ us_sector.name }}</h3>
+  <p class="page-subtitle">See <a href="{{ us_sector.url }}" target="_blank" rel="noopener">ReadyRatios</a> for current figures.</p>
+</div>
+{% elif us_sector %}
+<div class="card card-pad stmt-wrap">
+  <h3 style="font-family: var(--font-display); margin-top:0;">US listed-company medians: {{ us_sector.name }}</h3>
+  <p class="page-subtitle">{{ us_year }}, not split by size. Listed companies are usually far larger than a private target, so treat as context.</p>
+  <table class="data-table">
+    <thead><tr><th>Ratio</th><th class="amount">US median</th></tr></thead>
+    <tbody>{% for key, label, fmt in us_ratios %}
+      <tr><td>{{ label }}</td><td class="amount">{{ fmt.format(us_sector['values'][key]) }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <div class="footnotes">Source: <a href="{{ us_sector.url }}" target="_blank" rel="noopener">ReadyRatios</a>, calculated from SEC filings.</div>
+</div>
+{% endif %}

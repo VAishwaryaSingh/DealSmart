@@ -1,0 +1,89 @@
+{% extends "deal_workspace.html" %}
+{% from "dealscout_fdd/_macros.html" import money, change %}
+{% block module_content %}
+<div class="stack" id="fdd-root" data-deal-id="{{ deal.id }}">
+  {% include "dealscout_fdd/_nav.html" %}
+
+  <div class="card card-pad">
+    <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;">
+      <div class="stats">
+        <div><div class="page-subtitle">Reported EBITDA</div><div class="value">{{ money(ebitda.reported) }}</div></div>
+        <div><div class="page-subtitle">Net change</div><div class="value">{{ change(ebitda.change) }}</div></div>
+        <div><div class="page-subtitle">Adjusted EBITDA</div><div class="value" style="color:var(--brass-hover)">{{ money(ebitda.adjusted) }}</div></div>
+      </div>
+      <div>
+        <a class="btn btn-secondary" href="{{ url_for('dealscout_fdd.export', deal_id=deal.id) }}">Export Excel (all months)</a>
+        <a class="btn btn-ghost write-only" href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal.id, reupload=1) }}">New GL</a>
+      </div>
+    </div>
+    {% if summary and summary.reported_ebitda_source == 'user_supplied' and period.key == 'all' %}
+    <p class="page-subtitle">You entered a reported EBITDA of {{ money(summary.reported_ebitda) }}. This statement is built from the ledger, which gives {{ money(ebitda.reported) }}.</p>
+    {% endif %}
+  </div>
+
+  <div class="card card-pad legend">
+    {% for g in totals %}
+    <div class="box" style="--c: {{ g.color }}">
+      <strong style="color:{{ g.color }}">{{ g.label }}</strong><br>
+      {{ g.count }} item{{ '' if g.count == 1 else 's' }}{% if g.amount is not none %} &middot; {{ change(g.amount) }}{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin:0 0 4px;">EBITDA statement: {{ period.label }}</h3>
+    <p class="page-subtitle">Click any line or number for its analysis. Adjusted is always Reported + Change. Costs are shown in brackets; green raises EBITDA, red lowers it.</p>
+    <table class="data-table stmt">
+      <thead><tr><th>Line</th><th class="amount">Reported</th><th class="amount">Change +/&minus;</th><th class="amount">Adjusted</th><th>Adjustments &amp; risks</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        {% if row.kind == 'header' %}
+        <tr class="section"><td colspan="5">{{ row.label }}</td></tr>
+        {% else %}
+        {% set url = url_for('dealscout_fdd.line_analysis', deal_id=deal.id, kind=row.kind, key=row.key, period=period.key) %}
+        <tr class="{{ 'total' if row.kind == 'total' }} {{ 'ebitda' if row.key == 'ebitda' }}">
+          <td class="line-label"><a href="{{ url }}">{{ row.label }}</a></td>
+          <td class="amount"><a href="{{ url }}">{{ money(row.reported) }}</a></td>
+          <td class="amount"><a href="{{ url }}">{{ change(row.change) }}</a></td>
+          <td class="amount"><a href="{{ url }}">{{ money(row.adjusted) }}</a></td>
+          <td>
+            {% if row.kind != 'total' %}
+              {% for a in row['items'] %}
+              <a class="chip {{ 'off' if not a.included }}" style="--c: {{ groups[a.group].color }}" title="{{ a.label }}"
+                 href="{{ url_for('dealscout_fdd.item_analysis', deal_id=deal.id, adjustment_id=a.id) }}">{{ type_labels.get(a.adjustment_type, a.adjustment_type) }}</a>
+              {% endfor %}
+              {% if row.risks %}<a class="chip" style="--c: {{ groups.risk.color }}" href="{{ url }}#risks">{{ row.risks|length }} risk{{ 's' if row.risks|length > 1 }}</a>{% endif %}
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "dealscout_fdd/_overview.html" %}
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">QoE adjustments &amp; non-recurring items</h3>
+    <table class="data-table stmt">
+      <thead><tr><th>Group</th><th>Item</th><th>Account</th><th class="amount">EBITDA effect</th></tr></thead>
+      <tbody>
+      {% for a in adjustments|sort(attribute='group') %}
+        {% set url = url_for('dealscout_fdd.item_analysis', deal_id=deal.id, adjustment_id=a.id) %}
+        <tr>
+          <td><span class="chip" style="--c: {{ groups[a.group].color }}">{{ groups[a.group].label }}</span></td>
+          <td class="line-label"><a href="{{ url }}">{{ a.label }}</a>{% if not a.included %} <span class="pill pill-muted">excluded</span>{% endif %}</td>
+          <td>{{ a.account_name or '—' }}</td>
+          <td class="amount"><a href="{{ url }}">{% if a.adjustment_type == 'related_party_transaction' and not a.impact_amount %}to quantify{% else %}{{ change(a.impact_amount) }}{% endif %}</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No adjustments identified.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="page-subtitle">Proposed by keyword rules (or Claude when an API key is set). Check each against source documents before relying on it. {{ risks|length }} further risk flag{{ '' if risks|length == 1 else 's' }} sit on the lines above.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/fdd_statement.js') }}"></script>{% endblock %}

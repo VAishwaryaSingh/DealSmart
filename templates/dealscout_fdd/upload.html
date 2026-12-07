@@ -1,0 +1,33 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="card card-pad">
+  <h2 style="font-family: var(--font-display); margin-top:0;">Upload General Ledger</h2>
+  <p style="color: var(--text-muted); font-size: 14px;">
+    CSV or Excel export of the target company's GL. DealScout FDD auto-detects common column
+    naming (Date/Txn Date/Posting Date, Account, Description/Memo, Amount or Debit/Credit,
+    Customer). See <a href="{{ url_for('views.methodology') }}">how this works</a>.
+  </p>
+
+  {% if status and status.status == 'error' %}
+  <div class="card-pad" style="background: var(--redline-tint); border-radius: 8px; margin-bottom: 16px;">
+    <strong style="color: var(--redline);">Last run failed:</strong>
+    <span style="color: var(--ink);">{{ status.error_message }}</span>
+  </div>
+  {% endif %}
+
+  <div class="dropzone" id="dropzone">
+    <div id="dropzone-label"><strong>Drop your GL file here</strong> or click to browse</div>
+    <input type="file" id="file-input" accept=".csv,.xlsx,.xls" style="display:none;">
+  </div>
+
+  <div class="field" style="margin-top: 20px;">
+    <label for="reported-ebitda">Reported EBITDA (optional)</label>
+    <input type="text" id="reported-ebitda" placeholder="Leave blank to derive from the GL">
+  </div>
+
+  <button class="btn btn-primary" id="run-btn" data-deal-id="{{ deal.id }}" disabled>Run Analysis</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/fdd_upload.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="stack">
+  {% include "net_debt/_nav.html" %}
+  {% macro num(v) %}{% if v is not none %}{{ '%g'|format(v) if v == v|int else v }}{% endif %}{% endmacro %}
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">{{ 'Edit line: ' ~ item.name if item else 'Add a line' }}</h3>
+    <form method="post" action="{{ url_for('net_debt.save_item', deal_id=deal.id) }}" class="nd-form">
+      {% if item %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}
+      <label>Section<select name="section">{% for key, title in sections.items() %}<option value="{{ key }}" {{ 'selected' if item and item.section == key }}>{{ title }}</option>{% endfor %}</select></label>
+      <label>Name<input name="name" required value="{{ item.name if item }}"></label>
+      <label>Ref<input name="ref" value="{{ item.ref if item }}"></label>
+      {% for d in s.dates %}<label>{{ d }} (&pound;'000)<input name="value_{{ loop.index }}" value="{{ num(item['values'][loop.index0]) if item }}"></label>{% endfor %}
+      <label>Buyer position (blank = same)<input name="buyer" value="{{ num(item.buyer) if item }}"></label>
+      <label>Seller position (blank = same)<input name="seller" value="{{ num(item.seller) if item }}"></label>
+      <label>Rationale<input name="rationale" value="{{ item.rationale if item }}"></label>
+      <label class="nd-check"><input type="checkbox" name="is_lease" {{ 'checked' if item and item.tag == 'lease' }}> IFRS 16 lease (reported debt only)</label>
+      <div>
+        <button class="btn btn-primary" type="submit">Save line</button>
+        {% if item %}<button class="btn btn-ghost" type="submit" name="delete" value="1" onclick="return confirm('Delete this line?')">Delete line</button>
+        <a class="btn btn-ghost" href="{{ url_for('net_debt.inputs_page', deal_id=deal.id) }}">Cancel</a>{% endif %}
+      </div>
+    </form>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Deal settings (&pound;'000)</h3>
+    <form method="post" action="{{ url_for('net_debt.save_settings', deal_id=deal.id) }}" class="nd-form">
+      {% for n in range(3) %}<label>Column {{ n + 1 }} label<input name="date_{{ n }}" value="{{ s.dates[n] }}"></label>{% endfor %}
+      {% for key, title in [('ebitda_post', 'Post-IFRS 16 EBITDA'), ('rent', 'IFRS 16 rent'), ('interest', 'Cash interest')] %}
+        {% for n in range(3) %}<label>{{ title }}, {{ s.dates[n] }}<input name="{{ key }}_{{ n }}" value="{{ num(s[key][n]) }}"></label>{% endfor %}
+      {% endfor %}
+      <label>EV / EBITDA multiple<input name="multiple" value="{{ num(s.multiple) }}"></label>
+      <label>Actual NWC<input name="nwc_actual" value="{{ num(s.nwc_actual) }}"></label>
+      <label>NWC peg<input name="nwc_peg" value="{{ num(s.nwc_peg) }}"></label>
+      <label>EBITDA basis<select name="basis"><option value="pre">Pre-IFRS 16</option><option value="post" {{ 'selected' if s.basis == 'post' }}>Post-IFRS 16</option></select></label>
+      <label>Completion mechanism<select name="mechanism">{% for key, title in mechanisms.items() %}<option value="{{ key }}" {{ 'selected' if s.mechanism == key }}>{{ title }}</option>{% endfor %}</select></label>
+      <label>Daily value accrual (locked box)<input name="daily_accrual" value="{{ num(s.daily_accrual) }}"></label>
+      <label>Days to completion<input name="days" value="{{ num(s.days) }}"></label>
+      <label>Leakage identified<input name="leakage" value="{{ num(s.leakage) }}"></label>
+      <div><button class="btn btn-primary" type="submit">Save settings</button></div>
+    </form>
+  </div>
+  {% include "net_debt/_upload.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Methodology — DealSmart{% endblock %}
+{% block content %}
+<div class="page-header"><div>
+  <h1 class="page-title">How DealSmart works</h1>
+  <p class="page-subtitle">What is calculated, what is proposed by rules or AI, and what still needs a person.</p>
+</div></div>
+<div class="stack">
+{% for title, text in [
+  ('1. Reading the ledger', 'A CSV or Excel general ledger is parsed (common column names and debit/credit splits are recognised). Accounts are classified into revenue, cost of sales, operating expenses and other by keyword rules, with Claude used for unclear account names only when an API key is set.'),
+  ('2. EBITDA statement', 'Reported figures are ledger totals for rolling 12-month periods. Adjusted is always Reported plus Change. Each line opens its entries and adjustments.'),
+  ('3. Proposing adjustments', 'With no API key, which is how this demo runs, keyword rules on entry descriptions propose the adjustments (for example insurance proceeds, one-off settlements, owner-related items). With a key, flagged entries are sent to Claude for classification instead. Either way they are proposals to check against documents.'),
+  ('4. Flagging unusual entries', 'On upload, a small language model running on the same machine and an Isolation Forest score each entry for how unusual it is. Separate rule tests cover month-end spikes, round-number or weekend postings, duplicates, missing costs and customer concentration.'),
+  ('5. Ledger reconciliation', 'Ledger revenue and costs are compared with figures typed in from the company accounts, with a 0.5% tolerance per line.'),
+  ('6. Revenue quality and industry measures', 'Customer concentration, revenue bridge, cohort retention and price against volume (transaction count stands in for volume). Industry ranges marked Illustrative are placeholders, not published benchmarks.'),
+  ('7. Net debt and equity bridge', 'Reported debt and cash are adjusted for debt-like items and restricted cash, then bridged from enterprise value to equity value, with buyer and seller positions. Treatment notes follow ICAEW Corporate Finance Faculty Best-Practice Guideline 64, Completion Mechanisms.'),
+  ('What it does not do', 'It does not audit the data, inspect source documents or replace professional judgement. Working capital peg, proof of cash and pro forma modules are not built yet. If an API key is set, account names, flagged entries and customer concentration figures are sent to Anthropic.') ] %}
+  <div class="card card-pad"><h3 style="font-family: var(--font-display); margin:0 0 6px;">{{ title }}</h3><p style="margin:0;">{{ text }}</p></div>
+{% endfor %}
+</div>
+{% endblock %}

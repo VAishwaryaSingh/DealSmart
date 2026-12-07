@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}DealSmart{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{{ 'demo-mode' if demo }}">
+  {% if demo %}<div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>{% endif %}
+  <div class="topbar">
+    <a href="{{ url_for('views.deal_room') }}" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="{{ url_for('views.deal_room') }}">Deal Room</a>
+      <a href="{{ url_for('views.methodology') }}">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    {% block content %}{% endblock %}
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,10 @@
+<div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+  <div class="subnav">
+    {% for ep, label in [('schedule_page', 'Net debt schedule'), ('bridge_page', 'Equity bridge & negotiation'), ('checks_page', 'Checks'), ('inputs_page', 'Inputs')] %}
+    <a class="{{ 'on' if tab == ep }}{{ ' write-only' if ep == 'inputs_page' }}" href="{{ url_for('net_debt.' ~ ep, deal_id=deal.id) }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('net_debt.export', deal_id=deal.id) }}">Export Excel</a>
+</div>
+{% if error %}<div class="card card-pad nd-warn">{{ error }}</div>{% endif %}
+{% if s.illustrative %}<div class="card card-pad nd-warn"><strong>Worked example, not a real company.</strong> Figures are illustrative and are not taken from this deal's ledger.</div>{% endif %}

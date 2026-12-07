@@ -1,0 +1,24 @@
+{% for sector in uk_sectors %}
+<div class="card card-pad stmt-wrap">
+  <h3 style="font-family: var(--font-display); margin-top:0;">UK balance sheet benchmarks: {{ sector.name }}</h3>
+  <p class="page-subtitle">Median, with lower to upper quartile underneath. In pounds, sized by employees (not by the revenue band above). Not compared with this company: a profit and loss ledger holds no balance sheet.</p>
+  <table class="data-table">
+    <thead><tr><th>Measure</th>{% for band in sector.bands %}<th class="amount">{{ band }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for key, label in uk_figures %}
+      <tr><td>{{ label }}</td>
+        {% for band, figures in sector.bands.items() %}
+        {% set low, mid, high, count = figures[key] %}
+        <td class="amount">
+          {% if key == 'current' %}<strong>{{ '%.2f'|format(mid) }}x</strong><br><span class="page-subtitle">{{ '%.2f'|format(low) }}x to {{ '%.2f'|format(high) }}x</span>
+          {% else %}<strong>£{{ '{:,}'.format(mid) }}</strong><br><span class="page-subtitle">£{{ '{:,}'.format(low) }} to £{{ '{:,}'.format(high) }}</span>{% endif %}
+          <br><span class="page-subtitle" style="font-size:11px;">{{ '{:,}'.format(count) }} companies</span>
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="footnotes">Source: <a href="{{ sector.url }}" target="_blank" rel="noopener">CFO Pal</a>, from Companies House filed accounts, 2026-Q4. Contains public sector information licensed under the Open Government Licence v3.0.</div>
+</div>
+{% endfor %}

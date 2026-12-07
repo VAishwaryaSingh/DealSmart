@@ -1,0 +1,12 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="card card-pad" style="text-align:center; padding: 56px 24px;" id="processing-panel" data-deal-id="{{ deal.id }}" data-step="{{ status.step or '' }}">
+  <div class="icon" style="font-size:28px; margin-bottom: 14px;">&#9203;</div>
+  <h2 style="font-family: var(--font-display); margin: 0 0 8px;">Analyzing the ledger…</h2>
+  <p id="step-label" style="color: var(--text-muted); margin: 0 0 22px;">{{ status.step or 'Starting' }}</p>
+  <div style="max-width: 340px; margin: 0 auto; display:flex; flex-direction:column; gap:8px; text-align:left;" id="step-list"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/fdd_stream.js') }}"></script>
+{% endblock %}

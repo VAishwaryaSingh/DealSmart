@@ -1,0 +1,76 @@
+{% extends "deal_workspace.html" %}
+{% from "net_debt/_macros.html" import k %}
+{% block module_content %}
+<div class="stack">
+  {% include "net_debt/_nav.html" %}
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Enterprise value to equity value (&pound;'000): {{ s.dates[2] }}</h3>
+    <table class="data-table stmt">
+      <thead><tr><th>Component</th><th class="amount">Base</th><th class="amount">Buyer view</th><th class="amount">Seller view</th></tr></thead>
+      <tbody>
+      {% set views = [nd, buyer, seller] %}
+      {% macro line(label, values, cls='') %}
+        <tr class="{{ cls }}"><td>{{ label }}</td>{% for v in values %}<td class="amount">{{ k(v) }}</td>{% endfor %}</tr>
+      {% endmacro %}
+      {{ line('Normalised ' ~ s.basis ~ '-IFRS 16 EBITDA', views|map(attribute='ebitda')) }}
+      <tr><td>Headline multiple</td>{% for v in views %}<td class="amount">{{ '{:.1f}'.format(s.multiple) }}x</td>{% endfor %}</tr>
+      {{ line('Headline enterprise value', views|map(attribute='ev'), 'total') }}
+      <tr><td>Less: adjusted net debt</td>{% for v in views %}<td class="amount">{{ k(-v.adjusted[2]) }}</td>{% endfor %}</tr>
+      <tr><td>NWC surplus / (shortfall): actual {{ k(s.nwc_actual) }} v peg {{ k(s.nwc_peg) }}</td>{% for v in views %}<td class="amount">{{ k(v.nwc) }}</td>{% endfor %}</tr>
+      {{ line('Implied equity value (100% of shares)', views|map(attribute='equity'), 'total ebitda') }}
+      {% if s.mechanism == 'locked_box' %}
+      {{ line('Plus: value accrual', views|map(attribute='accrual')) }}
+      <tr><td>Less: leakage</td>{% for v in views %}<td class="amount">{{ k(-v.leakage) }}</td>{% endfor %}</tr>
+      {{ line('Consideration', views|map(attribute='consideration'), 'total') }}
+      {% endif %}
+      </tbody>
+    </table>
+    <p class="page-subtitle">The NWC figures are entered by hand until the NWC Peg Analyzer is built.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Buyer v seller: disputed items (&pound;'000)</h3>
+    <table class="data-table">
+      <thead><tr><th>Item</th><th class="amount">Buyer</th><th class="amount">Seller</th><th class="amount">Equity at stake</th><th>Rationale</th></tr></thead>
+      <tbody>
+      {% for d in disputed %}
+        <tr><td>{% if demo %}{{ d.name }}{% else %}<a href="{{ url_for('net_debt.inputs_page', deal_id=deal.id, item=d.id) }}">{{ d.name }}</a>{% endif %}</td>
+          <td class="amount">{{ k(d.buyer_value) }}</td><td class="amount">{{ k(d.seller_value) }}</td>
+          <td class="amount">{{ k(d.at_stake) }}</td><td class="nd-why">{{ d.rationale }}</td></tr>
+      {% else %}
+        <tr><td colspan="5">No disputed items. Set a buyer or seller position on a line to add one.</td></tr>
+      {% endfor %}
+      {% if disputed %}<tr class="total"><td colspan="3">Total equity value at stake</td><td class="amount">{{ k(disputed|sum(attribute='at_stake')) }}</td><td></td></tr>{% endif %}
+      </tbody>
+    </table>
+    <p class="page-subtitle">If an item moves from net debt to working capital, check whether the actual NWC and the peg should change too.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Completion mechanism: {{ mechanisms[s.mechanism] }} selected</h3>
+    <table class="data-table">
+      <thead><tr><th></th><th>Completion accounts</th><th>Locked box</th></tr></thead>
+      <tbody>{% for point, ca, lb in comparison %}
+        <tr><td><strong>{{ point }}</strong></td>
+          <td class="{{ 'nd-pick' if s.mechanism == 'completion' }}">{{ ca }}</td>
+          <td class="{{ 'nd-pick' if s.mechanism == 'locked_box' }}">{{ lb }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <h4>SPA points to agree</h4>
+    <ul>
+      {% if s.mechanism == 'locked_box' %}
+      <li>Define leakage and permitted leakage (dividends, management fees, bonuses to sellers or connected persons).</li>
+      <li>Agree the value accrual: cash profits, or an interest-based daily rate.</li>
+      <li>Do enough diligence on the locked box balance sheet, as there is no later true-up.</li>
+      <li>Obtain a warranty on the accuracy of the locked box accounts.</li>
+      {% else %}
+      <li>Set the order of precedence: specific accounting policies, then consistency with last accounts, then GAAP.</li>
+      <li>Attach a pro forma completion statement showing each balance counted once.</li>
+      <li>Agree the review period, dispute notice, expert determination and information cut-off date.</li>
+      <li>Agree policies for judgemental balances such as deferred income, bonuses and provisions.</li>
+      {% endif %}
+    </ul>
+    <div class="footnotes">Source: ICAEW Corporate Finance Faculty, Best-Practice Guideline 64, Completion Mechanisms (Grant Thornton UK LLP).</div>
+  </div>
+</div>
+{% endblock %}

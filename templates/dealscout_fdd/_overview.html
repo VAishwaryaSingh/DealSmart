@@ -1,0 +1,32 @@
+{% from "dealscout_fdd/_macros.html" import money %}
+{% macro pct(v) %}{% if v is none %}&ndash;{% else %}{{ '%.1f%%'|format(v) }}{% endif %}{% endmacro %}
+<div class="card card-pad stmt-wrap">
+  <h3 style="font-family: var(--font-display); margin-top:0;">Margins and growth by period</h3>
+  <table class="data-table">
+    <thead><tr><th>Measure (adjusted basis)</th>{% for s in summary_rows %}<th class="amount">{{ s.label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for label, key, is_pct in [('Revenue','revenue',false), ('Revenue growth','revenue_growth',true), ('Gross profit','gross',false), ('Gross margin','gross_margin',true), ('Operating expenses','opex',false), ('Operating expenses % of revenue','opex_pct',true), ('Reported EBITDA','reported_ebitda',false), ('Adjusted EBITDA','ebitda',false), ('Adjusted EBITDA margin','ebitda_margin',true), ('Adjusted EBITDA growth','ebitda_growth',true)] %}
+      <tr><td>{{ label }}</td>{% for s in summary_rows %}<td class="amount">{% if is_pct %}{{ pct(s[key]) }}{% else %}{{ money(s[key]) }}{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card card-pad">
+  <h3 style="font-family: var(--font-display); margin-top:0;">Revenue quality: {{ period.label }}</h3>
+  {% if not quality %}<p class="page-subtitle">Needs a customer column in the ledger.</p>{% else %}
+  <div class="stats">
+    {% for n, share in quality.top %}<div><div class="page-subtitle">Top {{ n }} customer{{ 's' if n > 1 }}</div><div class="value">{{ pct(share) }}</div></div>{% endfor %}
+    <div><div class="page-subtitle">Repeat-customer revenue</div><div class="value">{{ pct(quality.recurring_pct) }}</div></div>
+    <div><div class="page-subtitle">Customers billed</div><div class="value">{{ quality.customers }}</div></div>
+  </div>
+  <p>Repeat {{ money(quality.recurring) }} &middot; occasional or other {{ money(quality.other) }}.
+     <span class="page-subtitle">Repeat means billed in at least {{ quality.threshold }} months of this period. It is a proxy, not contracted recurring revenue.</span></p>
+  {% if quality.new is none %}
+  <p class="page-subtitle">Customers gained and lost need a full 12 months before this period.</p>
+  {% else %}
+  <p><strong class="pos">Gained {{ quality.new|length }}</strong>{% for c, v in quality.new %} &middot; {{ c }} ({{ money(v) }}){% endfor %}<br>
+     <strong class="neg">Lost {{ quality.lost|length }}</strong>{% for c, v in quality.lost %} &middot; {{ c }} ({{ money(v) }}){% endfor %}</p>
+  {% endif %}
+  {% endif %}
+</div>

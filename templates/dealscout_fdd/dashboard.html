@@ -1,0 +1,133 @@
+{% extends "deal_workspace.html" %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block module_content %}
+<div style="display:flex; flex-direction:column; gap:20px;" data-deal-id="{{ deal.id }}" id="dashboard-root">
+  {% include "dealscout_fdd/_nav.html" %}
+
+  <div class="card card-pad" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">
+        Reported EBITDA ({{ 'user-supplied' if summary.reported_ebitda_source == 'user_supplied' else 'GL-derived' }}): {{ period.label }}
+      </div>
+      <div class="mono" style="font-size:22px; font-weight:600;">{{ '£{:,.0f}'.format(summary.reported_ebitda) if summary else '—' }}</div>
+    </div>
+    <div style="font-size:22px; color:var(--rule);">&rarr;</div>
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Management-Adjusted</div>
+      <div class="mono" id="mgmt-adjusted-ebitda-value" style="font-size:22px; font-weight:600;">—</div>
+    </div>
+    <div style="font-size:22px; color:var(--rule);">&rarr;</div>
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color: var(--brass-hover);">Normalized EBITDA</div>
+      <div class="mono" id="normalized-ebitda-value" style="font-size:26px; font-weight:700; color:var(--brass-hover);">—</div>
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('dealscout_fdd.export', deal_id=deal.id) }}">Export Excel (all months)</a>
+    <a class="btn btn-ghost write-only" href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal.id, reupload=1) }}">Re-run with new GL</a>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">EBITDA Bridge: {{ period.label }}</h3>
+    <div style="height: 340px;"><canvas id="bridge-chart"></canvas></div>
+  </div>
+
+  <div class="card card-pad">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="font-family: var(--font-display); margin:0;">QofE Adjustment Schedule</h3>
+      <button class="btn btn-ghost write-only" id="add-manual-btn" {% if not can_add %}style="display:none"{% endif %}>+ Add Management Adjustment</button>
+    </div>
+    <table class="data-table">
+      <thead><tr>
+        <th></th><th>Tier</th><th>Type</th><th>Description</th><th>Amount</th><th>Confidence</th><th>Rationale</th><th></th>
+      </tr></thead>
+      <tbody id="adjustments-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Revenue Quality: {{ period.label }}</h3>
+    {% if not concentration %}
+    <p style="color: var(--text-muted); font-size: 13.5px;">No customer-level data in this GL — concentration and revenue-quality analysis require a Customer column.</p>
+    {% else %}
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+      <div>
+        <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
+          <strong>Top Customer Concentration</strong>
+          {% if summary and summary.hhi %}<span class="pill pill-amber">HHI {{ summary.hhi }}</span>{% endif %}
+        </div>
+        {% if concentration_narrative %}<p style="font-size:13px; color:var(--text-muted);">{{ concentration_narrative }}</p>{% endif %}
+        <div style="height:220px;"><canvas id="concentration-chart"></canvas></div>
+      </div>
+      <div>
+        <strong>Customer Revenue Bridge</strong>
+        <p style="font-size:12px; color:var(--text-muted); margin: 2px 0 0;">{{ compared or 'Needs a full 12 months before this period to compare against.' }}</p>
+        <div style="height:220px; margin-top:8px;"><canvas id="bridge-customer-chart"></canvas></div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: minmax(0, 1fr); gap:26px; margin-top:26px;">
+      <div>
+        <strong>Cohort Retention</strong>
+        <p style="font-size:12px; color:var(--text-muted); margin: 2px 0 0;">Tracked from the start of the ledger to the end of the selected period.</p>
+        <div id="cohort-table-wrap" style="overflow-x:auto; margin-top:8px;"></div>
+      </div>
+      <div>
+        <strong>Pricing vs. Volume Decomposition</strong>
+        <p style="font-size:12px; color:var(--text-muted); margin: 2px 0 8px;">Volume is proxied by transaction count (no unit/quantity column detected).</p>
+        <div style="height:260px;"><canvas id="price-volume-chart"></canvas></div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card card-pad" style="background: var(--brass-tint); border-color: var(--brass);">
+    <strong>How This Works</strong>
+    <p style="font-size: 13.5px; margin: 6px 0 0; color: var(--ink);">
+      {{ period.label }} has {{ adjustments|length }} adjustment{{ 's' if adjustments|length != 1 else '' }}; the ledger has
+      {{ upload.row_count if upload else '—' }} parsed rows. Local embeddings + an Isolation Forest score statistical
+      outliers. Adjustments are proposed by Claude when an API key is set, otherwise by keyword rules, and
+      management adjustments can be added by hand. Every adjustment above is a toggle.
+      <a href="{{ url_for('views.methodology') }}">Read the full methodology &rarr;</a>
+    </p>
+  </div>
+
+</div>
+
+<div class="modal-overlay hidden" id="manual-adj-modal">
+  <div class="modal">
+    <h2>Add Management Adjustment</h2>
+    <div class="field">
+      <label for="manual-label">Description</label>
+      <input id="manual-label" type="text" placeholder="e.g. Owner salary normalization">
+    </div>
+    <div class="field">
+      <label for="manual-amount">EBITDA Impact (£, negative to deduct)</label>
+      <input id="manual-amount" type="text" placeholder="e.g. 50000">
+    </div>
+    <div class="field">
+      <label for="manual-rationale">Rationale (optional)</label>
+      <textarea id="manual-rationale" rows="2"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="manual-adj-cancel">Cancel</button>
+      <button class="btn btn-primary" id="manual-adj-submit">Add</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__FDD_DATA__ = {
+  summary: {{ summary | tojson }},
+  adjustments: {{ adjustments | tojson }},
+  concentration: {{ concentration | tojson }},
+  revenue_bridge: {{ revenue_bridge | tojson }},
+  cohort_retention: {{ cohort_retention | tojson }},
+  price_volume: {{ price_volume | tojson }},
+  adjustment_type_labels: {{ adjustment_type_labels | tojson }},
+  deal_id: {{ deal.id }}
+};
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/fdd_dashboard.js') }}"></script>
+{% endblock %}

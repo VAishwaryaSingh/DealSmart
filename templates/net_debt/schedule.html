@@ -1,0 +1,55 @@
+{% extends "deal_workspace.html" %}
+{% from "net_debt/_macros.html" import k, ratio %}
+{% block module_content %}
+<div class="stack">
+  {% include "net_debt/_nav.html" %}
+  <div class="card card-pad">
+    <div class="stats">
+      <div><div class="page-subtitle">Reported net debt</div><div class="value">&pound;{{ k(nd.reported[2]) }}k</div></div>
+      <div><div class="page-subtitle">Adjustments</div><div class="value">{{ k(nd.adjusted[2] - nd.reported[2]) }}k</div></div>
+      <div><div class="page-subtitle">Adjusted net debt</div><div class="value" style="color:var(--brass-hover)">&pound;{{ k(nd.adjusted[2]) }}k</div></div>
+      <div><div class="page-subtitle">Implied equity value</div><div class="value">&pound;{{ k(nd.equity) }}k</div></div>
+    </div>
+    <p class="page-subtitle">At {{ s.dates[2] }}. {{ mechanisms[s.mechanism] }}, {{ s.basis }}-IFRS 16 basis.</p>
+  </div>
+  {% for w in warnings %}<div class="card card-pad nd-warn">{{ w }}</div>{% endfor %}
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin:0 0 4px;">Adjusted net debt schedule (&pound;'000)</h3>
+    <p class="page-subtitle">Debt and debt-like items are positive because they reduce equity value. Cash is shown in brackets.{% if not demo %} Click a line to edit it.{% endif %}</p>
+    <table class="data-table stmt">
+      <thead><tr><th>Line item</th><th>Ref</th>{% for d in s.dates %}<th class="amount">{{ d }}</th>{% endfor %}<th>Rationale</th></tr></thead>
+      <tbody>
+      {% macro total_row(label, values, cls='total') %}
+        <tr class="{{ cls }}"><td colspan="2">{{ label }}</td>{% for v in values %}<td class="amount">{{ k(v) }}</td>{% endfor %}<td></td></tr>
+      {% endmacro %}
+      {% for key, title in sections.items() %}
+        {% if nd.rows[key] %}
+        <tr class="section"><td colspan="6">{{ title }}</td></tr>
+        {% for i in nd.rows[key] %}
+        <tr>
+          <td class="line-label">{% if i.id and not demo %}<a href="{{ url_for('net_debt.inputs_page', deal_id=deal.id, item=i.id) }}">{{ i.name }}</a>{% else %}{{ i.name }}{% endif %}
+            {% if i.id and (i.buyer is not none or i.seller is not none) %}<span class="pill pill-amber">disputed</span>{% endif %}</td>
+          <td>{{ i.ref }}</td>{% for v in i['values'] %}<td class="amount">{{ k(v) }}</td>{% endfor %}<td class="nd-why">{{ i.rationale }}</td>
+        </tr>
+        {% endfor %}
+        {{ total_row('Total ' ~ title|lower, nd.totals[key]) }}
+        {% endif %}
+        {% if key == 'cash' %}{{ total_row('Reported net debt', nd.reported) }}{% endif %}
+      {% endfor %}
+      {{ total_row('Adjusted net debt', nd.adjusted, 'total ebitda') }}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Leverage, coverage and liquidity</h3>
+    <table class="data-table">
+      <thead><tr><th>Ratio</th>{% for d in s.dates %}<th class="amount">{{ d }}</th>{% endfor %}<th>Basis</th></tr></thead>
+      <tbody>{% for label, unit, values, basis in nd.ratios %}
+        <tr><td>{{ label }}</td>{% for v in values %}<td class="amount">{{ ratio(v, unit) }}</td>{% endfor %}<td class="nd-why">{{ basis }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

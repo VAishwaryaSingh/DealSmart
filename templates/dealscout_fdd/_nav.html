@@ -1,0 +1,19 @@
+<div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+  <div class="subnav">
+    {% for ep, label in [('upload_page', 'EBITDA statement'), ('tieout_page', 'Reconciliation'), ('trends_page', 'Trends & bridge'), ('flags_page', 'Red flags'), ('industry_page', 'Industry measures'), ('charts_page', 'Revenue deep-dive')] %}
+    <a class="{{ 'on' if tab == ep }}" href="{{ url_for('dealscout_fdd.' ~ ep, deal_id=deal.id, period=period.key if period else none) }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  {% if period %}
+  <form method="get" action="{{ url_for('dealscout_fdd.' ~ tab, deal_id=deal.id) }}">
+    {% for name, value in [('industry', industry), ('size', size), ('region', region)] %}
+    {% if value %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}
+    {% endfor %}
+    <label for="period"><strong>Period</strong></label>
+    <select id="period" name="period" class="filter" onchange="this.form.submit()">
+      {% for p in periods %}<option value="{{ p.key }}" {{ 'selected' if p.key == period.key }}>{{ p.label }}</option>{% endfor %}
+    </select>
+    <noscript><button type="submit">Apply</button></noscript>
+  </form>
+  {% endif %}
+</div>

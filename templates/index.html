@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Deal Room — DealSmart{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Deal Room</h1>
+    <p class="page-subtitle">Every target company you're working, one card each.</p>
+  </div>
+</div>
+
+<div class="deal-grid">
+  <div class="new-deal-card write-only" id="new-deal-trigger">+ New Deal</div>
+  {% for deal in deals %}
+  <div class="deal-card card" style="position:relative;">
+    <button class="btn btn-ghost delete-deal-btn write-only" data-deal-id="{{ deal.id }}" title="Delete deal"
+            style="position:absolute; top:8px; right:8px; padding:2px 8px;">&times;</button>
+    <a href="{{ url_for('views.deal_workspace', deal_id=deal.id) }}" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:10px;">
+      <div class="deal-name">{{ deal.name }}</div>
+      {% if deal.industry %}<div class="deal-industry">{{ deal.industry }}</div>{% endif %}
+      <div class="deal-meta">
+        {% set fdd_status = deal.module_statuses.get('dealscout_fdd') %}
+        {% if fdd_status and fdd_status.status == 'complete' %}
+          <span class="pill pill-forest">FDD Complete</span>
+        {% elif fdd_status and fdd_status.status == 'processing' %}
+          <span class="pill pill-amber">FDD Processing</span>
+        {% elif fdd_status and fdd_status.status == 'error' %}
+          <span class="pill pill-red">FDD Error</span>
+        {% else %}
+          <span class="pill pill-muted">Not Started</span>
+        {% endif %}
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="modal-overlay hidden" id="new-deal-modal">
+  <div class="modal">
+    <h2>New Deal</h2>
+    <div class="field">
+      <label for="deal-name">Target company name</label>
+      <input id="deal-name" type="text" placeholder="e.g. Northgate Manufacturing">
+    </div>
+    <div class="field">
+      <label for="deal-industry">Industry</label>
+      <input id="deal-industry" type="text" placeholder="e.g. Industrial Services">
+    </div>
+    <div class="field">
+      <label for="deal-description">Notes (optional)</label>
+      <textarea id="deal-description" rows="2"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="new-deal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="new-deal-submit">Create Deal</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/deal_room.js') }}"></script>
+{% endblock %}

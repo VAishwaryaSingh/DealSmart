@@ -1,0 +1,15 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="stack">
+  {% if error %}<div class="card card-pad nd-warn">{{ error }}</div>{% endif %}
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Net Debt Schedule</h3>
+    <p class="page-subtitle">Reported net debt to adjusted net debt, then enterprise value to equity value. Amounts in &pound;'000. It needs balance sheet figures, which a P&amp;L ledger does not hold.</p>
+    <form method="post" action="{{ url_for('net_debt.start', deal_id=deal.id) }}">
+      <input type="hidden" name="source" value="example">
+      <button class="btn btn-primary" type="submit">Load worked example</button>
+    </form>
+  </div>
+  {% include "net_debt/_upload.html" %}
+</div>
+{% endblock %}

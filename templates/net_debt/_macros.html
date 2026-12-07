@@ -1,0 +1,6 @@
+{% macro k(v) -%}
+{%- if v is none %}n/a{% elif v|round|abs < 0.5 %}&ndash;{% elif v < 0 %}({{ '{:,.0f}'.format(-v) }}){% else %}{{ '{:,.0f}'.format(v) }}{% endif -%}
+{%- endmacro %}
+{% macro ratio(v, unit) -%}
+{%- if v is none %}n/a{% elif unit == 'x' %}{{ '{:.2f}'.format(v) }}x{% elif unit == '%' %}{{ '{:.1f}'.format(v) }}%{% else %}{{ k(v) }}{% endif -%}
+{%- endmacro %}

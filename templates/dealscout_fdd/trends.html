@@ -1,0 +1,18 @@
+{% extends "deal_workspace.html" %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>{% endblock %}
+{% block module_content %}
+<div class="stack">
+  {% include "dealscout_fdd/_nav.html" %}
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">EBITDA bridge: {{ period.label }}</h3>
+    <div style="height:340px;"><canvas id="bridge"></canvas></div>
+  </div>
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly revenue, adjusted EBITDA and gross margin</h3>
+    <p class="page-subtitle">All months in the ledger. Manual adjustments carry no date, so they are not in this chart.</p>
+    <div style="height:340px;"><canvas id="trend"></canvas></div>
+  </div>
+</div>
+<script>window.__TRENDS__ = {{ {'bridge': bridge, 'monthly': monthly} | tojson }};</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/fdd_trends.js') }}"></script>{% endblock %}

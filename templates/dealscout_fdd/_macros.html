@@ -1,0 +1,9 @@
+{% macro money(v) -%}
+{%- if v|round(2)|abs < 0.005 %}&ndash;{% elif v < 0 %}({{ '{:,.2f}'.format(-v) }}){% else %}{{ '{:,.2f}'.format(v) }}{% endif -%}
+{%- endmacro %}
+
+{% macro change(v) -%}
+{%- if v|round(2)|abs < 0.005 %}<span style="color:var(--text-muted)">&ndash;</span>
+{%- elif v > 0 %}<span class="pos">+{{ '{:,.2f}'.format(v) }}</span>
+{%- else %}<span class="neg">&minus;{{ '{:,.2f}'.format(-v) }}</span>{% endif -%}
+{%- endmacro %}
