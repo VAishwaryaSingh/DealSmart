@@ -15,7 +15,6 @@ from app import app  # noqa: E402,F401  (creates the tables)
 from services import database  # noqa: E402
 from services.dealscout_fdd import analytics, statement, tieout  # noqa: E402
 from services.dealscout_fdd.pipeline import run_fdd_pipeline  # noqa: E402
-from services import shared_uploads  # noqa: E402
 from services.net_debt import db as nd_db, example, hidden_scan  # noqa: E402
 
 deal = database.create_deal("Project Alder (synthetic demo)", "IT services",
@@ -36,13 +35,22 @@ for period in analytics.periods(full[0]):
     tieout.save(deal, period["label"], round(totals["revenue"], 2), round(-totals["cogs"], 2),
                 round(-totals["opex"] + gap, 2), "Synthetic management accounts (demo)")
 
-document = dict(settings=dict(example.SETTINGS), items=example.items(), mapping=example.mapping())
-# sample trial balance with hidden items, and its rule-based scan (no API key in the seed)
-tb_file = ROOT / "mock_data" / "sample_trial_balance_hidden.csv"
-tb_lines, has_prior, _ = shared_uploads.parse_trial_balance(tb_file.read_bytes(), "csv")
-document["tb"] = [l for l in tb_lines if not l["pl"]]
-document["tb_has_prior"] = has_prior
-document["scan"] = hidden_scan.scan(document["tb"], set(), use_claude=False)
-nd_db.save(deal, document)
+nd_db.save(deal, dict(settings=dict(example.SETTINGS), items=example.items(), mapping=example.mapping()))
 database.set_module_status(deal, "net_debt_builder", "complete")
-print("built", SEED, "deal", deal)
+
+# Project Birch: built from the sample trial balance through the same path as a visitor's New Deal
+from datetime import date  # noqa: E402
+from routes.new_company import _build  # noqa: E402
+
+tb_file = ROOT / "mock_data" / "sample_trial_balance_hidden.csv"
+birch, _ = _build("Project Birch (synthetic demo)", "manufacturing",
+                  "Fictional manufacturer built from a sample trial balance, for demonstration only",
+                  None, (tb_file.read_bytes(), "csv", tb_file.name), None, date(2025, 12, 31))
+doc = nd_db.load(birch)
+doc["settings"].update(multiple=6.5, basis="post", interest=[0, 210, 180], illustrative=False,
+                       nwc_peg=round(doc["settings"]["nwc_actual"] + 150, 3))
+refs = {i["ref"] for i in doc["items"] if i["ref"] and i["ref"].lower() != "memo"}
+doc["scan"] = hidden_scan.scan(doc["tb"], refs, use_claude=False)
+nd_db.save(birch, doc)
+print("built", SEED, "deals", deal, birch, "EBITDA", doc["settings"]["ebitda_post"],
+      "NWC", doc["settings"]["nwc_actual"], doc["settings"]["nwc_peg"])

@@ -17,12 +17,16 @@ os.environ.update(DEMO_MODE="1", DEALSMART_DB=str(database), ANTHROPIC_API_KEY="
 sys.path.insert(0, str(ROOT))
 from app import app  # noqa: E402
 
-DEAL = 1
 DEFAULTS = {"period": "p0", "industry": "services", "size": "s", "region": "europe"}
-DOWNLOADS = {f"/deals/{DEAL}/fdd/export": "dealscout_databook.xlsx",
-             f"/deals/{DEAL}/net-debt/export": "net_debt_schedule.xlsx",
-             f"/deals/{DEAL}/net-debt/template.csv": "net_debt_template.csv",
-             f"/deals/{DEAL}/net-debt/scan/sample.csv": "sample_trial_balance.csv"}
+DEAL = 1          # full FDD demo (monthly ledger)
+DEALS = (1, 2)    # 2 is built from a trial balance: net debt pages only
+DOWNLOADS = {}
+for _d in DEALS:
+    DOWNLOADS.update({f"/deals/{_d}/net-debt/export": f"net_debt_schedule_{_d}.xlsx",
+                      f"/deals/{_d}/net-debt/template.csv": f"net_debt_template_{_d}.csv",
+                      f"/deals/{_d}/net-debt/scan/sample.csv": f"sample_trial_balance_{_d}.csv"})
+DOWNLOADS[f"/deals/{DEAL}/fdd/export"] = "dealscout_databook.xlsx"
+DOWNLOADS[f"/deals/2/fdd/export"] = "dealscout_databook_2.xlsx"
 
 
 def filename(url):
@@ -83,6 +87,9 @@ def main():
     client = app.test_client()
     base = f"/deals/{DEAL}"
     queue = ["/", "/methodology", base, f"{base}/net-debt", f"{base}/fdd/reconciliation"]
+    for other in DEALS:
+        if other != DEAL:
+            queue += [f"/deals/{other}", f"/deals/{other}/net-debt"]
     for period in ("p0", "p1", "all"):
         queue += [f"{base}/fdd{tab}?period={period}" for tab in ("", "/trends", "/flags", "/charts")]
         for industry in ("services", "saas", "manufacturing", "retail", "healthcare"):
