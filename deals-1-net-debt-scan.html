@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Alder (synthetic demo) — DealSmart</title>
+<link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body class="demo-mode">
+  
+  <div class="demo-banner">Read-only demo. All company data is synthetic; uploading, editing and deleting are switched off.</div>
+  <div class="topbar">
+    <a href="index.html" class="wordmark">Deal<span class="accent">Smart</span></a>
+    <nav>
+      <a href="index.html">Deal Room</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Project Alder (synthetic demo)</h1>
+    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="module-rail">
+    
+      
+      
+      <a class="module-tile "
+         href="deals-1-fdd.html">
+        <div class="tile-label">DealScout FDD</div>
+        <div class="tile-tagline">QofE anomaly detection &amp; revenue quality</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">NWC Peg Analyzer</div>
+        <div class="tile-tagline">Working capital trend &amp; peg-setting</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <a class="module-tile active"
+         href="deals-1-net-debt.html">
+        <div class="tile-label">Net Debt Schedule</div>
+        <div class="tile-tagline">Debt-like items &amp; cash adjustments</div>
+        
+          <span class="pill pill-forest" style="margin-top:6px;">Complete</span>
+          
+          
+        
+      </a>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Cash Conversion &amp; Proof of Cash</div>
+        <div class="tile-tagline">Earnings-to-cash and bank statement tie-out</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Pro Forma Adjustments</div>
+        <div class="tile-tagline">New hires, price changes &amp; lost contracts</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">QoE Deep-Dive</div>
+        <div class="tile-tagline">Revenue quality &amp; margin bridge analysis</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+      
+      
+      <div class="module-tile disabled">
+        <div class="tile-label">Messy Data Normalizer</div>
+        <div class="tile-tagline">Multi-currency, multi-COA GL cleanup</div>
+        <span class="pill pill-muted" style="margin-top:6px;">Coming Soon</span>
+      </div>
+      
+    
+  </div>
+
+  <div class="module-pane">
+    
+
+<div class="stack">
+  <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+  <div class="subnav">
+    
+    <a class="" href="deals-1-net-debt.html">Net debt schedule</a>
+    
+    <a class="" href="deals-1-net-debt-bridge.html">Equity bridge &amp; negotiation</a>
+    
+    <a class="on" href="deals-1-net-debt-scan.html">Hidden liabilities scan</a>
+    
+    <a class="" href="deals-1-net-debt-checks.html">Checks</a>
+    
+    <a class=" write-only" href="#">Inputs</a>
+    
+  </div>
+  <a class="btn btn-secondary" href="net_debt_schedule.xlsx">Export Excel</a>
+</div>
+
+<div class="card card-pad nd-warn"><strong>Worked example, not a real company.</strong> Figures are illustrative and are not taken from this deal's ledger.</div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Hidden liabilities scan</h3>
+    <p class="page-subtitle">Reads every balance sheet account that is not already in the schedule, with its name, description and movement,
+      and flags obscure balances that look debt-like or restricted cash. Each flag cites a definition and says what to ask management.
+      Amounts come from the trial balance; the model never supplies a figure.</p>
+    
+    <div class="write-only" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+      <form method="post" data-page="deals-1-net-debt-scan-run" action="#">
+        <button class="btn btn-primary" type="submit">Run the scan again</button>
+      </form>
+      <span class="page-subtitle">32 balance sheet accounts loaded.</span>
+    </div>
+    
+    <form class="write-only" method="post" data-page="deals-1-net-debt-scan-upload" action="#" enctype="multipart/form-data" style="margin-top:12px;">
+      <input type="file" name="file" accept=".csv,.xlsx" required>
+      <button class="btn btn-secondary" type="submit">Replace trial balance</button>
+      <a href="sample_trial_balance.csv" style="margin-left:8px;">Sample file with hidden items</a>
+    </form>
+    <p class="page-subtitle">Needs an Account column and either Debit and Credit columns or one balance column per year (credits negative).
+      An optional Description column and a prior year column make the review sharper.</p>
+  </div>
+
+  
+  <div class="card card-pad nd-warn">No API key was available, so only the rule scan ran. It matches account names against the knowledge base and cannot read context.</div>
+
+  
+  
+  <div class="card card-pad">
+    <div class="stats">
+      <div><div class="page-subtitle">Accounts reviewed</div><div class="value">26</div></div>
+      <div><div class="page-subtitle">Open findings</div><div class="value">16</div></div>
+      <div><div class="page-subtitle">High risk</div><div class="value" style="color:var(--redline)">&pound;4,535k</div></div>
+      <div><div class="page-subtitle">Medium risk</div><div class="value" style="color:var(--amber-flag)">&pound;1,615k</div></div>
+    </div>
+    <p class="page-subtitle">Run 2026-12-15 13:20 UTC. Rule scan only: account names matched to the knowledge base, no model.</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Net debt bridge: enterprise value to equity value (&pound;'000)</h3>
+    <p class="page-subtitle">Tick findings below to see them move the price. High and Medium are ticked to start.</p>
+    <table class="data-table stmt" id="bridge" data-equity="84730.0">
+      <thead><tr><th>Step</th><th class="amount">&pound;'000</th><th style="width:34%"></th></tr></thead>
+      <tbody>
+        <tr><td>Headline enterprise value (10.0x 10,500)</td><td class="amount">105,000</td><td></td></tr>
+        <tr><td>Less: adjusted net debt in the schedule</td><td class="amount">(19,970)</td><td></td></tr>
+        <tr><td>NWC surplus / (shortfall)</td><td class="amount">(300)</td><td></td></tr>
+        <tr class="total"><td>Equity value before the scan</td><td class="amount">84,730</td><td></td></tr>
+        <tr id="bridge-rows"><td colspan="3" style="padding:0"></td></tr>
+        <tr class="total ebitda"><td>Equity value after the ticked findings</td><td class="amount" id="equity-after">84,730</td><td class="nd-why" id="equity-delta"></td></tr>
+      </tbody>
+    </table>
+    
+    <p class="page-subtitle">Adding a finding that sits in working capital also restates the NWC actual and peg by the same amount, so it is not counted twice.</p>
+  </div>
+
+  <form method="post" data-page="deals-1-net-debt-scan-apply" action="#">
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Debt-like items schedule</h3>
+    
+    <table class="data-table" id="findings">
+      <thead><tr><th></th><th>Account</th><th>Risk</th><th>Category</th><th class="amount">Balance</th><th class="amount">Debt-like</th><th>Technical rationale</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2320" data-amount="750.0" data-name="Provision for Claims" checked></td>
+          <td><strong>Provision for Claims</strong><div class="nd-why">2320 &middot; Held against the Meridian Logistics claim; unchanged since set up</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Litigation, claims and settlements<div class="nd-why">Debt-like</div></td>
+          <td class="amount">750</td>
+          <td class="amount">750</td>
+          <td class="nd-why">Provision or accrual for a legal claim, regulatory matter or settlement that arose before the deal date. A one-off cash outflow for a past event that does not recur in EBITDA. Priced as debt at the expected payment, tax-effected only if deductible. Sellers argue it is covered by warranties or insurance.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;provision for claim&#39;</li><li>Held against the Meridian Logistics claim; unchanged since set up</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Unchanged from the prior year, so no payments or releases have run through it</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2250" data-amount="720.0" data-name="Deferred income" checked></td>
+          <td><strong>Deferred income</strong><div class="nd-why">2250 &middot; Annual maintenance contracts billed in advance</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Deferred income<div class="nd-why">Debt-like</div></td>
+          <td class="amount">720</td>
+          <td class="amount">720</td>
+          <td class="nd-why">Invoiced revenue not yet earned, for example annual subscriptions billed up front. Usually working capital for a recurring model, but argued as debt-like where it is lumpy, relates to multi-year prepayments, or the cost to serve is high. Agree the policy in the SPA.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;deferred income&#39;</li><li>Annual maintenance contracts billed in advance</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2330" data-amount="640.0" data-name="Customer Deposits - Project Orion" checked></td>
+          <td><strong>Customer Deposits - Project Orion</strong><div class="nd-why">2330 &middot; Advance payments for installations starting next year; refundable if delivery date is missed</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Customer deposits and advance payments<div class="nd-why">Debt-like</div></td>
+          <td class="amount">640</td>
+          <td class="amount">640</td>
+          <td class="nd-why">Cash received before the service or goods are delivered, or held on behalf of customers. One of the most contested items. Buyers argue the cash was received and spent by the seller while the cost to deliver falls on the buyer, so the cost to fulfil (or the whole amount if refundable) is debt-like. Sellers argue it is normal working capital in a growing business. Refundable deposits are stronger for the buyer.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;customer deposit&#39;, &#39;advance payment&#39;</li><li>Advance payments for installations starting next year; refundable if delivery date is missed</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -433% on the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2350" data-amount="540.0" data-name="Pension Scheme Contributions Due" checked></td>
+          <td><strong>Pension Scheme Contributions Due</strong><div class="nd-why">2350 &middot; Deficit repair contributions agreed with trustees, three instalments outstanding</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Pension deficit or unpaid contributions<div class="nd-why">Debt-like</div></td>
+          <td class="amount">540</td>
+          <td class="amount">540</td>
+          <td class="nd-why">Funding deficit on a defined benefit scheme, agreed deficit repair contributions, or contributions due but unpaid. Almost always debt-like. Use the technical provisions or buy-out basis agreed with the trustees, less deferred tax relief where the SPA allows it. Unpaid ordinary contributions are working capital.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;pension&#39;, &#39;deficit repair&#39;</li><li>Deficit repair contributions agreed with trustees, three instalments outstanding</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -80% on the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2390" data-amount="420.0" data-name="Trade Creditors - Early Payment Programme" checked></td>
+          <td><strong>Trade Creditors - Early Payment Programme</strong><div class="nd-why">2390 &middot; Invoices assigned to the bank under a supplier finance arrangement; bank pays on the due date</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Off-balance-sheet and quasi-debt financing<div class="nd-why">Debt-like</div></td>
+          <td class="amount">420</td>
+          <td class="amount">420</td>
+          <td class="nd-why">Funding that is not labelled as a loan: receivables sold or financed, supplier finance, hire purchase. Debt-like for the amount advanced and not yet settled. Check that trade creditors that were moved onto a supplier finance programme are not left in working capital.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;supplier finance&#39;</li><li>Invoices assigned to the bank under a supplier finance arrangement; bank pays on the due date</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -180% on the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2200" data-amount="380.0" data-name="Corporation tax payable" checked></td>
+          <td><strong>Corporation tax payable</strong><div class="nd-why">2200</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Tax owed and tax arrangements<div class="nd-why">Debt-like</div></td>
+          <td class="amount">380</td>
+          <td class="amount">380</td>
+          <td class="nd-why">Corporate income tax due, tax in dispute, and overdue or deferred indirect or payroll taxes. Income tax for pre-completion periods is almost always debt-like. Overdue VAT or PAYE and instalment arrangements are debt-like because they are financing from HMRC. Normal current-month VAT and PAYE are working capital.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;corporation tax&#39;</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>No description to support the balance</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2310" data-amount="325.0" data-name="Accrued Professional Fees - Legal Dispute" checked></td>
+          <td><strong>Accrued Professional Fees - Legal Dispute</strong><div class="nd-why">2310 &middot; Counsel and expert fees on the Meridian Logistics contract claim; trial listed for next year</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Accrued professional fees on a dispute<div class="nd-why">Debt-like</div></td>
+          <td class="amount">325</td>
+          <td class="amount">325</td>
+          <td class="nd-why">Unpaid legal or expert fees incurred defending or pursuing a specific dispute. Exceptional and non-trading, so it should not sit in working capital. Debt-like for the amount accrued, and the buyer should also ask about future costs to conclude the matter.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;legal dispute&#39;, &#39;counsel&#39;, &#39;professional fees - legal&#39;</li><li>Counsel and expert fees on the Meridian Logistics contract claim; trial listed for next year</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -442% on the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2120" data-amount="320.0" data-name="Finance lease liabilities" checked></td>
+          <td><strong>Finance lease liabilities</strong><div class="nd-why">2120</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Off-balance-sheet and quasi-debt financing<div class="nd-why">Debt-like</div></td>
+          <td class="amount">320</td>
+          <td class="amount">320</td>
+          <td class="nd-why">Funding that is not labelled as a loan: receivables sold or financed, supplier finance, hire purchase. Debt-like for the amount advanced and not yet settled. Check that trade creditors that were moved onto a supplier finance programme are not left in working capital.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;finance lease&#39;</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>No description to support the balance</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2370" data-amount="230.0" data-name="VAT - Time to Pay Arrangement" checked></td>
+          <td><strong>VAT - Time to Pay Arrangement</strong><div class="nd-why">2370 &middot; Instalment plan agreed with HMRC for two quarters of arrears</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Tax owed and tax arrangements<div class="nd-why">Debt-like</div></td>
+          <td class="amount">230</td>
+          <td class="amount">230</td>
+          <td class="nd-why">Corporate income tax due, tax in dispute, and overdue or deferred indirect or payroll taxes. Income tax for pre-completion periods is almost always debt-like. Overdue VAT or PAYE and instalment arrangements are debt-like because they are financing from HMRC. Normal current-month VAT and PAYE are working capital.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;time to pay&#39;</li><li>Instalment plan agreed with HMRC for two quarters of arrears</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>New this year: nothing in the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2360" data-amount="210.0" data-name="Director Current Account" checked></td>
+          <td><strong>Director Current Account</strong><div class="nd-why">2360 &middot; Drawings by the majority shareholder, not interest bearing</div></td>
+          <td><span class="pill pill-red">High</span></td>
+          <td>Director, shareholder and related-party balances<div class="nd-why">Debt-like</div></td>
+          <td class="amount">210</td>
+          <td class="amount">210</td>
+          <td class="nd-why">Amounts owed to owners, directors, their families or group companies. Debt-like and normally settled or waived at completion. Also check the opposite direction: amounts owed by related parties are not cash-like unless repaid.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;director current&#39;</li><li>Drawings by the majority shareholder, not interest bearing</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -133% on the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2300" data-amount="415.0" data-name="Other creditors (sundry)" checked></td>
+          <td><strong>Other creditors (sundry)</strong><div class="nd-why">2300 &middot; Mixed balances; ledger detail not provided</div></td>
+          <td><span class="pill pill-amber">Medium</span></td>
+          <td>Unexplained other, sundry or suspense balance<div class="nd-why">Debt-like</div></td>
+          <td class="amount">415</td>
+          <td class="amount">415</td>
+          <td class="nd-why">A balance whose name does not say what it is. Cannot be left in working capital without support. Request the breakdown and settle each part. Treat as debt-like until it is explained, then reclassify.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;sundry&#39;, &#39;other creditor&#39;</li><li>Mixed balances; ledger detail not provided</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -246% on the prior year</em></li><li><em>Vague account name</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="1020" data-amount="310.0" data-name="Cash - Brazil Subsidiary" checked></td>
+          <td><strong>Cash - Brazil Subsidiary</strong><div class="nd-why">1020 &middot; Subject to exchange controls; repatriation needs central bank approval</div></td>
+          <td><span class="pill pill-amber">Medium</span></td>
+          <td>Restricted, trapped or third-party cash<div class="nd-why">Restricted cash</div></td>
+          <td class="amount">310</td>
+          <td class="amount">310</td>
+          <td class="nd-why">Cash on the balance sheet that cannot freely be used, or that belongs to someone else. Excluded from cash-like items, so net debt rises by the restricted amount. Overseas cash that costs tax or time to repatriate is argued as a haircut.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;exchange control&#39;, &#39;repatriat&#39;</li><li>Subject to exchange controls; repatriation needs central bank approval</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2340" data-amount="280.0" data-name="Deferred Maintenance Accrual - Line 2" checked></td>
+          <td><strong>Deferred Maintenance Accrual - Line 2</strong><div class="nd-why">2340 &middot; Overhaul put back a year to defer cash spend; engineer report calls it safety critical</div></td>
+          <td><span class="pill pill-amber">Medium</span></td>
+          <td>Deferred or overdue capital expenditure<div class="nd-why">Debt-like</div></td>
+          <td class="amount">280</td>
+          <td class="amount">280</td>
+          <td class="nd-why">Capex committed or needed but not yet paid, including maintenance put off to lift cash and EBITDA before sale. Unpaid capex creditors are commonly debt-like. Deferred maintenance is argued as the cost to catch up to a normal level of spend. The evidence is capex falling below depreciation and the asset register.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;deferred maintenance&#39;, &#39;overhaul&#39;</li><li>Overhaul put back a year to defer cash spend; engineer report calls it safety critical</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>Moved -56% on the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="1030" data-amount="250.0" data-name="Escrow Account - Landlord Deposit" checked></td>
+          <td><strong>Escrow Account - Landlord Deposit</strong><div class="nd-why">1030 &middot; Held by solicitors until lease break option lapses</div></td>
+          <td><span class="pill pill-amber">Medium</span></td>
+          <td>Restricted, trapped or third-party cash<div class="nd-why">Restricted cash</div></td>
+          <td class="amount">250</td>
+          <td class="amount">250</td>
+          <td class="nd-why">Cash on the balance sheet that cannot freely be used, or that belongs to someone else. Excluded from cash-like items, so net debt rises by the restricted amount. Overseas cash that costs tax or time to repatriate is argued as a haircut.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;escrow&#39;, &#39;held by solicitors&#39;</li><li>Held by solicitors until lease break option lapses</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>New this year: nothing in the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="1010" data-amount="180.0" data-name="Client Money Account" checked></td>
+          <td><strong>Client Money Account</strong><div class="nd-why">1010 &middot; Cash held on behalf of customers, ring-fenced under the terms of business</div></td>
+          <td><span class="pill pill-amber">Medium</span></td>
+          <td>Restricted, trapped or third-party cash<div class="nd-why">Restricted cash</div></td>
+          <td class="amount">180</td>
+          <td class="amount">180</td>
+          <td class="nd-why">Cash on the balance sheet that cannot freely be used, or that belongs to someone else. Excluded from cash-like items, so net debt rises by the restricted amount. Overseas cash that costs tax or time to repatriate is argued as a haircut.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;cash held on behalf&#39;, &#39;ring-fenced&#39;</li><li>Cash held on behalf of customers, ring-fenced under the terms of business</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+        <tr>
+          <td><input type="checkbox" name="code" value="2380" data-amount="180.0" data-name="Retention Bonus Accrual - Sale Process" checked></td>
+          <td><strong>Retention Bonus Accrual - Sale Process</strong><div class="nd-why">2380 &middot; Payable to senior team if the sale completes</div></td>
+          <td><span class="pill pill-amber">Medium</span></td>
+          <td>Bonuses, retention and change-of-control payments<div class="nd-why">Debt-like</div></td>
+          <td class="amount">180</td>
+          <td class="amount">180</td>
+          <td class="nd-why">Bonuses earned for a prior period but unpaid, and payments triggered by the sale, with employer taxes. Sale-triggered and retention payments are debt-like. Ordinary annual bonuses already accrued for a completed year are commonly debt-like if unpaid at completion, with a mid-year accrual argued as working capital.
+            <details><summary>Evidence and questions for management</summary>
+              <ul><li>Account text matches: &#39;retention&#39;, &#39;bonus accrual&#39;</li><li>Payable to senior team if the sale completes</li><li><em>Round figure, which suggests an estimate and not an invoice-based balance</em></li><li><em>New this year: nothing in the prior year</em></li></ul>
+              <ul><li>Obtain the breakdown and supporting documents for this balance.</li><li>Confirm whether it will be paid, settled or released before or at completion.</li></ul>
+            </details></td>
+        </tr>
+      
+      </tbody>
+    </table>
+    <div class="write-only" style="display:flex; gap:10px; margin-top:12px;">
+      <button class="btn btn-primary" type="submit" name="action" value="apply">Add ticked findings to the schedule</button>
+      <button class="btn btn-ghost" type="submit" name="action" value="dismiss">Dismiss ticked findings</button>
+    </div>
+    
+  </div>
+  </form>
+
+  
+  
+  
+
+  <div class="card card-pad">
+    <details><summary><strong>How the scan decides</strong></summary>
+      <p class="page-subtitle">Every balance sheet account outside the schedule is reviewed with its name, description, closing balance and prior year balance.
+        The model sees the definitions below and must answer through a fixed schema (account, definition, risk, share of balance, rationale, evidence, questions).
+        Anything that does not fit the schema, names an unknown account or has the wrong sign is dropped. Movement between two years is the only activity measure,
+        because a trial balance holds no transactions. Run the general ledger through DealScout FDD for velocity on individual accounts. The tests for a legitimate adjustment, how non-recurring is judged and where the scan has been wrong are on the <a href="methodology.html">methodology page</a>.</p>
+      <table class="data-table"><thead><tr><th>Definition</th><th>Usual risk</th><th>Market position</th></tr></thead><tbody>
+        <tr><td>Litigation, claims and settlements</td><td>High</td><td class="nd-why">A one-off cash outflow for a past event that does not recur in EBITDA. Priced as debt at the expected payment, tax-effected only if deductible. Sellers argue it is covered by warranties or insurance.</td></tr><tr><td>Accrued professional fees on a dispute</td><td>High</td><td class="nd-why">Exceptional and non-trading, so it should not sit in working capital. Debt-like for the amount accrued, and the buyer should also ask about future costs to conclude the matter.</td></tr><tr><td>Pension deficit or unpaid contributions</td><td>High</td><td class="nd-why">Almost always debt-like. Use the technical provisions or buy-out basis agreed with the trustees, less deferred tax relief where the SPA allows it. Unpaid ordinary contributions are working capital.</td></tr><tr><td>Customer deposits and advance payments</td><td>Medium</td><td class="nd-why">One of the most contested items. Buyers argue the cash was received and spent by the seller while the cost to deliver falls on the buyer, so the cost to fulfil (or the whole amount if refundable) is debt-like. Sellers argue it is normal working capital in a growing business. Refundable deposits are stronger for the buyer.</td></tr><tr><td>Deferred income</td><td>Medium</td><td class="nd-why">Usually working capital for a recurring model, but argued as debt-like where it is lumpy, relates to multi-year prepayments, or the cost to serve is high. Agree the policy in the SPA.</td></tr><tr><td>Deferred or overdue capital expenditure</td><td>Medium</td><td class="nd-why">Unpaid capex creditors are commonly debt-like. Deferred maintenance is argued as the cost to catch up to a normal level of spend. The evidence is capex falling below depreciation and the asset register.</td></tr><tr><td>Deferred consideration and earn-outs</td><td>High</td><td class="nd-why">Debt-like at the expected payment amount. Check whether the earn-out is linked to continued employment, which affects whether it is consideration or remuneration.</td></tr><tr><td>Unpaid transaction costs</td><td>High</td><td class="nd-why">Seller costs should be paid or deducted at completion. Debt-like including irrecoverable VAT.</td></tr><tr><td>Bonuses, retention and change-of-control payments</td><td>Medium</td><td class="nd-why">Sale-triggered and retention payments are debt-like. Ordinary annual bonuses already accrued for a completed year are commonly debt-like if unpaid at completion, with a mid-year accrual argued as working capital.</td></tr><tr><td>Director, shareholder and related-party balances</td><td>High</td><td class="nd-why">Debt-like and normally settled or waived at completion. Also check the opposite direction: amounts owed by related parties are not cash-like unless repaid.</td></tr><tr><td>Tax owed and tax arrangements</td><td>High</td><td class="nd-why">Income tax for pre-completion periods is almost always debt-like. Overdue VAT or PAYE and instalment arrangements are debt-like because they are financing from HMRC. Normal current-month VAT and PAYE are working capital.</td></tr><tr><td>Dilapidations and restoration</td><td>Medium</td><td class="nd-why">Debt-like when a cash outflow is probable and the buyer will not be using the premises beyond the lease. Often discounted and shared where the lease continues.</td></tr><tr><td>Restructuring and redundancy</td><td>Medium</td><td class="nd-why">Debt-like for committed, unpaid cash costs. Not for restructuring the buyer chooses to do after completion.</td></tr><tr><td>Off-balance-sheet and quasi-debt financing</td><td>High</td><td class="nd-why">Debt-like for the amount advanced and not yet settled. Check that trade creditors that were moved onto a supplier finance programme are not left in working capital.</td></tr><tr><td>Dividends and distributions</td><td>Medium</td><td class="nd-why">Debt-like when declared and unpaid. In a locked box deal, payments after the box date are leakage.</td></tr><tr><td>Derivatives and hedges</td><td>Low</td><td class="nd-why">Debt-like if the contract will be settled on completion (for example it hedges the debt being repaid). Operating hedges are usually left with the business.</td></tr><tr><td>Restricted, trapped or third-party cash</td><td>Medium</td><td class="nd-why">Excluded from cash-like items, so net debt rises by the restricted amount. Overseas cash that costs tax or time to repatriate is argued as a haircut.</td></tr><tr><td>Accrued interest and financing costs</td><td>High</td><td class="nd-why">Debt-like in full. Include break costs and any fees on repaying the facility.</td></tr><tr><td>Warranty and guarantee provisions</td><td>Low</td><td class="nd-why">Recurring warranty cost in line with history is working capital or already in EBITDA. Debt-like only for specific, unusual or above-run-rate claims.</td></tr><tr><td>Unexplained other, sundry or suspense balance</td><td>Medium</td><td class="nd-why">Cannot be left in working capital without support. Request the breakdown and settle each part. Treat as debt-like until it is explained, then reclassify.</td></tr><tr><td>Normal working capital (not debt-like)</td><td>Low</td><td class="nd-why">Leave in net working capital. Flag only if the balance is far above normal terms, which is a stretched-creditor point for the NWC peg and not net debt.</td></tr>
+      </tbody></table>
+      <div class="footnotes">Positions are starting points for negotiation, based on UK transaction advisory practice and ICAEW Guideline 64. They are not accounting standards.</div>
+    </details>
+  </div>
+</div>
+
+<script>
+(function () {
+  var table = document.getElementById("bridge");
+  if (!table) return;
+  var base = parseFloat(table.dataset.equity);
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#findings input[name=code]"));
+  var host = document.querySelector("#bridge-rows td");
+  var after = document.getElementById("equity-after");
+  var delta = document.getElementById("equity-delta");
+  function fmt(v) { var r = Math.round(Math.abs(v)); return r === 0 ? "–" : v < 0 ? "(" + r.toLocaleString("en-GB") + ")" : r.toLocaleString("en-GB"); }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function draw() {
+    var picked = boxes.filter(function (b) { return b.checked; });
+    var total = picked.reduce(function (s, b) { return s + parseFloat(b.dataset.amount); }, 0);
+    var most = Math.max.apply(null, [1].concat(picked.map(function (b) { return parseFloat(b.dataset.amount); })));
+    var html = "<table class='data-table' style='margin:0'><tbody>" + picked.map(function (b) {
+      var a = parseFloat(b.dataset.amount);
+      return "<tr><td>Less: " + esc(b.dataset.name) + "</td><td class='amount'>" + fmt(-a) + "</td><td style='width:34%'>" +
+        "<div style='height:8px;background:var(--redline);opacity:.75;border-radius:2px;width:" + Math.max(3, a / most * 100) + "%'></div></td></tr>";
+    }).join("") + "</tbody></table>";
+    host.innerHTML = picked.length ? html : "";
+    after.textContent = fmt(base - total);
+    delta.textContent = picked.length ? picked.length + " finding" + (picked.length > 1 ? "s" : "") + ", " + fmt(-total) + "k" : "";
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", draw); });
+  draw();
+})();
+</script>
+
+  </div>
+</div>
+
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="static/js/main.js"></script>
+  
+<script>
+function go(form) {
+  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var query = Array.from(new FormData(form))
+    .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
+    .sort()
+    .map(function (p) { return p[0] + "-" + p[1]; });
+  var name = form.dataset.page + (query.length ? "__" + query.join("_") : "");
+  window.location.href = name + ".html";
+}
+</script>
+</body>
+</html>
