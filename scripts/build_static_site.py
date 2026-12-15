@@ -21,7 +21,8 @@ DEAL = 1
 DEFAULTS = {"period": "p0", "industry": "services", "size": "s", "region": "europe"}
 DOWNLOADS = {f"/deals/{DEAL}/fdd/export": "dealscout_databook.xlsx",
              f"/deals/{DEAL}/net-debt/export": "net_debt_schedule.xlsx",
-             f"/deals/{DEAL}/net-debt/template.csv": "net_debt_template.csv"}
+             f"/deals/{DEAL}/net-debt/template.csv": "net_debt_template.csv",
+             f"/deals/{DEAL}/net-debt/scan/sample.csv": "sample_trial_balance.csv"}
 
 
 def filename(url):

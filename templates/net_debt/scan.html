@@ -113,7 +113,7 @@
       <p class="page-subtitle">Every balance sheet account outside the schedule is reviewed with its name, description, closing balance and prior year balance.
         The model sees the definitions below and must answer through a fixed schema (account, definition, risk, share of balance, rationale, evidence, questions).
         Anything that does not fit the schema, names an unknown account or has the wrong sign is dropped. Movement between two years is the only activity measure,
-        because a trial balance holds no transactions. Run the general ledger through DealScout FDD for velocity on individual accounts.</p>
+        because a trial balance holds no transactions. Run the general ledger through DealScout FDD for velocity on individual accounts. The tests for a legitimate adjustment, how non-recurring is judged and where the scan has been wrong are on the <a href="{{ url_for('views.methodology') }}">methodology page</a>.</p>
       <table class="data-table"><thead><tr><th>Definition</th><th>Usual risk</th><th>Market position</th></tr></thead><tbody>
         {% for e in sc.kb %}<tr><td>{{ e.label }}</td><td>{{ e.base_risk }}</td><td class="nd-why">{{ e.treatment_note }}</td></tr>{% endfor %}
       </tbody></table>
