@@ -35,7 +35,7 @@ Account Code,Account,Description,Type,Closing 2025,Closing 2024
 6000,Salaries and wages,,Expense,2600000,2450000
 6100,"Rent, rates and utilities",,Expense,700000,680000
 6200,Professional fees,,Expense,250000,190000
-6300,Depreciation charge,,Expense,260000,250000
-7000,Bank interest payable,,Expense,180000,210000
-7100,Corporation tax charge,,Expense,380000,340000
+6300,Depreciation charge,,,260000,250000
+7000,Bank interest expense,,,180000,210000
+7100,Corporation tax charge,,,380000,340000
 3100,Retained earnings brought forward,,,4075000,2690000
