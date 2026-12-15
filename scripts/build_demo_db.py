@@ -15,7 +15,8 @@ from app import app  # noqa: E402,F401  (creates the tables)
 from services import database  # noqa: E402
 from services.dealscout_fdd import analytics, statement, tieout  # noqa: E402
 from services.dealscout_fdd.pipeline import run_fdd_pipeline  # noqa: E402
-from services.net_debt import db as nd_db, example  # noqa: E402
+from services import shared_uploads  # noqa: E402
+from services.net_debt import db as nd_db, example, hidden_scan  # noqa: E402
 
 deal = database.create_deal("Project Alder (synthetic demo)", "IT services",
                             "Fictional company and data, for demonstration only")
@@ -35,6 +36,13 @@ for period in analytics.periods(full[0]):
     tieout.save(deal, period["label"], round(totals["revenue"], 2), round(-totals["cogs"], 2),
                 round(-totals["opex"] + gap, 2), "Synthetic management accounts (demo)")
 
-nd_db.save(deal, dict(settings=dict(example.SETTINGS), items=example.items(), mapping=example.mapping()))
+document = dict(settings=dict(example.SETTINGS), items=example.items(), mapping=example.mapping())
+# sample trial balance with hidden items, and its rule-based scan (no API key in the seed)
+tb_file = ROOT / "mock_data" / "sample_trial_balance_hidden.csv"
+tb_lines, has_prior, _ = shared_uploads.parse_trial_balance(tb_file.read_bytes(), "csv")
+document["tb"] = [l for l in tb_lines if not l["pl"]]
+document["tb_has_prior"] = has_prior
+document["scan"] = hidden_scan.scan(document["tb"], set(), use_claude=False)
+nd_db.save(deal, document)
 database.set_module_status(deal, "net_debt_builder", "complete")
 print("built", SEED, "deal", deal)

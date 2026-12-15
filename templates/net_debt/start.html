@@ -11,5 +11,14 @@
     </form>
   </div>
   {% include "net_debt/_upload.html" %}
+  <div class="card card-pad write-only">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Or scan a trial balance for hidden liabilities</h3>
+    <p class="page-subtitle">Upload a trial balance (CSV or Excel) and the scan will flag debt-like items and restricted cash, with a reason for each.
+      <a href="{{ url_for('net_debt.scan_sample', deal_id=deal.id) }}">Download a sample</a>.</p>
+    <form method="post" action="{{ url_for('net_debt.scan_upload', deal_id=deal.id) }}" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv,.xlsx" required>
+      <button class="btn btn-secondary" type="submit">Upload trial balance</button>
+    </form>
+  </div>
 </div>
 {% endblock %}

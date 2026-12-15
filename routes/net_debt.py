@@ -1,16 +1,20 @@
 import csv
 import io
+import os
 from urllib.parse import urlsplit
 
 from flask import Blueprint, Response, abort, redirect, render_template, request, send_file, url_for
 
 from services.database import get_deal, get_module_statuses, set_module_status
 from services.module_registry import MODULE_REGISTRY
-from services.net_debt import db, example, excel, schedule
+from services import shared_uploads
+from services.net_debt import db, example, excel, hidden_scan, knowledge, schedule
 
 net_debt_bp = Blueprint("net_debt", __name__, url_prefix="/deals/<int:deal_id>/net-debt")
 
 MODULE_KEY = "net_debt_builder"
+SAMPLE_TB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mock_data",
+                         "sample_trial_balance_hidden.csv")
 CSV_HEADER = ["section", "name", "ref", "is_lease", "value_1", "value_2", "value_3", "buyer", "seller", "rationale"]
 
 
@@ -79,6 +83,66 @@ def checks_page(deal_id):
         mapping=lambda d: schedule.mapping_check(d["mapping"], d["items"]),
         checklist=lambda d: schedule.completeness(d["items"]),
     )
+
+
+def _scan_context(data):
+    record = data.get("scan")
+    findings = record["findings"] if record else []
+    open_ = [f for f in findings if f["status"] == "open"]
+    return dict(scan=record, findings=findings, open_findings=open_,
+                has_tb=bool(data.get("tb")), tb_count=len(data.get("tb") or []),
+                kb=knowledge.KNOWLEDGE)
+
+
+@net_debt_bp.route("/scan")
+def scan_page(deal_id):
+    return _page(deal_id, "net_debt/scan.html", "scan_page", sc=_scan_context)
+
+
+@net_debt_bp.route("/scan/run", methods=["POST"])
+def scan_run(deal_id):
+    data = _data(deal_id)
+    if not data.get("tb"):
+        return _fail(deal_id, "Upload a trial balance first.", "scan_page")
+    refs = {i["ref"] for i in data["items"] if i["ref"] and i["ref"].lower() != "memo"}
+    data["scan"] = hidden_scan.scan(data["tb"], refs)
+    return _done(deal_id, data, "scan_page")
+
+
+@net_debt_bp.route("/scan/apply", methods=["POST"])
+def scan_apply(deal_id):
+    data = _data(deal_id)
+    codes = set(request.form.getlist("code"))
+    if not codes:
+        return _fail(deal_id, "Tick at least one finding.", "scan_page")
+    hidden_scan.apply(data, codes, dismiss=request.form.get("action") == "dismiss")
+    return _done(deal_id, data, "scan_page")
+
+
+@net_debt_bp.route("/scan/upload", methods=["POST"])
+def scan_upload(deal_id):
+    _deal(deal_id)
+    file = request.files.get("file")
+    ext = file.filename.rsplit(".", 1)[-1].lower() if file and file.filename and "." in file.filename else ""
+    if ext not in ("csv", "xlsx"):
+        return _fail(deal_id, "Choose a .csv or .xlsx trial balance.", "scan_page")
+    try:
+        lines, has_prior, _ = shared_uploads.parse_trial_balance(file.read(), ext)
+    except ValueError as exc:
+        return _fail(deal_id, str(exc), "scan_page")
+    data = db.load(deal_id) or dict(settings=dict(db.BLANK_SETTINGS), items=[], mapping=[])
+    data["tb"] = [l for l in lines if not l["pl"]]
+    data["tb_has_prior"] = has_prior
+    data.pop("scan", None)
+    if not data["tb"]:
+        return _fail(deal_id, "No balance sheet accounts were found in that trial balance.", "scan_page")
+    return _done(deal_id, data, "scan_page")
+
+
+@net_debt_bp.route("/scan/sample.csv")
+def scan_sample(deal_id):
+    _deal(deal_id)
+    return send_file(SAMPLE_TB, mimetype="text/csv", as_attachment=True, download_name="sample_trial_balance.csv")
 
 
 @net_debt_bp.route("/inputs")

@@ -1,0 +1,153 @@
+{% extends "deal_workspace.html" %}
+{% from "net_debt/_macros.html" import k %}
+{% block module_content %}
+{% set scan = sc.scan %}
+<div class="stack">
+  {% include "net_debt/_nav.html" %}
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Hidden liabilities scan</h3>
+    <p class="page-subtitle">Reads every balance sheet account that is not already in the schedule, with its name, description and movement,
+      and flags obscure balances that look debt-like or restricted cash. Each flag cites a definition and says what to ask management.
+      Amounts come from the trial balance; the model never supplies a figure.</p>
+    {% if sc.has_tb %}
+    <div class="write-only" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+      <form method="post" action="{{ url_for('net_debt.scan_run', deal_id=deal.id) }}">
+        <button class="btn btn-primary" type="submit">{{ 'Run the scan again' if scan else 'Run the scan' }}</button>
+      </form>
+      <span class="page-subtitle">{{ sc.tb_count }} balance sheet accounts loaded.</span>
+    </div>
+    {% else %}
+    <p class="page-subtitle">No trial balance is stored for this deal. Upload one to start.</p>
+    {% endif %}
+    <form class="write-only" method="post" action="{{ url_for('net_debt.scan_upload', deal_id=deal.id) }}" enctype="multipart/form-data" style="margin-top:12px;">
+      <input type="file" name="file" accept=".csv,.xlsx" required>
+      <button class="btn btn-secondary" type="submit">{{ 'Replace trial balance' if sc.has_tb else 'Upload trial balance' }}</button>
+      <a href="{{ url_for('net_debt.scan_sample', deal_id=deal.id) }}" style="margin-left:8px;">Sample file with hidden items</a>
+    </form>
+    <p class="page-subtitle">Needs an Account column and either Debit and Credit columns or one balance column per year (credits negative).
+      An optional Description column and a prior year column make the review sharper.</p>
+  </div>
+
+  {% if scan %}
+  {% for n in scan.notes %}<div class="card card-pad nd-warn">{{ n }}</div>{% endfor %}
+
+  {% set high = sc.open_findings|selectattr('risk', 'equalto', 'High')|list %}
+  {% set med = sc.open_findings|selectattr('risk', 'equalto', 'Medium')|list %}
+  <div class="card card-pad">
+    <div class="stats">
+      <div><div class="page-subtitle">Accounts reviewed</div><div class="value">{{ scan.reviewed }}</div></div>
+      <div><div class="page-subtitle">Open findings</div><div class="value">{{ sc.open_findings|length }}</div></div>
+      <div><div class="page-subtitle">High risk</div><div class="value" style="color:var(--redline)">&pound;{{ k(high|sum(attribute='amount_k')) }}k</div></div>
+      <div><div class="page-subtitle">Medium risk</div><div class="value" style="color:var(--amber-flag)">&pound;{{ k(med|sum(attribute='amount_k')) }}k</div></div>
+    </div>
+    <p class="page-subtitle">Run {{ scan.run_at }}. {{ {'claude': 'Claude read each account against the knowledge base.', 'mixed': 'Claude reviewed most accounts; the rule scan covered the rest (see notes).', 'rules': 'Rule scan only: account names matched to the knowledge base, no model.'}[scan.source] }}</p>
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Net debt bridge: enterprise value to equity value (&pound;'000)</h3>
+    <p class="page-subtitle">Tick findings below to see them move the price. High and Medium are ticked to start.</p>
+    <table class="data-table stmt" id="bridge" data-equity="{{ nd.equity }}">
+      <thead><tr><th>Step</th><th class="amount">&pound;'000</th><th style="width:34%"></th></tr></thead>
+      <tbody>
+        <tr><td>Headline enterprise value ({{ '{:.1f}'.format(s.multiple) }}x {{ k(nd.ebitda) }})</td><td class="amount">{{ k(nd.ev) }}</td><td></td></tr>
+        <tr><td>Less: adjusted net debt in the schedule</td><td class="amount">{{ k(-nd.adjusted[2]) }}</td><td></td></tr>
+        <tr><td>NWC surplus / (shortfall)</td><td class="amount">{{ k(nd.nwc) }}</td><td></td></tr>
+        <tr class="total"><td>Equity value before the scan</td><td class="amount">{{ k(nd.equity) }}</td><td></td></tr>
+        <tr id="bridge-rows"><td colspan="3" style="padding:0"></td></tr>
+        <tr class="total ebitda"><td>Equity value after the ticked findings</td><td class="amount" id="equity-after">{{ k(nd.equity) }}</td><td class="nd-why" id="equity-delta"></td></tr>
+      </tbody>
+    </table>
+    {% if not s.multiple %}<p class="page-subtitle">The multiple is not set, so enterprise value shows as nil. Enter it under Inputs; the findings still reduce equity value by their amounts.</p>{% endif %}
+    <p class="page-subtitle">Adding a finding that sits in working capital also restates the NWC actual and peg by the same amount, so it is not counted twice.</p>
+  </div>
+
+  <form method="post" action="{{ url_for('net_debt.scan_apply', deal_id=deal.id) }}">
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Debt-like items schedule</h3>
+    {% if sc.open_findings %}
+    <table class="data-table" id="findings">
+      <thead><tr><th></th><th>Account</th><th>Risk</th><th>Category</th><th class="amount">Balance</th><th class="amount">Debt-like</th><th>Technical rationale</th></tr></thead>
+      <tbody>
+      {% for f in sc.open_findings %}
+        <tr>
+          <td><input type="checkbox" name="code" value="{{ f.code }}" data-amount="{{ f.amount_k }}" data-name="{{ f.name }}" {{ 'checked' if f.risk != 'Low' }}></td>
+          <td><strong>{{ f.name }}</strong><div class="nd-why">{{ f.code }}{% if f.description %} &middot; {{ f.description }}{% endif %}</div></td>
+          <td><span class="pill {{ {'High': 'pill-red', 'Medium': 'pill-amber', 'Low': 'pill-muted'}[f.risk] }}">{{ f.risk }}</span></td>
+          <td>{{ f.kb_label }}<div class="nd-why">{{ 'Restricted cash' if f.treatment == 'cash_adj' else 'Debt-like' }}{% if f.share < 1 %} &middot; {{ '{:.0%}'.format(f.share) }} of balance{% endif %}</div></td>
+          <td class="amount">{{ k(f.balance_k) }}</td>
+          <td class="amount">{{ k(f.amount_k) }}</td>
+          <td class="nd-why">{{ f.rationale }}
+            <details><summary>Evidence and questions for management</summary>
+              <ul>{% for e in f.evidence %}<li>{{ e }}</li>{% endfor %}{% for s_ in f.signals %}<li><em>{{ s_ }}</em></li>{% endfor %}</ul>
+              <ul>{% for q in f.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+            </details></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="write-only" style="display:flex; gap:10px; margin-top:12px;">
+      <button class="btn btn-primary" type="submit" name="action" value="apply">Add ticked findings to the schedule</button>
+      <button class="btn btn-ghost" type="submit" name="action" value="dismiss">Dismiss ticked findings</button>
+    </div>
+    {% else %}
+    <p class="page-subtitle">{{ 'No open findings.' if sc.findings else 'Nothing in this trial balance looked debt-like beyond what the schedule already holds.' }}</p>
+    {% endif %}
+  </div>
+  </form>
+
+  {% set done = sc.findings|rejectattr('status', 'equalto', 'open')|list %}
+  {% if done %}
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Already actioned</h3>
+    <table class="data-table"><tbody>
+      {% for f in done %}<tr><td>{{ f.name }}</td><td>{{ f.kb_label }}</td><td class="amount">{{ k(f.amount_k) }}</td>
+        <td><span class="pill {{ 'pill-forest' if f.status == 'applied' else 'pill-muted' }}">{{ 'In the schedule' if f.status == 'applied' else 'Dismissed' }}</span></td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <div class="card card-pad">
+    <details><summary><strong>How the scan decides</strong></summary>
+      <p class="page-subtitle">Every balance sheet account outside the schedule is reviewed with its name, description, closing balance and prior year balance.
+        The model sees the definitions below and must answer through a fixed schema (account, definition, risk, share of balance, rationale, evidence, questions).
+        Anything that does not fit the schema, names an unknown account or has the wrong sign is dropped. Movement between two years is the only activity measure,
+        because a trial balance holds no transactions. Run the general ledger through DealScout FDD for velocity on individual accounts.</p>
+      <table class="data-table"><thead><tr><th>Definition</th><th>Usual risk</th><th>Market position</th></tr></thead><tbody>
+        {% for e in sc.kb %}<tr><td>{{ e.label }}</td><td>{{ e.base_risk }}</td><td class="nd-why">{{ e.treatment_note }}</td></tr>{% endfor %}
+      </tbody></table>
+      <div class="footnotes">Positions are starting points for negotiation, based on UK transaction advisory practice and ICAEW Guideline 64. They are not accounting standards.</div>
+    </details>
+  </div>
+</div>
+
+<script>
+(function () {
+  var table = document.getElementById("bridge");
+  if (!table) return;
+  var base = parseFloat(table.dataset.equity);
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#findings input[name=code]"));
+  var host = document.querySelector("#bridge-rows td");
+  var after = document.getElementById("equity-after");
+  var delta = document.getElementById("equity-delta");
+  function fmt(v) { var r = Math.round(Math.abs(v)); return r === 0 ? "–" : v < 0 ? "(" + r.toLocaleString("en-GB") + ")" : r.toLocaleString("en-GB"); }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function draw() {
+    var picked = boxes.filter(function (b) { return b.checked; });
+    var total = picked.reduce(function (s, b) { return s + parseFloat(b.dataset.amount); }, 0);
+    var most = Math.max.apply(null, [1].concat(picked.map(function (b) { return parseFloat(b.dataset.amount); })));
+    var html = "<table class='data-table' style='margin:0'><tbody>" + picked.map(function (b) {
+      var a = parseFloat(b.dataset.amount);
+      return "<tr><td>Less: " + esc(b.dataset.name) + "</td><td class='amount'>" + fmt(-a) + "</td><td style='width:34%'>" +
+        "<div style='height:8px;background:var(--redline);opacity:.75;border-radius:2px;width:" + Math.max(3, a / most * 100) + "%'></div></td></tr>";
+    }).join("") + "</tbody></table>";
+    host.innerHTML = picked.length ? html : "";
+    after.textContent = fmt(base - total);
+    delta.textContent = picked.length ? picked.length + " finding" + (picked.length > 1 ? "s" : "") + ", " + fmt(-total) + "k" : "";
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", draw); });
+  draw();
+})();
+</script>
+{% endblock %}

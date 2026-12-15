@@ -20,7 +20,8 @@ BALANCE_SHEET = (
     ("cash", ("cash at bank", "bank current", "bank account", "bank deposit", "petty cash", "cash and", "cash in")),
     ("debt", ("loan", "overdraft", "borrowing", "lease liabilit", "hire purchase", "finance lease", "revolving", "note payable")),
     ("debt_like", ("corporation tax", "income tax payable", "accrued interest", "interest payable", "dividend",
-                   "deferred income", "deferred revenue", "dilapidation", "deferred consideration", "pension liabilit")),
+                   "deferred income", "deferred revenue", "dilapidation", "deferred consideration", "pension liabilit",
+                   "director current", "directors current", "shareholder current", "intercompany", "inter-company")),
     ("excluded", ("fixed asset", "property, plant", "plant and", "equipment", "accumulated", "goodwill", "intangible",
                   "share capital", "equity", "retained", "reserve", "deferred tax", "investment")),
     ("nwc", ("stock", "inventor", "debtor", "receivable", "prepa", "creditor", "payable", "accrual", "accrued",
@@ -102,10 +103,13 @@ def parse_trial_balance(file_bytes, ext):
         raise ValueError("Trial balance needs an 'Account' column. Download the template.")
     code_col = find("code", "account code", "nominal code", "ref", "account number")
     type_col = find("type", "account type", "category")
+    desc_col = find("description", "narrative", "notes", "memo", "comment")
+    if desc_col == name_col:
+        desc_col = None
     debit, credit = find("debit", "dr"), find("credit", "cr")
     amounts = []
     if debit is None or credit is None:
-        used = {name_col, code_col, type_col}
+        used = {name_col, code_col, type_col, desc_col}
         amounts = [c for c in df.columns if c not in used and df[c].map(_num).notna().mean() > 0.5][:2]
         if not amounts:
             raise ValueError("Trial balance needs Debit and Credit columns, or a balance column per year.")
@@ -125,7 +129,9 @@ def parse_trial_balance(file_bytes, ext):
         code = "" if code_col is None or str(row[code_col]) == "nan" else str(row[code_col]).strip()
         given = "" if type_col is None or str(row[type_col]) == "nan" else str(row[type_col])
         pl, group = classify_line(name, given)
-        lines.append(dict(name=name, code=code or f"TB-{position}", values=values, pl=pl, group=group))
+        detail = "" if desc_col is None or str(row[desc_col]) == "nan" else str(row[desc_col]).strip()[:300]
+        lines.append(dict(name=name, code=code or f"TB-{position}", values=values, pl=pl, group=group,
+                          description=detail))
     if not lines:
         raise ValueError("No account lines found in the trial balance.")
 
@@ -210,7 +216,11 @@ def net_debt_document(lines, has_prior, year_end, ebitda):
         basis="post", mechanism="locked_box", ebitda_post=[0, round(ebitda[0] / 1000, 3), round(ebitda[1] / 1000, 3)],
         rent=[0, 0, 0], interest=[0, 0, 0], multiple=0, nwc_actual=round(working, 3), nwc_peg=round(working, 3),
         daily_accrual=0, days=0, leakage=0, illustrative=False)
-    return dict(settings=settings, items=items, mapping=list(mapping.values())) if items else None
+    # balance sheet lines are kept for the hidden liabilities scan
+    tb = [l for l in lines if not l["pl"]]
+    if not items and not tb:
+        return None
+    return dict(settings=settings, items=items, mapping=list(mapping.values()), tb=tb, tb_has_prior=has_prior)
 
 
 def parse_financial_statements(file_bytes, ext):
