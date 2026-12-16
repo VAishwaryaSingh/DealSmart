@@ -14,7 +14,9 @@ SECTIONS = {
 LEASE = "lease"
 
 # Completeness checklist. Based on ICAEW Corporate Finance Faculty Best-Practice
-# Guideline 64, Completion Mechanisms (Grant Thornton UK LLP): (item, status, words to look for)
+# Guideline 64, Completion Mechanisms (Grant Thornton UK LLP). Bonds, merchant cash advances,
+# customer deposits, warranty, restructuring, environmental and the cash-like list also draw on
+# Auxo Capital Advisors and CFI guides. Each row: (item, status, words to look for)
 CHECKLIST = [
     ("Bank loans and overdrafts", "Widely accepted as debt", ("loan", "overdraft", "facility", "rcf")),
     ("Bonds, notes and convertibles", "Widely accepted as debt", ("bond", "convertible", "notes payable", "loan note", "promissory")),
