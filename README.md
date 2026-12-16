@@ -9,6 +9,7 @@ A portfolio project showing financial due diligence workflows. All sample compan
 ## What is built
 - **DealScout FDD:** EBITDA statement (Reported, Change, Adjusted), ledger reconciliation, trends and bridge, red flags, industry measures, revenue quality, Excel databook.
 - **Net Debt Schedule:** adjusted net debt, enterprise-to-equity bridge, buyer and seller positions, double-counting and completeness checks, Excel export.
+- **Hidden liabilities scan:** reads balance sheet accounts from a trial balance, flags possible debt-like items and restricted cash against a knowledge base, and shows their effect on equity value. Amounts always come from the trial balance. Without an API key only account-name rules run.
 - Other modules in the sidebar are not built yet.
 
 Without an Anthropic API key, adjustments are proposed by keyword rules. Industry ranges marked "Illustrative" are placeholders, not published benchmarks.
@@ -16,6 +17,8 @@ Without an Anthropic API key, adjustments are proposed by keyword rules. Industr
 ![EBITDA statement](docs/screenshots/ebitda-statement.png)
 
 ![Equity bridge](docs/screenshots/equity-bridge.png)
+
+![Hidden liabilities scan](docs/screenshots/hidden-liabilities-scan.png)
 
 ## Run locally
     pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
