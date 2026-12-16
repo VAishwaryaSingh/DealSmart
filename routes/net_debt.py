@@ -82,6 +82,7 @@ def checks_page(deal_id):
         deal_id, "net_debt/checks.html", "checks_page",
         mapping=lambda d: schedule.mapping_check(d["mapping"], d["items"]),
         checklist=lambda d: schedule.completeness(d["items"]),
+        cash_checklist=lambda d: schedule.completeness(d["items"], schedule.CASH_CHECKLIST),
     )
 
 

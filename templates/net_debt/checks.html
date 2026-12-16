@@ -31,7 +31,15 @@
           <td>{% if found %}{{ found|join('; ') }}{% else %}<span class="pill pill-amber">Not in schedule</span>{% endif %}</td></tr>
       {% endfor %}</tbody>
     </table>
-    <p class="page-subtitle">Also consider cash-like items (non-core investments, refundable deposits, agreed tax repayments, surplus assets for sale) and trapped cash (tills, overseas, security deposits, regulatory ring-fencing, client money, limited distributable reserves). VAT and payroll taxes are usually working capital unless in arrears.</p>
+    <h3 style="font-family: var(--font-display);">Completeness: cash and cash-like items</h3>
+    <table class="data-table">
+      <thead><tr><th>Item</th><th>Usual treatment</th><th>In this schedule</th></tr></thead>
+      <tbody>{% for label, status, found in cash_checklist %}
+        <tr><td>{{ label }}</td><td>{{ status }}</td>
+          <td>{% if found %}{{ found|join('; ') }}{% else %}<span class="pill pill-amber">Not in schedule</span>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <p class="page-subtitle">Also consider trapped cash (tills, overseas, security deposits, regulatory ring-fencing, client money, limited distributable reserves). VAT and payroll taxes are usually working capital unless in arrears.</p>
     <div class="footnotes">Treatment per ICAEW Best-Practice Guideline 64. The final classification is negotiated deal by deal.</div>
   </div>
 </div>

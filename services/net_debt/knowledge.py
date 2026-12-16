@@ -14,9 +14,14 @@ worth: High = normally priced as debt, Medium = commonly argued, Low = usually w
 
 # treatment: "debt_like" (increases net debt), "cash_adj" (reduces cash), "nwc" (leave in working capital)
 KNOWLEDGE = [
+    dict(id="funded_debt", label="Bonds, notes and other borrowings", treatment="debt_like", base_risk="High",
+         keywords=("bond payable", "bonds payable", "corporate bond", "convertible", "notes payable", "promissory note",
+                   "equipment loan"),
+         definition="Borrowings other than bank loans, including bonds, convertible instruments and notes.",
+         treatment_note="Debt in full, with accrued interest and any redemption cost. Check conversion terms on convertibles."),
     dict(id="legal_claims", label="Litigation, claims and settlements", treatment="debt_like", base_risk="High",
          keywords=("litigation", "legal claim", "claims provision", "provision for claim", "settlement", "dispute",
-                   "lawsuit", "tribunal", "regulatory fine", "penalty"),
+                   "lawsuit", "tribunal", "regulatory fine", "penalty", "contingent liabilit"),
          definition="Provision or accrual for a legal claim, regulatory matter or settlement that arose before the deal date.",
          treatment_note="A one-off cash outflow for a past event that does not recur in EBITDA. Priced as debt at the expected "
                         "payment, tax-effected only if deductible. Sellers argue it is covered by warranties or insurance."),
@@ -34,7 +39,7 @@ KNOWLEDGE = [
                         "less deferred tax relief where the SPA allows it. Unpaid ordinary contributions are working capital."),
     dict(id="customer_deposits", label="Customer deposits and advance payments", treatment="debt_like", base_risk="Medium",
          keywords=("customer deposit", "deposits received", "advance payment", "payments on account", "prepayment received",
-                   "client money", "retention held", "customer prepay", "unearned"),
+                   "client money", "retention held", "customer prepay", "unearned", "refund liabilit", "refund provision"),
          definition="Cash received before the service or goods are delivered, or held on behalf of customers.",
          treatment_note="One of the most contested items. Buyers argue the cash was received and spent by the seller while the "
                         "cost to deliver falls on the buyer, so the cost to fulfil (or the whole amount if refundable) is debt-like. "
@@ -52,7 +57,7 @@ KNOWLEDGE = [
                         "normal level of spend. The evidence is capex falling below depreciation and the asset register."),
     dict(id="deferred_consideration", label="Deferred consideration and earn-outs", treatment="debt_like", base_risk="High",
          keywords=("deferred consideration", "earn-out", "earnout", "contingent consideration", "vendor loan", "loan note",
-                   "acquisition payable", "purchase consideration"),
+                   "acquisition payable", "purchase consideration", "deferred purchase price", "seller note"),
          definition="Amounts owed to sellers of businesses or assets the target previously acquired.",
          treatment_note="Debt-like at the expected payment amount. Check whether the earn-out is linked to continued employment, "
                         "which affects whether it is consideration or remuneration."),
@@ -63,7 +68,7 @@ KNOWLEDGE = [
          treatment_note="Seller costs should be paid or deducted at completion. Debt-like including irrecoverable VAT."),
     dict(id="management_incentives", label="Bonuses, retention and change-of-control payments", treatment="debt_like", base_risk="Medium",
          keywords=("retention", "change of control", "change in control", "deferred bonus", "stay bonus", "ltip", "long term incentive",
-                   "bonus accrual", "management incentive", "phantom", "sale bonus", "employer ni on"),
+                   "bonus accrual", "management incentive", "phantom", "sale bonus", "employer ni on", "commission accrual", "accrued commission"),
          definition="Bonuses earned for a prior period but unpaid, and payments triggered by the sale, with employer taxes.",
          treatment_note="Sale-triggered and retention payments are debt-like. Ordinary annual bonuses already accrued for a "
                         "completed year are commonly debt-like if unpaid at completion, with a mid-year accrual argued as working capital."),
@@ -75,7 +80,7 @@ KNOWLEDGE = [
                         "by related parties are not cash-like unless repaid."),
     dict(id="tax_liabilities", label="Tax owed and tax arrangements", treatment="debt_like", base_risk="High",
          keywords=("corporation tax", "income tax payable", "tax provision", "uncertain tax", "vat deferral", "time to pay",
-                   "hmrc arrangement", "paye arrear", "vat arrear", "overdue tax", "tax creditor", "deferred vat", "ct payable"),
+                   "hmrc arrangement", "paye arrear", "vat arrear", "sales tax arrear", "overdue tax", "tax creditor", "deferred vat", "ct payable"),
          definition="Corporate income tax due, tax in dispute, and overdue or deferred indirect or payroll taxes.",
          treatment_note="Income tax for pre-completion periods is almost always debt-like. Overdue VAT or PAYE and instalment "
                         "arrangements are debt-like because they are financing from HMRC. Normal current-month VAT and PAYE are working capital."),
@@ -93,7 +98,8 @@ KNOWLEDGE = [
     dict(id="financing_arrangements", label="Off-balance-sheet and quasi-debt financing", treatment="debt_like", base_risk="High",
          keywords=("factoring", "invoice discount", "invoice finance", "supplier finance", "reverse factoring", "supply chain finance",
                    "asset finance", "sale and leaseback", "hire purchase", "finance lease", "securitis", "trade finance",
-                   "forfaiting", "bill discount"),
+                   "forfaiting", "bill discount", "merchant cash", "revenue-based financ", "revenue based financ",
+                   "receivables financ"),
          definition="Funding that is not labelled as a loan: receivables sold or financed, supplier finance, hire purchase.",
          treatment_note="Debt-like for the amount advanced and not yet settled. Check that trade creditors that were moved onto a "
                         "supplier finance programme are not left in working capital."),

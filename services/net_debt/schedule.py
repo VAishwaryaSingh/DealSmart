@@ -17,26 +17,42 @@ LEASE = "lease"
 # Guideline 64, Completion Mechanisms (Grant Thornton UK LLP): (item, status, words to look for)
 CHECKLIST = [
     ("Bank loans and overdrafts", "Widely accepted as debt", ("loan", "overdraft", "facility", "rcf")),
+    ("Bonds, notes and convertibles", "Widely accepted as debt", ("bond", "convertible", "notes payable", "loan note", "promissory")),
     ("Finance leases / hire purchase", "Usually debt-like", ("finance lease", "hire purchase", "lease liabilit")),
     ("Accrued interest", "Usually debt-like", ("interest",)),
     ("Capitalised loan costs (gross-up)", "Part of the debt adjustment", ("issue cost", "arrangement fee", "loan cost")),
     ("Redemption / break costs", "Usually debt-like", ("break cost", "redemption", "prepayment fee")),
     ("Corporation tax", "Almost always debt-like", ("corporation tax", "(ct)")),
     ("Overdue tax (VAT / PAYE arrears)", "Usually debt-like", ("overdue tax", "vat arrear", "paye arrear", "time to pay")),
-    ("Bonuses and change-of-control costs", "Usually debt-like", ("bonus", "change of control")),
+    ("Bonuses and change-of-control costs", "Usually debt-like", ("bonus", "change of control", "commission")),
     ("Unpaid transaction costs", "Usually debt-like", ("transaction cost", "advisor fee", "adviser fee")),
     ("Deferred consideration", "Usually debt-like", ("deferred consideration", "earn-out", "earnout")),
     ("Unpaid dividends", "Usually debt-like", ("dividend",)),
     ("Related party loans", "Usually debt-like", ("related party", "shareholder loan", "director loan")),
     ("Invoice discounting / factoring", "Usually debt-like", ("factoring", "invoice discount")),
+    ("Merchant cash advances / revenue-based finance", "Usually debt-like", ("merchant cash", "revenue-based", "revenue based")),
     ("Pension deficit", "Usually debt-like", ("pension",)),
     ("Dilapidations", "Usually debt-like", ("dilapidation",)),
     ("Lease incentives", "Usually debt-like", ("lease incentive", "rent-free")),
     ("Minority interests", "Usually debt-like", ("minority",)),
     ("Deferred income", "May be debt-like; the most debated item", ("deferred income", "deferred revenue")),
     ("Underspent / overdue capex", "May be debt-like", ("capex",)),
+    ("Customer deposits and refunds", "May be debt-like", ("customer deposit", "deposits received", "refund")),
+    ("Warranty provisions", "May be debt-like", ("warranty",)),
+    ("Restructuring / redundancy", "May be debt-like", ("restructuring", "redundancy", "severance")),
+    ("Environmental obligations", "May be debt-like", ("environmental", "remediation")),
     ("Derivatives", "May be debt-like", ("derivative", "swap", "forward contract")),
     ("Legal claims", "May be debt-like", ("legal claim", "litigation")),
+]
+
+# Cash-like side of the same check
+CASH_CHECKLIST = [
+    ("Cash at bank", "Cash if unrestricted", ("cash at bank", "cash and cash", "bank account")),
+    ("Short-term deposits, treasury bills and marketable securities", "Usually cash-like",
+     ("short-term deposit", "term deposit", "treasury", "marketable securit", "money market")),
+    ("Tax repayments receivable", "Cash-like if agreed", ("tax repayment", "tax refund", "tax receivable")),
+    ("Non-core investments and surplus assets for sale", "Cash-like if agreed",
+     ("investment", "surplus asset", "held for sale")),
 ]
 
 MECHANISMS = {"locked_box": "Locked box", "completion": "Completion accounts"}
@@ -174,10 +190,10 @@ def mapping_check(mapping, items):
     return rows
 
 
-def completeness(items):
+def completeness(items, checklist=CHECKLIST):
     names = [i["name"].lower() for i in items]
     return [(label, status, [i["name"] for i, n in zip(items, names) if any(w in n for w in words)])
-            for label, status, words in CHECKLIST]
+            for label, status, words in checklist]
 
 
 def warnings(items, mapping):
