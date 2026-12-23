@@ -4,7 +4,7 @@
 
 **Try it with your own files:** https://dealsmart-sx5j.onrender.com (free hosting, so the first visit can take about a minute; do not upload confidential data)
 
-A portfolio project showing financial due diligence workflows. All sample company data is synthetic.
+A portfolio project showing financial due diligence workflows. All sample company data is synthetic. The demo is one fictional UK manufacturer, Project Birch: its monthly ledger, trial balance and 36-month balance sheet agree with each other, so you can follow one deal from EBITDA to net debt to the working capital peg to equity value.
 
 ## What is built
 - **DealScout FDD:** EBITDA statement (Reported, Change, Adjusted), ledger reconciliation, trends and bridge, red flags, industry measures, revenue quality, Excel databook.

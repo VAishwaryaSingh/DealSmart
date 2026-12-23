@@ -17,9 +17,9 @@ os.environ.update(DEMO_MODE="1", DEALSMART_DB=str(database), ANTHROPIC_API_KEY="
 sys.path.insert(0, str(ROOT))
 from app import app  # noqa: E402
 
-DEFAULTS = {"period": "p0", "industry": "services", "size": "s", "region": "europe"}
-DEAL = 1          # full FDD demo (monthly ledger)
-DEALS = (1, 2)    # 2 is built from a trial balance: net debt pages only
+DEFAULTS = {"period": "p0", "industry": "manufacturing", "size": "s", "region": "europe"}
+DEAL = 1          # the one demo deal: ledger, trial balance and monthly balance sheet
+DEALS = (1,)
 DOWNLOADS = {}
 for _d in DEALS:
     DOWNLOADS.update({f"/deals/{_d}/net-debt/export": f"net_debt_schedule_{_d}.xlsx",
@@ -29,7 +29,6 @@ DOWNLOADS[f"/deals/{DEAL}/nwc/export"] = "capcurve_nwc.xlsx"
 for _d in DEALS:
     DOWNLOADS.update({f"/deals/{_d}/nwc/template.csv": "nwc_template.csv", f"/deals/{_d}/nwc/sample.csv": "sample_nwc_36m.csv"})
 DOWNLOADS[f"/deals/{DEAL}/fdd/export"] = "dealscout_databook.xlsx"
-DOWNLOADS[f"/deals/2/fdd/export"] = "dealscout_databook_2.xlsx"
 
 
 def filename(url):

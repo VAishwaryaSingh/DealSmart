@@ -80,4 +80,11 @@ def anomalies(df, dec, year_end_month=12):
             flags[i].update(kind="year_end", amount=move, reason=(
                 "Year-end NWC is %s the neighbouring months and reverses, a repeating window dressing pattern"
                 % ("below" if move < 0 else "above")))
+        # the last month has no following month to compare with, so it can only be caught as an outlier;
+        # if it is a year-end month with the same sign as the repeating pattern, call it that
+        sign = next(iter({np.sign(m) for _, m in big}))
+        for i, f in flags.items():
+            if f["kind"] == "outlier" and int(df.month.iloc[i][5:7]) == year_end_month and np.sign(f["amount"]) == sign:
+                f.update(kind="year_end", reason="Year-end NWC is %s its normal level, the same repeating window dressing pattern"
+                         % ("below" if sign < 0 else "above"))
     return [dict(i=i, month=df.month.iloc[i], nwc=float(x[i]), **flags[i]) for i in sorted(flags)]

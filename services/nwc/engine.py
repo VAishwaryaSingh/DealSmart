@@ -7,10 +7,15 @@ from services.nwc import metrics, peg, seasonality
 def run(rows, completion_month=None, year_end_month=12):
     df = metrics.build(rows)
     dec = seasonality.decompose(df)
-    flags = seasonality.anomalies(df, dec, year_end_month)
-    # second pass: seasonality of the series with flagged months interpolated, so a window dressed
-    # December or a one-off does not become part of the "normal" seasonal pattern
+    # Pass 1 finds the obvious distortions. The trend and seasonal pattern are then re-fitted on the series with
+    # those months interpolated, and the raw series is tested against that clean fit (pass 2), so a one-off or a
+    # December dip does not drag the trend and make its neighbours look odd.
+    first = seasonality.anomalies(df, dec, year_end_month)
     clean = df.copy()
+    clean["nwc"] = peg.normalised_series(df, first)
+    dec1 = seasonality.decompose(clean)
+    against_clean = dict(dec1, resid=(df.nwc.to_numpy(float) - np.array(dec1["trend"]) - np.array(dec1["seasonal"])).tolist())
+    flags = seasonality.anomalies(df, against_clean, year_end_month)
     clean["nwc"] = peg.normalised_series(df, flags)
     dec_norm = seasonality.decompose(clean)
     completion = completion_month or int(df.month.iloc[-1][5:7])
