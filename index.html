@@ -31,26 +31,11 @@
   <a class="new-deal-card write-only" href="#" style="text-decoration:none;">+ New Deal</a>
   
   <div class="deal-card card" style="position:relative;">
-    <button class="btn btn-ghost delete-deal-btn write-only" data-deal-id="2" title="Delete deal"
-            style="position:absolute; top:8px; right:8px; padding:2px 8px;">&times;</button>
-    <a href="deals-2.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:10px;">
-      <div class="deal-name">Project Birch (synthetic demo)</div>
-      <div class="deal-industry">Manufacturing</div>
-      <div class="deal-meta">
-        
-        
-          <span class="pill pill-forest">FDD Complete</span>
-        
-      </div>
-    </a>
-  </div>
-  
-  <div class="deal-card card" style="position:relative;">
     <button class="btn btn-ghost delete-deal-btn write-only" data-deal-id="1" title="Delete deal"
             style="position:absolute; top:8px; right:8px; padding:2px 8px;">&times;</button>
     <a href="deals-1.html" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:10px;">
-      <div class="deal-name">Project Alder (synthetic demo)</div>
-      <div class="deal-industry">IT services</div>
+      <div class="deal-name">Project Birch (synthetic demo)</div>
+      <div class="deal-industry">Manufacturing</div>
       <div class="deal-meta">
         
         
@@ -72,7 +57,7 @@
 
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

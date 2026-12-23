@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -113,26 +113,30 @@
   <div class="module-pane">
     
 <div class="stack" id="fdd-root" data-deal-id="1">
-  <div><a class="btn btn-secondary" href="deals-1-fdd.html">&larr; EBITDA statement</a> <span class="pill pill-brass">LTM to Jun 2025</span></div>
+  <div><a class="btn btn-secondary" href="deals-1-fdd.html">&larr; EBITDA statement</a> <span class="pill pill-brass">LTM to Dec 2025</span></div>
 
 
   <div class="card card-pad">
     <h2 style="font-family: var(--font-display); margin-top:0;">Rent Expense</h2>
     <div class="stats">
-      <div><div class="page-subtitle">Reported</div><div class="value">(114,342.83)</div></div>
+      <div><div class="page-subtitle">Reported</div><div class="value">(480,000.00)</div></div>
       <div><div class="page-subtitle">Change</div><div class="value"><span style="color:var(--text-muted)">&ndash;</span></div></div>
-      <div><div class="page-subtitle">Adjusted</div><div class="value">(114,342.83)</div></div>
+      <div><div class="page-subtitle">Adjusted</div><div class="value">(480,000.00)</div></div>
     </div>
-    <p>No adjustments and 0 risk flags on this line.</p>
+    <p>1 adjustment and 1 risk flag on this line.</p>
   </div>
 
   <div class="card card-pad stmt-wrap">
     <h3 style="font-family: var(--font-display); margin-top:0;">Reported to adjusted</h3>
     <table class="data-table stmt">
       <tbody>
-        <tr><td>Reported</td><td></td><td class="amount">(114,342.83)</td></tr>
+        <tr><td>Reported</td><td></td><td class="amount">(480,000.00)</td></tr>
         
-        <tr class="total"><td>Adjusted</td><td></td><td class="amount">(114,342.83)</td></tr>
+        <tr><td class="line-label"><a href="deals-1-fdd-item-5.html">Rent paid to Owner Holdings Ltd - related party, above market rate</a></td>
+            <td><span class="chip" style="--c: #1F6F8B">Related-Party Transaction (Non-Market)</span></td>
+            <td class="amount"><span style="color:var(--text-muted)">&ndash;</span></td></tr>
+        
+        <tr class="total"><td>Adjusted</td><td></td><td class="amount">(480,000.00)</td></tr>
       </tbody>
     </table>
     
@@ -149,93 +153,102 @@
 
   <div class="card card-pad stmt-wrap" id="risks" style="border-left: 5px solid #B0306A;">
     <h3 style="font-family: var(--font-display); margin-top:0;">Risks to review</h3>
-    <p class="page-subtitle">No unbooked risk flags on this line.</p>
+    
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Why flagged</th><th class="amount">EBITDA effect</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2025-02-28</td><td>Rent Expense</td><td>Rent paid to Owner Holdings Ltd - related party, above market rate</td><td>Related-party entry. Market-rate excess not yet quantified.</td><td class="amount">(40,000.00)</td></tr>
+      </tbody>
+    </table>
+    
   </div>
 
   
   <div class="card card-pad">
     <h3 style="font-family: var(--font-display); margin-top:0;">Monthly trend (as reported)</h3>
     
-    <div class="bar-row"><span class="mono">2024-07</span>
-      <span><div class="bar" style="width: 95.86787703832712%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,644.04)</span></div>
-    
-    <div class="bar-row"><span class="mono">2024-08</span>
-      <span><div class="bar" style="width: 98.30860103462125%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,889.57)</span></div>
-    
-    <div class="bar-row"><span class="mono">2024-09</span>
-      <span><div class="bar" style="width: 93.43928061616029%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,399.73)</span></div>
-    
-    <div class="bar-row"><span class="mono">2024-10</span>
-      <span><div class="bar" style="width: 98.90136107167994%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,949.20)</span></div>
-    
-    <div class="bar-row"><span class="mono">2024-11</span>
-      <span><div class="bar" style="width: 87.42967001069614%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(8,795.18)</span></div>
-    
-    <div class="bar-row"><span class="mono">2024-12</span>
-      <span><div class="bar" style="width: 88.01109772438996%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(8,853.67)</span></div>
-    
     <div class="bar-row"><span class="mono">2025-01</span>
-      <span><div class="bar" style="width: 92.05276091183453%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,260.25)</span></div>
+      <span><div class="bar" style="width: 50.25629254906384%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(38,579.64)</span></div>
     
     <div class="bar-row"><span class="mono">2025-02</span>
-      <span><div class="bar" style="width: 97.14176935342138%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,772.19)</span></div>
+      <span><div class="bar" style="width: 100.0%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(76,765.79)</span></div>
     
     <div class="bar-row"><span class="mono">2025-03</span>
-      <span><div class="bar" style="width: 93.6370992433189%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,419.63)</span></div>
+      <span><div class="bar" style="width: 46.88080458756432%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(35,988.42)</span></div>
     
     <div class="bar-row"><span class="mono">2025-04</span>
-      <span><div class="bar" style="width: 97.71574159121727%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,829.93)</span></div>
+      <span><div class="bar" style="width: 47.6383686014304%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(36,569.97)</span></div>
     
     <div class="bar-row"><span class="mono">2025-05</span>
-      <span><div class="bar" style="width: 100.0%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(10,059.72)</span></div>
+      <span><div class="bar" style="width: 49.339868709746874%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(37,876.14)</span></div>
     
     <div class="bar-row"><span class="mono">2025-06</span>
-      <span><div class="bar" style="width: 94.13502562695581%; background: var(--graphite-2);"></div></span>
-      <span class="mono" style="text-align:right;">(9,469.72)</span></div>
+      <span><div class="bar" style="width: 47.75236469265802%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(36,657.48)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-07</span>
+      <span><div class="bar" style="width: 45.32036991998649%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(34,790.54)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-08</span>
+      <span><div class="bar" style="width: 49.180162152959014%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(37,753.54)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-09</span>
+      <span><div class="bar" style="width: 44.355851740729825%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(34,050.12)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-10</span>
+      <span><div class="bar" style="width: 46.254327611296645%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(35,507.50)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-11</span>
+      <span><div class="bar" style="width: 50.12293887680956%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(38,477.27)</span></div>
+    
+    <div class="bar-row"><span class="mono">2025-12</span>
+      <span><div class="bar" style="width: 48.17717631773215%; background: var(--graphite-2);"></div></span>
+      <span class="mono" style="text-align:right;">(36,983.59)</span></div>
     
   </div>
   
 
   
   <div class="card card-pad stmt-wrap">
-    <h3 style="font-family: var(--font-display); margin-top:0;">Largest entries (12 of 12)</h3>
+    <h3 style="font-family: var(--font-display); margin-top:0;">Largest entries (13 of 13)</h3>
     <table class="data-table">
       <thead><tr><th>Date</th><th>Account</th><th>Description</th><th class="amount">Ledger amount</th></tr></thead>
       <tbody>
-        <tr><td class="mono">2025-05-23</td><td>Rent Expense</td><td>Rent Expense - 2025-05</td><td class="amount">10,059.72</td></tr>
+        <tr><td class="mono">2025-02-28</td><td>Rent Expense</td><td>Rent paid to Owner Holdings Ltd - related party, above market rate</td><td class="amount">40,000.00</td></tr>
       
-        <tr><td class="mono">2024-10-04</td><td>Rent Expense</td><td>Rent Expense - 2024-10</td><td class="amount">9,949.20</td></tr>
+        <tr><td class="mono">2025-01-27</td><td>Rent Expense</td><td>Rent Expense - 2025-01</td><td class="amount">38,579.64</td></tr>
       
-        <tr><td class="mono">2024-08-26</td><td>Rent Expense</td><td>Rent Expense - 2024-08</td><td class="amount">9,889.57</td></tr>
+        <tr><td class="mono">2025-11-05</td><td>Rent Expense</td><td>Rent Expense - 2025-11</td><td class="amount">38,477.27</td></tr>
       
-        <tr><td class="mono">2025-04-21</td><td>Rent Expense</td><td>Rent Expense - 2025-04</td><td class="amount">9,829.93</td></tr>
+        <tr><td class="mono">2025-05-06</td><td>Rent Expense</td><td>Rent Expense - 2025-05</td><td class="amount">37,876.14</td></tr>
       
-        <tr><td class="mono">2025-02-19</td><td>Rent Expense</td><td>Rent Expense - 2025-02</td><td class="amount">9,772.19</td></tr>
+        <tr><td class="mono">2025-08-14</td><td>Rent Expense</td><td>Rent Expense - 2025-08</td><td class="amount">37,753.54</td></tr>
       
-        <tr><td class="mono">2024-07-05</td><td>Rent Expense</td><td>Rent Expense - 2024-07</td><td class="amount">9,644.04</td></tr>
+        <tr><td class="mono">2025-12-04</td><td>Rent Expense</td><td>Rent Expense - 2025-12</td><td class="amount">36,983.59</td></tr>
       
-        <tr><td class="mono">2025-06-27</td><td>Rent Expense</td><td>Rent Expense - 2025-06</td><td class="amount">9,469.72</td></tr>
+        <tr><td class="mono">2025-02-18</td><td>Rent Expense</td><td>Rent Expense - 2025-02</td><td class="amount">36,765.79</td></tr>
       
-        <tr><td class="mono">2025-03-22</td><td>Rent Expense</td><td>Rent Expense - 2025-03</td><td class="amount">9,419.63</td></tr>
+        <tr><td class="mono">2025-06-24</td><td>Rent Expense</td><td>Rent Expense - 2025-06</td><td class="amount">36,657.48</td></tr>
       
-        <tr><td class="mono">2024-09-22</td><td>Rent Expense</td><td>Rent Expense - 2024-09</td><td class="amount">9,399.73</td></tr>
+        <tr><td class="mono">2025-04-01</td><td>Rent Expense</td><td>Rent Expense - 2025-04</td><td class="amount">36,569.97</td></tr>
       
-        <tr><td class="mono">2025-01-08</td><td>Rent Expense</td><td>Rent Expense - 2025-01</td><td class="amount">9,260.25</td></tr>
+        <tr><td class="mono">2025-03-03</td><td>Rent Expense</td><td>Rent Expense - 2025-03</td><td class="amount">35,988.42</td></tr>
       
-        <tr><td class="mono">2024-12-20</td><td>Rent Expense</td><td>Rent Expense - 2024-12</td><td class="amount">8,853.67</td></tr>
+        <tr><td class="mono">2025-10-27</td><td>Rent Expense</td><td>Rent Expense - 2025-10</td><td class="amount">35,507.50</td></tr>
       
-        <tr><td class="mono">2024-11-24</td><td>Rent Expense</td><td>Rent Expense - 2024-11</td><td class="amount">8,795.18</td></tr>
+        <tr><td class="mono">2025-07-22</td><td>Rent Expense</td><td>Rent Expense - 2025-07</td><td class="amount">34,790.54</td></tr>
+      
+        <tr><td class="mono">2025-09-13</td><td>Rent Expense</td><td>Rent Expense - 2025-09</td><td class="amount">34,050.12</td></tr>
       </tbody>
     </table>
   </div>
@@ -254,7 +267,7 @@
   <script src="static/js/fdd_statement.js"></script>
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

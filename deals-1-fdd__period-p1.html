@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -152,7 +152,7 @@
     
     <label for="period"><strong>Period</strong></label>
     <select id="period" name="period" class="filter" onchange="go(this.form)">
-      <option value="p0" >LTM to Jun 2025</option><option value="p1" selected>12 months to Jun 2024</option><option value="all" >All 24 months</option>
+      <option value="p0" >LTM to Dec 2025</option><option value="p1" selected>12 months to Dec 2024</option><option value="all" >All 24 months</option>
     </select>
     <noscript><button type="submit">Apply</button></noscript>
   </form>
@@ -162,9 +162,9 @@
   <div class="card card-pad">
     <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;">
       <div class="stats">
-        <div><div class="page-subtitle">Reported EBITDA</div><div class="value">1,068,265.56</div></div>
-        <div><div class="page-subtitle">Net change</div><div class="value"><span class="neg">&minus;66,300.00</span></div></div>
-        <div><div class="page-subtitle">Adjusted EBITDA</div><div class="value" style="color:var(--brass-hover)">1,001,965.56</div></div>
+        <div><div class="page-subtitle">Reported EBITDA</div><div class="value">1,480,000.00</div></div>
+        <div><div class="page-subtitle">Net change</div><div class="value"><span class="pos">+45,000.00</span></div></div>
+        <div><div class="page-subtitle">Adjusted EBITDA</div><div class="value" style="color:var(--brass-hover)">1,525,000.00</div></div>
       </div>
       <div>
         <a class="btn btn-secondary" href="dealscout_databook.xlsx">Export Excel (all months)</a>
@@ -178,22 +178,22 @@
     
     <div class="box" style="--c: #7B4FA0">
       <strong style="color:#7B4FA0">Non-recurring items</strong><br>
-      2 items &middot; <span class="pos">+47,000.00</span>
+      1 item &middot; <span class="pos">+75,000.00</span>
     </div>
     
     <div class="box" style="--c: #1F6F8B">
       <strong style="color:#1F6F8B">Owner &amp; related party</strong><br>
-      2 items &middot; <span class="pos">+45,000.00</span>
+      0 items &middot; <span style="color:var(--text-muted)">&ndash;</span>
     </div>
     
     <div class="box" style="--c: #C77D12">
       <strong style="color:#C77D12">Cut-off &amp; accounting</strong><br>
-      1 item &middot; <span class="neg">&minus;27,000.00</span>
+      0 items &middot; <span style="color:var(--text-muted)">&ndash;</span>
     </div>
     
     <div class="box" style="--c: #3558B0">
       <strong style="color:#3558B0">Non-operating items</strong><br>
-      3 items &middot; <span class="neg">&minus;131,300.00</span>
+      1 item &middot; <span class="neg">&minus;30,000.00</span>
     </div>
     
     <div class="box" style="--c: #8A6D3B">
@@ -203,13 +203,13 @@
     
     <div class="box" style="--c: #B0306A">
       <strong style="color:#B0306A">Risk to review (no change booked)</strong><br>
-      2 items
+      0 items
     </div>
     
   </div>
 
   <div class="card card-pad stmt-wrap">
-    <h3 style="font-family: var(--font-display); margin:0 0 4px;">EBITDA statement: 12 months to Jun 2024</h3>
+    <h3 style="font-family: var(--font-display); margin:0 0 4px;">EBITDA statement: 12 months to Dec 2024</h3>
     <p class="page-subtitle">Click any line or number for its analysis. Adjusted is always Reported + Change. Costs are shown in brackets; green raises EBITDA, red lowers it.</p>
     <table class="data-table stmt">
       <thead><tr><th>Line</th><th class="amount">Reported</th><th class="amount">Change +/&minus;</th><th class="amount">Adjusted</th><th>Adjustments &amp; risks</th></tr></thead>
@@ -222,26 +222,10 @@
         
         
         <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__1e3826425676.html">Service Revenue</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1e3826425676.html">1,178,813.00</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1e3826425676.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1e3826425676.html">1,178,813.00</a></td>
-          <td>
-            
-              
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
           <td class="line-label"><a href="deals-1-fdd-line__049502ce2022.html">Product Sales Revenue</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__049502ce2022.html">657,064.01</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__049502ce2022.html">11,345,606.56</a></td>
           <td class="amount"><a href="deals-1-fdd-line__049502ce2022.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__049502ce2022.html">657,064.01</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__049502ce2022.html">11,345,606.56</a></td>
           <td>
             
               
@@ -254,15 +238,12 @@
         
         
         <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__0d7b35232e57.html">Consulting Fees Revenue</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0d7b35232e57.html">528,489.49</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0d7b35232e57.html"><span class="neg">&minus;27,000.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0d7b35232e57.html">501,489.49</a></td>
+          <td class="line-label"><a href="deals-1-fdd-line__1e3826425676.html">Service Revenue</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__1e3826425676.html">1,754,393.44</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__1e3826425676.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__1e3826425676.html">1,754,393.44</a></td>
           <td>
             
-              
-              <a class="chip " style="--c: #C77D12" title="Prior year revenue true-up adjustment, backdated entry"
-                 href="deals-1-fdd-item-9.html">Revenue Cutoff / Out-of-Period</a>
               
               
             
@@ -274,9 +255,9 @@
         
         <tr class="total ">
           <td class="line-label"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html">Total revenue</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html">2,364,366.50</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html"><span class="neg">&minus;27,000.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html">2,337,366.50</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html">13,100,000.00</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-revenue_kind-total_period-p1.html">13,100,000.00</a></td>
           <td>
             
           </td>
@@ -291,9 +272,9 @@
         
         <tr class=" ">
           <td class="line-label"><a href="deals-1-fdd-line__1aa3217b0a08.html">Cost of Goods Sold</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1aa3217b0a08.html">(257,695.50)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__1aa3217b0a08.html">(5,800,000.00)</a></td>
           <td class="amount"><a href="deals-1-fdd-line__1aa3217b0a08.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1aa3217b0a08.html">(257,695.50)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__1aa3217b0a08.html">(5,800,000.00)</a></td>
           <td>
             
               
@@ -307,25 +288,9 @@
         
         <tr class=" ">
           <td class="line-label"><a href="deals-1-fdd-line__605f4b8ca914.html">Direct Labor - COGS</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__605f4b8ca914.html">(168,522.33)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__605f4b8ca914.html">(2,500,000.00)</a></td>
           <td class="amount"><a href="deals-1-fdd-line__605f4b8ca914.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__605f4b8ca914.html">(168,522.33)</a></td>
-          <td>
-            
-              
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__4516a670f8fc.html">Subcontractor Costs - COGS</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__4516a670f8fc.html">(71,210.09)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__4516a670f8fc.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__4516a670f8fc.html">(71,210.09)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__605f4b8ca914.html">(2,500,000.00)</a></td>
           <td>
             
               
@@ -339,9 +304,9 @@
         
         <tr class="total ">
           <td class="line-label"><a href="deals-1-fdd-line__key-cogs_kind-total_period-p1.html">Total cost of sales</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-cogs_kind-total_period-p1.html">(497,427.92)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-cogs_kind-total_period-p1.html">(8,300,000.00)</a></td>
           <td class="amount"><a href="deals-1-fdd-line__key-cogs_kind-total_period-p1.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-cogs_kind-total_period-p1.html">(497,427.92)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-cogs_kind-total_period-p1.html">(8,300,000.00)</a></td>
           <td>
             
           </td>
@@ -352,9 +317,9 @@
         
         <tr class="total ">
           <td class="line-label"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html">Gross profit</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html">1,866,938.58</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html"><span class="neg">&minus;27,000.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html">1,839,938.58</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html">4,800,000.00</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-gross_profit_kind-total_period-p1.html">4,800,000.00</a></td>
           <td>
             
           </td>
@@ -369,61 +334,14 @@
         
         <tr class=" ">
           <td class="line-label"><a href="deals-1-fdd-line__addfb029f2d0.html">Salaries and Wages</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__addfb029f2d0.html">(497,237.62)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__addfb029f2d0.html"><span class="pos">+45,000.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__addfb029f2d0.html">(452,237.62)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__addfb029f2d0.html">(2,450,000.00)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__addfb029f2d0.html"><span class="pos">+75,000.00</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__addfb029f2d0.html">(2,375,000.00)</a></td>
           <td>
             
               
-              <a class="chip " style="--c: #1F6F8B" title="Owner discretionary bonus - non-market compensation"
-                 href="deals-1-fdd-item-3.html">Owner Compensation Normalization</a>
-              
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__697f2413001f.html">General and Administrative Expense</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__697f2413001f.html">142,125.57</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__697f2413001f.html"><span class="neg">&minus;169,300.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__697f2413001f.html">(27,174.43)</a></td>
-          <td>
-            
-              
-              <a class="chip " style="--c: #3558B0" title="Insurance payout - business interruption claim"
-                 href="deals-1-fdd-item-6.html">Insurance Proceeds</a>
-              
-              <a class="chip " style="--c: #7B4FA0" title="COVID-19 furlough (CJRS) grant income"
-                 href="deals-1-fdd-item-5.html">COVID-Era Grant Income</a>
-              
-              <a class="chip " style="--c: #3558B0" title="FX gain on EUR contract settlement"
-                 href="deals-1-fdd-item-7.html">FX Gain / Loss</a>
-              
-              <a class="chip " style="--c: #3558B0" title="Loss on sale of delivery van"
-                 href="deals-1-fdd-item-8.html">Gain / Loss on Asset Disposal</a>
-              
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__5140fcc72ec4.html">Professional Fees</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__5140fcc72ec4.html">(122,330.53)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__5140fcc72ec4.html"><span class="pos">+85,000.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__5140fcc72ec4.html">(37,330.53)</a></td>
-          <td>
-            
-              
-              <a class="chip " style="--c: #7B4FA0" title="Legal fees - one-off restructuring settlement"
-                 href="deals-1-fdd-item-2.html">Non-Recurring Legal Settlement</a>
+              <a class="chip " style="--c: #7B4FA0" title="Employee severance - Line 3 closure, one-time restructuring"
+                 href="deals-1-fdd-item-2.html">One-Time Restructuring Cost</a>
               
               
             
@@ -435,44 +353,9 @@
         
         <tr class=" ">
           <td class="line-label"><a href="deals-1-fdd-line__273ecb857d97.html">Rent Expense</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__273ecb857d97.html">(121,533.18)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__273ecb857d97.html">(470,000.00)</a></td>
           <td class="amount"><a href="deals-1-fdd-line__273ecb857d97.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__273ecb857d97.html">(121,533.18)</a></td>
-          <td>
-            
-              
-              <a class="chip " style="--c: #1F6F8B" title="Rent paid to Owner Holdings LLC - related party, above market rate"
-                 href="deals-1-fdd-item-1.html">Related-Party Transaction (Non-Market)</a>
-              
-              <a class="chip" style="--c: #B0306A" href="deals-1-fdd-line__273ecb857d97.html#risks">1 risk</a>
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__0e40a865a7d6.html">Software Subscriptions</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0e40a865a7d6.html">(62,585.65)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0e40a865a7d6.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0e40a865a7d6.html">(62,585.65)</a></td>
-          <td>
-            
-              
-              <a class="chip" style="--c: #B0306A" href="deals-1-fdd-line__0e40a865a7d6.html#risks">1 risk</a>
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__73b950d2b7a5.html">Marketing and Advertising</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__73b950d2b7a5.html">(49,594.45)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__73b950d2b7a5.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__73b950d2b7a5.html">(49,594.45)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__273ecb857d97.html">(470,000.00)</a></td>
           <td>
             
               
@@ -486,9 +369,9 @@
         
         <tr class=" ">
           <td class="line-label"><a href="deals-1-fdd-line__78d6a2b9827d.html">Utilities Expense</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__78d6a2b9827d.html">(26,008.75)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__78d6a2b9827d.html">(210,000.00)</a></td>
           <td class="amount"><a href="deals-1-fdd-line__78d6a2b9827d.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__78d6a2b9827d.html">(26,008.75)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__78d6a2b9827d.html">(210,000.00)</a></td>
           <td>
             
               
@@ -501,60 +384,15 @@
         
         
         <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__1c41ac615227.html">Insurance Expense</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1c41ac615227.html">(21,584.68)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1c41ac615227.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__1c41ac615227.html">(21,584.68)</a></td>
+          <td class="line-label"><a href="deals-1-fdd-line__5140fcc72ec4.html">Professional Fees</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__5140fcc72ec4.html">(190,000.00)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__5140fcc72ec4.html"><span class="neg">&minus;30,000.00</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__5140fcc72ec4.html">(220,000.00)</a></td>
           <td>
             
               
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__d3462ff221d1.html">Travel Expense</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__d3462ff221d1.html">(16,230.58)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__d3462ff221d1.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__d3462ff221d1.html">(16,230.58)</a></td>
-          <td>
-            
-              
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__0c7349f0b020.html">Repairs and Maintenance</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0c7349f0b020.html">(12,849.15)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0c7349f0b020.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__0c7349f0b020.html">(12,849.15)</a></td>
-          <td>
-            
-              
-              
-            
-          </td>
-        </tr>
-        
-      
-        
-        
-        <tr class=" ">
-          <td class="line-label"><a href="deals-1-fdd-line__e13d9ceb4978.html">Office Supplies</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__e13d9ceb4978.html">(10,844.00)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__e13d9ceb4978.html"><span style="color:var(--text-muted)">&ndash;</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__e13d9ceb4978.html">(10,844.00)</a></td>
-          <td>
-            
+              <a class="chip " style="--c: #3558B0" title="Insurance payout - business interruption claim"
+                 href="deals-1-fdd-item-1.html">Insurance Proceeds</a>
               
               
             
@@ -566,9 +404,9 @@
         
         <tr class="total ">
           <td class="line-label"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html">Total operating expenses</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html">(798,673.02)</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html"><span class="neg">&minus;39,300.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html">(837,973.02)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html">(3,320,000.00)</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html"><span class="pos">+45,000.00</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-opex_kind-total_period-p1.html">(3,275,000.00)</a></td>
           <td>
             
           </td>
@@ -579,9 +417,9 @@
         
         <tr class="total ebitda">
           <td class="line-label"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html">EBITDA</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html">1,068,265.56</a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html"><span class="neg">&minus;66,300.00</span></a></td>
-          <td class="amount"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html">1,001,965.56</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html">1,480,000.00</a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html"><span class="pos">+45,000.00</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-line__key-ebitda_kind-total_period-p1.html">1,525,000.00</a></td>
           <td>
             
           </td>
@@ -597,42 +435,42 @@
 <div class="card card-pad stmt-wrap">
   <h3 style="font-family: var(--font-display); margin-top:0;">Margins and growth by period</h3>
   <table class="data-table">
-    <thead><tr><th>Measure (adjusted basis)</th><th class="amount">12 months to Jun 2024</th><th class="amount">LTM to Jun 2025</th></tr></thead>
+    <thead><tr><th>Measure (adjusted basis)</th><th class="amount">12 months to Dec 2024</th><th class="amount">LTM to Dec 2025</th></tr></thead>
     <tbody>
       
-      <tr><td>Revenue</td><td class="amount">2,337,366.50</td><td class="amount">2,477,719.84</td></tr>
+      <tr><td>Revenue</td><td class="amount">13,100,000.00</td><td class="amount">14,155,000.00</td></tr>
       
-      <tr><td>Revenue growth</td><td class="amount">&ndash;</td><td class="amount">6.0%</td></tr>
+      <tr><td>Revenue growth</td><td class="amount">&ndash;</td><td class="amount">8.1%</td></tr>
       
-      <tr><td>Gross profit</td><td class="amount">1,839,938.58</td><td class="amount">1,989,901.39</td></tr>
+      <tr><td>Gross profit</td><td class="amount">4,800,000.00</td><td class="amount">5,255,000.00</td></tr>
       
-      <tr><td>Gross margin</td><td class="amount">78.7%</td><td class="amount">80.3%</td></tr>
+      <tr><td>Gross margin</td><td class="amount">36.6%</td><td class="amount">37.1%</td></tr>
       
-      <tr><td>Operating expenses</td><td class="amount">837,973.02</td><td class="amount">816,765.64</td></tr>
+      <tr><td>Operating expenses</td><td class="amount">3,275,000.00</td><td class="amount">3,370,000.00</td></tr>
       
-      <tr><td>Operating expenses % of revenue</td><td class="amount">35.9%</td><td class="amount">33.0%</td></tr>
+      <tr><td>Operating expenses % of revenue</td><td class="amount">25.0%</td><td class="amount">23.8%</td></tr>
       
-      <tr><td>Reported EBITDA</td><td class="amount">1,068,265.56</td><td class="amount">1,121,135.75</td></tr>
+      <tr><td>Reported EBITDA</td><td class="amount">1,480,000.00</td><td class="amount">1,750,000.00</td></tr>
       
-      <tr><td>Adjusted EBITDA</td><td class="amount">1,001,965.56</td><td class="amount">1,173,135.75</td></tr>
+      <tr><td>Adjusted EBITDA</td><td class="amount">1,525,000.00</td><td class="amount">1,885,000.00</td></tr>
       
-      <tr><td>Adjusted EBITDA margin</td><td class="amount">42.9%</td><td class="amount">47.3%</td></tr>
+      <tr><td>Adjusted EBITDA margin</td><td class="amount">11.6%</td><td class="amount">13.3%</td></tr>
       
-      <tr><td>Adjusted EBITDA growth</td><td class="amount">&ndash;</td><td class="amount">17.1%</td></tr>
+      <tr><td>Adjusted EBITDA growth</td><td class="amount">&ndash;</td><td class="amount">23.6%</td></tr>
       
     </tbody>
   </table>
 </div>
 
 <div class="card card-pad">
-  <h3 style="font-family: var(--font-display); margin-top:0;">Revenue quality: 12 months to Jun 2024</h3>
+  <h3 style="font-family: var(--font-display); margin-top:0;">Revenue quality: 12 months to Dec 2024</h3>
   
   <div class="stats">
-    <div><div class="page-subtitle">Top 1 customer</div><div class="value">23.6%</div></div><div><div class="page-subtitle">Top 5 customers</div><div class="value">51.3%</div></div><div><div class="page-subtitle">Top 10 customers</div><div class="value">83.1%</div></div>
+    <div><div class="page-subtitle">Top 1 customer</div><div class="value">30.0%</div></div><div><div class="page-subtitle">Top 5 customers</div><div class="value">55.0%</div></div><div><div class="page-subtitle">Top 10 customers</div><div class="value">83.9%</div></div>
     <div><div class="page-subtitle">Repeat-customer revenue</div><div class="value">100.0%</div></div>
     <div><div class="page-subtitle">Customers billed</div><div class="value">13</div></div>
   </div>
-  <p>Repeat 2,337,366.50 &middot; occasional or other &ndash;.
+  <p>Repeat 13,100,000.00 &middot; occasional or other &ndash;.
      <span class="page-subtitle">Repeat means billed in at least 6 months of this period. It is a proxy, not contracted recurring revenue.</span></p>
   
   <p class="page-subtitle">Customers gained and lost need a full 12 months before this period.</p>
@@ -648,71 +486,23 @@
       
         
         <tr>
-          <td><span class="chip" style="--c: #C77D12">Cut-off &amp; accounting</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-9.html">Prior year revenue true-up adjustment, backdated entry</a></td>
-          <td>Consulting Fees Revenue</td>
-          <td class="amount"><a href="deals-1-fdd-item-9.html"><span class="neg">&minus;27,000.00</span></a></td>
-        </tr>
-      
-        
-        <tr>
           <td><span class="chip" style="--c: #3558B0">Non-operating items</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-6.html">Insurance payout - business interruption claim</a></td>
-          <td>General and Administrative Expense</td>
-          <td class="amount"><a href="deals-1-fdd-item-6.html"><span class="neg">&minus;120,000.00</span></a></td>
-        </tr>
-      
-        
-        <tr>
-          <td><span class="chip" style="--c: #3558B0">Non-operating items</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-7.html">FX gain on EUR contract settlement</a></td>
-          <td>General and Administrative Expense</td>
-          <td class="amount"><a href="deals-1-fdd-item-7.html"><span class="neg">&minus;19,500.00</span></a></td>
-        </tr>
-      
-        
-        <tr>
-          <td><span class="chip" style="--c: #3558B0">Non-operating items</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-8.html">Loss on sale of delivery van</a></td>
-          <td>General and Administrative Expense</td>
-          <td class="amount"><a href="deals-1-fdd-item-8.html"><span class="pos">+8,200.00</span></a></td>
-        </tr>
-      
-        
-        <tr>
-          <td><span class="chip" style="--c: #7B4FA0">Non-recurring items</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-2.html">Legal fees - one-off restructuring settlement</a></td>
+          <td class="line-label"><a href="deals-1-fdd-item-1.html">Insurance payout - business interruption claim</a></td>
           <td>Professional Fees</td>
-          <td class="amount"><a href="deals-1-fdd-item-2.html"><span class="pos">+85,000.00</span></a></td>
+          <td class="amount"><a href="deals-1-fdd-item-1.html"><span class="neg">&minus;30,000.00</span></a></td>
         </tr>
       
         
         <tr>
           <td><span class="chip" style="--c: #7B4FA0">Non-recurring items</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-5.html">COVID-19 furlough (CJRS) grant income</a></td>
-          <td>General and Administrative Expense</td>
-          <td class="amount"><a href="deals-1-fdd-item-5.html"><span class="neg">&minus;38,000.00</span></a></td>
-        </tr>
-      
-        
-        <tr>
-          <td><span class="chip" style="--c: #1F6F8B">Owner &amp; related party</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-3.html">Owner discretionary bonus - non-market compensation</a></td>
+          <td class="line-label"><a href="deals-1-fdd-item-2.html">Employee severance - Line 3 closure, one-time restructuring</a></td>
           <td>Salaries and Wages</td>
-          <td class="amount"><a href="deals-1-fdd-item-3.html"><span class="pos">+45,000.00</span></a></td>
-        </tr>
-      
-        
-        <tr>
-          <td><span class="chip" style="--c: #1F6F8B">Owner &amp; related party</span></td>
-          <td class="line-label"><a href="deals-1-fdd-item-1.html">Rent paid to Owner Holdings LLC - related party, above market rate</a></td>
-          <td>Rent Expense</td>
-          <td class="amount"><a href="deals-1-fdd-item-1.html">to quantify</a></td>
+          <td class="amount"><a href="deals-1-fdd-item-2.html"><span class="pos">+75,000.00</span></a></td>
         </tr>
       
       </tbody>
     </table>
-    <p class="page-subtitle">Proposed by keyword rules (or Claude when an API key is set). Check each against source documents before relying on it. 2 further risk flags sit on the lines above.</p>
+    <p class="page-subtitle">Proposed by keyword rules (or Claude when an API key is set). Check each against source documents before relying on it. 0 further risk flags sit on the lines above.</p>
   </div>
 </div>
 
@@ -727,7 +517,7 @@
   <script src="static/js/fdd_statement.js"></script>
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -144,7 +144,7 @@
   
   <form method="get" data-page="deals-1-fdd-industry" action="#">
     
-    <input type="hidden" name="industry" value="services">
+    <input type="hidden" name="industry" value="manufacturing">
     
     <input type="hidden" name="size" value="s">
     
@@ -152,7 +152,7 @@
     
     <label for="period"><strong>Period</strong></label>
     <select id="period" name="period" class="filter" onchange="go(this.form)">
-      <option value="p0" >LTM to Jun 2025</option><option value="p1" >12 months to Jun 2024</option><option value="all" selected>All 24 months</option>
+      <option value="p0" >LTM to Dec 2025</option><option value="p1" >12 months to Dec 2024</option><option value="all" selected>All 24 months</option>
     </select>
     <noscript><button type="submit">Apply</button></noscript>
   </form>
@@ -161,11 +161,11 @@
   <div class="card card-pad">
     <div class="subnav">
       
-      <a class="on" href="deals-1-fdd-industry__period-all_region-us.html">Professional / IT services</a>
+      <a class="" href="deals-1-fdd-industry__industry-services_period-all_region-us.html">Professional / IT services</a>
       
       <a class="" href="deals-1-fdd-industry__industry-saas_period-all_region-us.html">Software (SaaS)</a>
       
-      <a class="" href="deals-1-fdd-industry__industry-manufacturing_period-all_region-us.html">Manufacturing</a>
+      <a class="on" href="deals-1-fdd-industry__period-all_region-us.html">Manufacturing</a>
       
       <a class="" href="deals-1-fdd-industry__industry-retail_period-all_region-us.html">Retail / consumer</a>
       
@@ -174,10 +174,10 @@
     </div>
     <form method="get" data-page="deals-1-fdd-industry" action="#" style="margin-top:14px;">
       <input type="hidden" name="period" value="all">
-      <input type="hidden" name="industry" value="services">
+      <input type="hidden" name="industry" value="manufacturing">
       <label for="size"><strong>Revenue size band</strong></label>
       <select id="size" name="size" onchange="go(this.form)">
-        <option value="s" selected>Under £5M (this company)</option><option value="m" >£5M – £20M</option><option value="l" >£20M – £50M</option><option value="xl" >Over £50M</option>
+        <option value="s" selected>Under £5M</option><option value="m" >£5M – £20M (this company)</option><option value="l" >£20M – £50M</option><option value="xl" >Over £50M</option>
       </select>
       <label for="region" style="margin-left:18px;"><strong>Region</strong></label>
       <select id="region" name="region" onchange="go(this.form)">
@@ -186,7 +186,7 @@
       <noscript><button type="submit">Apply</button></noscript>
     </form>
     
-    
+    <p class="page-subtitle">You are comparing against a different size band from this company's own (£5M – £20M).</p>
   </div>
 
   <div class="card card-pad">
@@ -205,38 +205,38 @@
   
 
   <div class="card card-pad stmt-wrap">
-    <h3 style="font-family: var(--font-display); margin-top:0;">Professional / IT services, Under £5M: All 24 months</h3>
+    <h3 style="font-family: var(--font-display); margin-top:0;">Manufacturing, Under £5M: All 24 months</h3>
     <p class="page-subtitle">
-      <span class="pos"><strong>5 good</strong></span> &middot;
+      <span class="pos"><strong>4 good</strong></span> &middot;
       <span class="neg"><strong>1 lacking</strong></span> &middot;
-      3 not compared
+      4 not compared
     </p>
     <table class="data-table bench">
       <thead><tr><th>Measure</th><th>Industry benchmark</th><th class="amount">This company</th><th>Position</th><th>Comment</th></tr></thead>
       <tbody>
         <tr class="indicative">
           <td>Gross margin</td>
-          <td><span class="mono">30% to 45%</span><br>
+          <td><span class="mono">25% to 35%</span><br>
               <span class="pill pill-amber">Illustrative</span>
-              <div class="page-subtitle" style="font-size:11.5px;">United States public-company average: 24.3%</div></td>
-          <td class="amount">79.5%</td>
+              <div class="page-subtitle" style="font-size:11.5px;">United States public-company average: 37.5%</div></td>
+          <td class="amount">36.9%</td>
           <td><span class="pill pill-forest">Above range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+          <td class="tone-good">Better than the benchmark.</td>
         </tr>
       
         <tr class="indicative">
           <td>Adjusted EBITDA margin</td>
-          <td><span class="mono">10% to 20%</span><br>
+          <td><span class="mono">8% to 15%</span><br>
               <span class="pill pill-amber">Illustrative</span>
-              <div class="page-subtitle" style="font-size:11.5px;">United States public-company average: 9.0%</div></td>
-          <td class="amount">45.2%</td>
-          <td><span class="pill pill-forest">Above range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+              <div class="page-subtitle" style="font-size:11.5px;">United States public-company average: 19.6%</div></td>
+          <td class="amount">12.5%</td>
+          <td><span class="pill pill-forest">Within range (indicative)</span></td>
+          <td class="tone-good">In line with the benchmark.</td>
         </tr>
       
         <tr class="indicative">
           <td>Revenue growth</td>
-          <td><span class="mono">8% to 20%</span><br>
+          <td><span class="mono">4% to 12%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
           <td class="amount">&ndash;</td>
@@ -245,68 +245,68 @@
         </tr>
       
         <tr class="indicative">
-          <td>People cost % of revenue</td>
-          <td><span class="mono">45% to 60%</span><br>
+          <td>Materials / cost of goods % of revenue</td>
+          <td><span class="mono">30% to 45%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">26.0%</td>
-          <td><span class="pill pill-forest">Below range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Direct Labor - COGS, Salaries and Wages</div></td>
+          <td class="amount">44.0%</td>
+          <td><span class="pill pill-forest">Within range (indicative)</span></td>
+          <td class="tone-good">In line with the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Cost of Goods Sold</div></td>
         </tr>
       
         <tr class="indicative">
-          <td>Subcontractor % of revenue</td>
-          <td><span class="mono">5% to 15%</span><br>
+          <td>Direct labour % of revenue</td>
+          <td><span class="mono">15% to 25%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">3.0%</td>
-          <td><span class="pill pill-forest">Below range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Subcontractor Costs - COGS</div></td>
+          <td class="amount">19.1%</td>
+          <td><span class="pill pill-forest">Within range (indicative)</span></td>
+          <td class="tone-good">In line with the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Direct Labor - COGS</div></td>
+        </tr>
+      
+        <tr class="indicative">
+          <td>Repairs &amp; maintenance % of revenue</td>
+          <td><span class="mono">2% to 5%</span><br>
+              <span class="pill pill-amber">Illustrative</span>
+              </td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">No matching data in this ledger</td>
         </tr>
       
         <tr class="indicative">
           <td>Largest customer % of revenue</td>
-          <td><span class="mono">10% to 20%</span><br>
+          <td><span class="mono">10% to 25%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">24.5%</td>
+          <td class="amount">30.0%</td>
           <td><span class="pill pill-red">Above range (indicative)</span></td>
           <td class="tone-bad">Lacking: higher than the benchmark.</td>
         </tr>
       
         <tr class="indicative">
-          <td>Repeat-customer revenue</td>
-          <td><span class="mono">60% to 80%</span><br>
-              <span class="pill pill-amber">Illustrative</span>
-              </td>
-          <td class="amount">92.5%</td>
-          <td><span class="pill pill-forest">Above range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark.<div class="page-subtitle" style="font-size:11.5px;">Proxy: billed in at least half the months</div></td>
-        </tr>
-      
-        <tr class="indicative">
-          <td>Billable utilisation</td>
-          <td><span class="mono">65% to 75%</span><br>
+          <td>Inventory days</td>
+          <td><span class="mono">60 days to 100 days</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
           <td class="amount">&ndash;</td>
           <td><span class="pill pill-muted">Not compared</span></td>
-          <td class="tone-none">Needs billable and available hours</td>
+          <td class="tone-none">Needs monthly balance sheets</td>
         </tr>
       
         <tr class="indicative">
-          <td>Revenue per employee</td>
-          <td><span class="mono">£120K to £180K</span><br>
+          <td>Capacity utilisation</td>
+          <td><span class="mono">65% to 80%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
           <td class="amount">&ndash;</td>
           <td><span class="pill pill-muted">Not compared</span></td>
-          <td class="tone-none">Needs headcount</td>
+          <td class="tone-none">Needs production volumes and capacity</td>
         </tr>
       </tbody>
     </table>
     <div class="footnotes">
-      <p><strong>Public-company average:</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html" target="_blank" rel="noopener">NYU Stern (Damodaran)</a>, sector "Computer Services", North America – United States, 64 firms, January 2026. Listed companies, not split by size, shown for context and not used in the verdict.</p>
+      <p><strong>Public-company average:</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html" target="_blank" rel="noopener">NYU Stern (Damodaran)</a>, sector "Machinery", North America – United States, 105 firms, January 2026. Listed companies, not split by size, shown for context and not used in the verdict.</p>
       
     </div>
   </div>
@@ -314,8 +314,8 @@
   
   
 <div class="card card-pad">
-  <h3 style="font-family: var(--font-display); margin-top:0;">US listed-company ratios: Business Services (SIC 73, includes software)</h3>
-  <p class="page-subtitle">See <a href="https://www.readyratios.com/sec/industry/73/" target="_blank" rel="noopener">ReadyRatios</a> for current figures.</p>
+  <h3 style="font-family: var(--font-display); margin-top:0;">US listed-company ratios: Industrial and Commercial Machinery and Computer Equipment (SIC 35)</h3>
+  <p class="page-subtitle">See <a href="https://www.readyratios.com/sec/industry/35/" target="_blank" rel="noopener">ReadyRatios</a> for current figures.</p>
 </div>
 
 </div>
@@ -331,7 +331,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

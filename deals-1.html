@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -128,7 +128,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

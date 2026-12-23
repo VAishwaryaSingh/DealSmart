@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -152,7 +152,7 @@
     
     <label for="period"><strong>Period</strong></label>
     <select id="period" name="period" class="filter" onchange="go(this.form)">
-      <option value="p0" >LTM to Jun 2025</option><option value="p1" >12 months to Jun 2024</option><option value="all" selected>All 24 months</option>
+      <option value="p0" >LTM to Dec 2025</option><option value="p1" >12 months to Dec 2024</option><option value="all" selected>All 24 months</option>
     </select>
     <noscript><button type="submit">Apply</button></noscript>
   </form>
@@ -161,11 +161,11 @@
   <div class="card card-pad">
     <div class="subnav">
       
-      <a class="" href="deals-1-fdd-industry__period-all_region-south_america_size-xl.html">Professional / IT services</a>
+      <a class="" href="deals-1-fdd-industry__industry-services_period-all_region-south_america_size-xl.html">Professional / IT services</a>
       
       <a class="" href="deals-1-fdd-industry__industry-saas_period-all_region-south_america_size-xl.html">Software (SaaS)</a>
       
-      <a class="" href="deals-1-fdd-industry__industry-manufacturing_period-all_region-south_america_size-xl.html">Manufacturing</a>
+      <a class="" href="deals-1-fdd-industry__period-all_region-south_america_size-xl.html">Manufacturing</a>
       
       <a class="on" href="deals-1-fdd-industry__industry-retail_period-all_region-south_america_size-xl.html">Retail / consumer</a>
       
@@ -177,7 +177,7 @@
       <input type="hidden" name="industry" value="retail">
       <label for="size"><strong>Revenue size band</strong></label>
       <select id="size" name="size" onchange="go(this.form)">
-        <option value="s" >Under £5M (this company)</option><option value="m" >£5M – £20M</option><option value="l" >£20M – £50M</option><option value="xl" selected>Over £50M</option>
+        <option value="s" >Under £5M</option><option value="m" >£5M – £20M (this company)</option><option value="l" >£20M – £50M</option><option value="xl" selected>Over £50M</option>
       </select>
       <label for="region" style="margin-left:18px;"><strong>Region</strong></label>
       <select id="region" name="region" onchange="go(this.form)">
@@ -186,7 +186,7 @@
       <noscript><button type="submit">Apply</button></noscript>
     </form>
     
-    <p class="page-subtitle">You are comparing against a different size band from this company's own (Under £5M).</p>
+    <p class="page-subtitle">You are comparing against a different size band from this company's own (£5M – £20M).</p>
   </div>
 
   <div class="card card-pad">
@@ -206,9 +206,9 @@
   <div class="card card-pad stmt-wrap">
     <h3 style="font-family: var(--font-display); margin-top:0;">Retail / consumer, Over £50M: All 24 months</h3>
     <p class="page-subtitle">
-      <span class="pos"><strong>4 good</strong></span> &middot;
+      <span class="pos"><strong>3 good</strong></span> &middot;
       <span class="neg"><strong>0 lacking</strong></span> &middot;
-      4 not compared
+      5 not compared
     </p>
     <table class="data-table bench">
       <thead><tr><th>Measure</th><th>Industry benchmark</th><th class="amount">This company</th><th>Position</th><th>Comment</th></tr></thead>
@@ -218,9 +218,9 @@
           <td><span class="mono">28% to 38%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">79.5%</td>
-          <td><span class="pill pill-forest">Above range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+          <td class="amount">36.9%</td>
+          <td><span class="pill pill-forest">Within range (indicative)</span></td>
+          <td class="tone-good">In line with the benchmark.</td>
         </tr>
       
         <tr class="indicative">
@@ -228,9 +228,9 @@
           <td><span class="mono">7% to 12%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">45.2%</td>
+          <td class="amount">12.5%</td>
           <td><span class="pill pill-forest">Above range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+          <td class="tone-good">Better than the benchmark.</td>
         </tr>
       
         <tr class="indicative">
@@ -248,9 +248,9 @@
           <td><span class="mono">4% to 8%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">4.9%</td>
-          <td><span class="pill pill-forest">Within range (indicative)</span></td>
-          <td class="tone-good">In line with the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Rent Expense</div></td>
+          <td class="amount">3.5%</td>
+          <td><span class="pill pill-forest">Below range (indicative)</span></td>
+          <td class="tone-good">Better than the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Rent Expense</div></td>
         </tr>
       
         <tr class="indicative">
@@ -258,9 +258,9 @@
           <td><span class="mono">2% to 4%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               </td>
-          <td class="amount">2.1%</td>
-          <td><span class="pill pill-forest">Within range (indicative)</span></td>
-          <td class="tone-good">In line with the benchmark.<div class="page-subtitle" style="font-size:11.5px;">From: Marketing and Advertising</div></td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">No matching data in this ledger</td>
         </tr>
       
         <tr class="indicative">
@@ -315,7 +315,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

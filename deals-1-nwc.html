@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -115,7 +115,7 @@
 
 <div class="stack">
   <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
-    <div class="page-subtitle" style="margin:0;">CapCurve &middot; Oct 23 to Sep 26 &middot; 36 months &middot; &pound;'000</div>
+    <div class="page-subtitle" style="margin:0;">CapCurve &middot; Jan 23 to Dec 25 &middot; 36 months &middot; &pound;'000</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a class="btn btn-secondary" href="capcurve_nwc.xlsx">Export Excel</a>
       <a class="btn btn-secondary write-only" href="#replace">Replace data</a>
@@ -128,11 +128,11 @@
 
   <div class="card card-pad">
     <div class="stats">
-      <div><div class="page-subtitle">Proposed target peg</div><div class="value" style="color:var(--brass-hover)">&pound;3,126k</div></div>
-      <div><div class="page-subtitle">Range of methods</div><div class="value">2,855 to 3,126</div></div>
-      <div><div class="page-subtitle">Peg as % of LTM revenue</div><div class="value">10.1%</div></div>
-      <div><div class="page-subtitle">Latest NWC (Sep 26)</div><div class="value">3,200</div></div>
-      <div><div class="page-subtitle">Latest less peg</div><div class="value">74</div></div>
+      <div><div class="page-subtitle">Proposed target peg</div><div class="value" style="color:var(--brass-hover)">&pound;1,443k</div></div>
+      <div><div class="page-subtitle">Range of methods</div><div class="value">1,443 to 1,587</div></div>
+      <div><div class="page-subtitle">Peg as % of LTM revenue</div><div class="value">10.2%</div></div>
+      <div><div class="page-subtitle">Latest NWC (Dec 25)</div><div class="value">995</div></div>
+      <div><div class="page-subtitle">Latest less peg</div><div class="value">(448)</div></div>
     </div>
     <p class="page-subtitle" style="margin-bottom:0;"><strong>Basis: Seasonally adjusted for completion month.</strong> NWC is structurally seasonal, so the peg should reflect the expected level in the completion month.
       <span class="pill pill-amber">Structural seasonality</span></p>
@@ -140,7 +140,7 @@
       <form class="nd-form" method="post" data-page="deals-1-nwc-settings" action="#">
         <label>Expected completion month
           <select name="completion_month" onchange="go(this.form)">
-            <option value="1" >January</option><option value="2" >February</option><option value="3" >March</option><option value="4" >April</option><option value="5" >May</option><option value="6" >June</option><option value="7" >July</option><option value="8" >August</option><option value="9" selected>September</option><option value="10" >October</option><option value="11" >November</option><option value="12" >December</option>
+            <option value="1" >January</option><option value="2" >February</option><option value="3" selected>March</option><option value="4" >April</option><option value="5" >May</option><option value="6" >June</option><option value="7" >July</option><option value="8" >August</option><option value="9" >September</option><option value="10" >October</option><option value="11" >November</option><option value="12" >December</option>
           </select></label>
       </form>
       
@@ -160,16 +160,16 @@
       </div>
     </div>
     <p class="page-subtitle">No API key set, so this is template text built from the figures. Add a key to have Claude draft it.</p>
-    <p style="font-size:17px; font-weight:600; margin:14px 0 6px;">We propose a target peg of 3,126, within a range of 2,855 to 3,126.</p>
-    <p>NWC was 3,200 at Sep 26 and the 12-month average was 2,921, 9.4% of last twelve months revenue of 30,938. Day counts are DSO 45, DIO 47 and DPO 51, a cash conversion cycle of 41 days.</p>
-    <h4 style="margin:14px 0 4px;">Seasonality</h4><p style="margin-top:0;">NWC is structurally seasonal: it peaks in October and November and troughs in February and March, a range of 586 (21% of average NWC) after removing distorted months, and the pattern repeats in each year of data.</p>
-    <h4 style="margin:14px 0 4px;">Distorted months</h4><p style="margin-top:0;">Year-end balances in Dec 23, Dec 24, Dec 25 sit below the neighbouring months and reverse straight after, consistent with receivables being collected early and payables stretched around the year end. They are not a normal run-rate. One-off movements in May 25 moved NWC by 555 against trend and are excluded.</p>
-    <h4 style="margin:14px 0 4px;">Target peg</h4><p style="margin-top:0;">The proposed peg is 3,126 (seasonally adjusted for completion month), or 10.1% of revenue. Completion is assumed in September, which carries a seasonal adjustment of 103 to the normalised level. The simple 12-month average is 2,921.</p>
+    <p style="font-size:17px; font-weight:600; margin:14px 0 6px;">We propose a target peg of 1,443, within a range of 1,443 to 1,587.</p>
+    <p>NWC was 995 at Dec 25 and the 12-month average was 1,571, 11.1% of last twelve months revenue of 14,200. Day counts are DSO 53, DIO 32 and DPO 59, a cash conversion cycle of 26 days.</p>
+    <h4 style="margin:14px 0 4px;">Seasonality</h4><p style="margin-top:0;">NWC is structurally seasonal: it peaks in October and November and troughs in February and March, a range of 304 (22% of average NWC) after removing distorted months, and the pattern repeats in each year of data.</p>
+    <h4 style="margin:14px 0 4px;">Distorted months</h4><p style="margin-top:0;">Year-end balances in Dec 23, Dec 24, Dec 25 sit below the neighbouring months and reverse straight after, consistent with receivables being collected early and payables stretched around the year end. They are not a normal run-rate. One-off movements in May 25 moved NWC by 484 against trend and are excluded.</p>
+    <h4 style="margin:14px 0 4px;">Target peg</h4><p style="margin-top:0;">The proposed peg is 1,443 (seasonally adjusted for completion month), or 10.2% of revenue. Completion is assumed in March, which carries a seasonal adjustment of (144) to the normalised level. The simple 12-month average is 1,571.</p>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
       <div><h4 style="margin:14px 0 4px;">Negotiation points</h4><ul style="margin-top:0;"><li>The seller will point to the lower simple averages; the buyer should show these include distorted months.</li><li>A peg set from a year-end balance understates the business&#39;s normal need for working capital.</li></ul></div>
       <div><h4 style="margin:14px 0 4px;">Diligence requests</h4><ul style="margin-top:0;"><li>Monthly debtor ageing and cash receipts for the year-end months.</li><li>Supplier payment run dates around each year end.</li><li>Explanation and cash receipt for the one-off movements.</li></ul></div>
     </div>
-    <p class="page-subtitle" style="margin-bottom:0;">Figures are computed by CapCurve; the narrative may only quote them. Drafted 2026-12-23 15:22 UTC. Review before use.</p>
+    <p class="page-subtitle" style="margin-bottom:0;">Figures are computed by CapCurve; the narrative may only quote them. Drafted 2026-12-23 15:44 UTC. Review before use.</p>
   </div>
 
   <div class="card card-pad">
@@ -193,13 +193,13 @@
       <thead><tr><th>Method</th><th class="amount">Amount</th><th class="amount">% of LTM revenue</th><th>Note</th></tr></thead>
       <tbody>
         <tr class=""><td>Simple 12-month average</td>
-          <td class="amount">2,921</td><td class="amount">9.4%</td><td>As reported, including any distorted months</td></tr>
+          <td class="amount">1,571</td><td class="amount">11.1%</td><td>As reported, including any distorted months</td></tr>
         <tr class=""><td>Simple 24-month average</td>
-          <td class="amount">2,855</td><td class="amount">9.2%</td><td>Smooths one year of noise but includes growth lag</td></tr>
+          <td class="amount">1,465</td><td class="amount">10.3%</td><td>Smooths one year of noise but includes growth lag</td></tr>
         <tr class=""><td>Normalised 12-month average</td>
-          <td class="amount">3,024</td><td class="amount">9.8%</td><td>Flagged months replaced by interpolation: the annual normal level</td></tr>
+          <td class="amount">1,587</td><td class="amount">11.2%</td><td>Flagged months replaced by interpolation: the annual normal level</td></tr>
         <tr class="nd-pick"><td>Seasonally adjusted for completion month <span class="pill pill-brass">Proposed</span></td>
-          <td class="amount">3,126</td><td class="amount">10.1%</td><td>Normalised level plus the seasonal index for the completion month</td></tr>
+          <td class="amount">1,443</td><td class="amount">10.2%</td><td>Normalised level plus the seasonal index for the completion month</td></tr>
       </tbody>
     </table>
   </div>
@@ -211,13 +211,13 @@
       <thead><tr><th>Month</th><th>Type</th><th class="amount">NWC</th><th class="amount">Distortion</th><th>Why</th></tr></thead>
       <tbody>
         <tr><td>Dec 23</td><td><span class="pill pill-amber">Year-end pattern</span></td>
-          <td class="amount">1,501</td><td class="amount">(1,145)</td><td>Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern</td></tr>
+          <td class="amount">765</td><td class="amount">(569)</td><td>Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern</td></tr>
         <tr><td>Dec 24</td><td><span class="pill pill-amber">Year-end pattern</span></td>
-          <td class="amount">1,894</td><td class="amount">(879)</td><td>Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern</td></tr>
+          <td class="amount">880</td><td class="amount">(718)</td><td>Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern</td></tr>
         <tr><td>May 25</td><td><span class="pill pill-red">One-off</span></td>
-          <td class="amount">3,427</td><td class="amount">555</td><td>NWC is far from its trend and seasonal pattern (one-off)</td></tr>
+          <td class="amount">2,041</td><td class="amount">484</td><td>NWC is far from its trend and seasonal pattern (one-off)</td></tr>
         <tr><td>Dec 25</td><td><span class="pill pill-amber">Year-end pattern</span></td>
-          <td class="amount">1,811</td><td class="amount">(1,230)</td><td>Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern</td></tr>
+          <td class="amount">995</td><td class="amount">(672)</td><td>Year-end NWC is below its normal level, the same repeating window dressing pattern</td></tr>
       </tbody>
     </table>
     
@@ -229,150 +229,150 @@
       <thead><tr><th>Month</th><th class="amount">Revenue</th><th class="amount">Receivables</th><th class="amount">Inventory</th><th class="amount">Payables</th>
         <th class="amount">NWC</th><th class="amount">12m avg</th><th class="amount">DSO</th><th class="amount">DIO</th><th class="amount">DPO</th></tr></thead>
       <tbody>
-        <tr><td>Oct 23</td><td class="amount">2,406</td><td class="amount">3,489</td><td class="amount">2,222</td>
-          <td class="amount">2,380</td><td class="amount"><strong>3,005</strong></td>
+        <tr><td>Jan 23</td><td class="amount">865</td><td class="amount">1,710</td><td class="amount">795</td>
+          <td class="amount">915</td><td class="amount"><strong>1,072</strong></td>
           <td class="amount"></td>
-          <td class="amount">44</td><td class="amount">42</td><td class="amount">46</td></tr>
-        <tr><td>Nov 23</td><td class="amount">2,407</td><td class="amount">3,490</td><td class="amount">2,076</td>
-          <td class="amount">2,510</td><td class="amount"><strong>2,726</strong></td>
+          <td class="amount">60</td><td class="amount">43</td><td class="amount">49</td></tr>
+        <tr><td>Feb 23</td><td class="amount">906</td><td class="amount">1,702</td><td class="amount">822</td>
+          <td class="amount">967</td><td class="amount"><strong>1,039</strong></td>
           <td class="amount"></td>
-          <td class="amount">44</td><td class="amount">40</td><td class="amount">48</td></tr>
-        <tr><td>Dec 23</td><td class="amount">2,359</td><td class="amount">2,830</td><td class="amount">1,747</td>
-          <td class="amount">2,753</td><td class="amount"><strong>1,501</strong></td>
+          <td class="amount">58</td><td class="amount">43</td><td class="amount">51</td></tr>
+        <tr><td>Mar 23</td><td class="amount">989</td><td class="amount">1,821</td><td class="amount">872</td>
+          <td class="amount">1,063</td><td class="amount"><strong>1,095</strong></td>
           <td class="amount"></td>
-          <td class="amount">36</td><td class="amount">34</td><td class="amount">53</td></tr>
-        <tr><td>Jan 24</td><td class="amount">1,918</td><td class="amount">3,068</td><td class="amount">1,769</td>
-          <td class="amount">1,942</td><td class="amount"><strong>2,565</strong></td>
+          <td class="amount">60</td><td class="amount">44</td><td class="amount">54</td></tr>
+        <tr><td>Apr 23</td><td class="amount">987</td><td class="amount">1,926</td><td class="amount">876</td>
+          <td class="amount">1,045</td><td class="amount"><strong>1,233</strong></td>
           <td class="amount"></td>
-          <td class="amount">42</td><td class="amount">37</td><td class="amount">40</td></tr>
-        <tr><td>Feb 24</td><td class="amount">1,970</td><td class="amount">2,823</td><td class="amount">1,835</td>
-          <td class="amount">2,013</td><td class="amount"><strong>2,321</strong></td>
+          <td class="amount">61</td><td class="amount">42</td><td class="amount">51</td></tr>
+        <tr><td>May 23</td><td class="amount">1,014</td><td class="amount">1,982</td><td class="amount">875</td>
+          <td class="amount">1,074</td><td class="amount"><strong>1,251</strong></td>
           <td class="amount"></td>
-          <td class="amount">41</td><td class="amount">41</td><td class="amount">45</td></tr>
-        <tr><td>Mar 24</td><td class="amount">2,169</td><td class="amount">3,015</td><td class="amount">1,939</td>
-          <td class="amount">2,239</td><td class="amount"><strong>2,368</strong></td>
+          <td class="amount">60</td><td class="amount">41</td><td class="amount">50</td></tr>
+        <tr><td>Jun 23</td><td class="amount">1,025</td><td class="amount">2,008</td><td class="amount">855</td>
+          <td class="amount">1,099</td><td class="amount"><strong>1,233</strong></td>
           <td class="amount"></td>
-          <td class="amount">45</td><td class="amount">44</td><td class="amount">51</td></tr>
-        <tr><td>Apr 24</td><td class="amount">2,191</td><td class="amount">3,162</td><td class="amount">1,957</td>
-          <td class="amount">2,274</td><td class="amount"><strong>2,501</strong></td>
+          <td class="amount">61</td><td class="amount">39</td><td class="amount">50</td></tr>
+        <tr><td>Jul 23</td><td class="amount">985</td><td class="amount">1,926</td><td class="amount">894</td>
+          <td class="amount">1,057</td><td class="amount"><strong>1,228</strong></td>
           <td class="amount"></td>
-          <td class="amount">46</td><td class="amount">43</td><td class="amount">50</td></tr>
-        <tr><td>May 24</td><td class="amount">2,240</td><td class="amount">3,216</td><td class="amount">1,977</td>
-          <td class="amount">2,281</td><td class="amount"><strong>2,587</strong></td>
+          <td class="amount">58</td><td class="amount">41</td><td class="amount">49</td></tr>
+        <tr><td>Aug 23</td><td class="amount">950</td><td class="amount">1,898</td><td class="amount">946</td>
+          <td class="amount">981</td><td class="amount"><strong>1,329</strong></td>
           <td class="amount"></td>
-          <td class="amount">44</td><td class="amount">41</td><td class="amount">48</td></tr>
-        <tr><td>Jun 24</td><td class="amount">2,352</td><td class="amount">3,337</td><td class="amount">1,994</td>
-          <td class="amount">2,394</td><td class="amount"><strong>2,590</strong></td>
+          <td class="amount">59</td><td class="amount">44</td><td class="amount">46</td></tr>
+        <tr><td>Sep 23</td><td class="amount">1,067</td><td class="amount">2,006</td><td class="amount">1,006</td>
+          <td class="amount">1,116</td><td class="amount"><strong>1,368</strong></td>
           <td class="amount"></td>
-          <td class="amount">45</td><td class="amount">41</td><td class="amount">49</td></tr>
-        <tr><td>Jul 24</td><td class="amount">2,233</td><td class="amount">3,316</td><td class="amount">2,073</td>
-          <td class="amount">2,299</td><td class="amount"><strong>2,758</strong></td>
+          <td class="amount">61</td><td class="amount">47</td><td class="amount">52</td></tr>
+        <tr><td>Oct 23</td><td class="amount">1,100</td><td class="amount">2,134</td><td class="amount">1,013</td>
+          <td class="amount">1,173</td><td class="amount"><strong>1,433</strong></td>
           <td class="amount"></td>
-          <td class="amount">44</td><td class="amount">42</td><td class="amount">47</td></tr>
-        <tr><td>Aug 24</td><td class="amount">2,126</td><td class="amount">3,152</td><td class="amount">2,156</td>
-          <td class="amount">2,138</td><td class="amount"><strong>2,839</strong></td>
+          <td class="amount">62</td><td class="amount">45</td><td class="amount">52</td></tr>
+        <tr><td>Nov 23</td><td class="amount">1,204</td><td class="amount">2,258</td><td class="amount">935</td>
+          <td class="amount">1,274</td><td class="amount"><strong>1,389</strong></td>
           <td class="amount"></td>
-          <td class="amount">43</td><td class="amount">45</td><td class="amount">44</td></tr>
-        <tr><td>Sep 24</td><td class="amount">2,389</td><td class="amount">3,292</td><td class="amount">2,346</td>
-          <td class="amount">2,438</td><td class="amount"><strong>2,856</strong></td>
-          <td class="amount">2,551</td>
-          <td class="amount">45</td><td class="amount">48</td><td class="amount">50</td></tr>
-        <tr><td>Oct 24</td><td class="amount">2,550</td><td class="amount">3,593</td><td class="amount">2,376</td>
-          <td class="amount">2,585</td><td class="amount"><strong>3,034</strong></td>
-          <td class="amount">2,554</td>
-          <td class="amount">46</td><td class="amount">46</td><td class="amount">51</td></tr>
-        <tr><td>Nov 24</td><td class="amount">2,700</td><td class="amount">3,817</td><td class="amount">2,205</td>
-          <td class="amount">2,785</td><td class="amount"><strong>2,900</strong></td>
-          <td class="amount">2,568</td>
-          <td class="amount">46</td><td class="amount">40</td><td class="amount">50</td></tr>
-        <tr><td>Dec 24</td><td class="amount">2,367</td><td class="amount">2,992</td><td class="amount">1,884</td>
-          <td class="amount">2,650</td><td class="amount"><strong>1,894</strong></td>
-          <td class="amount">2,601</td>
-          <td class="amount">36</td><td class="amount">34</td><td class="amount">48</td></tr>
-        <tr><td>Jan 25</td><td class="amount">2,078</td><td class="amount">3,202</td><td class="amount">1,895</td>
-          <td class="amount">2,102</td><td class="amount"><strong>2,647</strong></td>
-          <td class="amount">2,608</td>
-          <td class="amount">41</td><td class="amount">37</td><td class="amount">41</td></tr>
-        <tr><td>Feb 25</td><td class="amount">2,133</td><td class="amount">3,057</td><td class="amount">1,971</td>
-          <td class="amount">2,137</td><td class="amount"><strong>2,534</strong></td>
-          <td class="amount">2,626</td>
-          <td class="amount">42</td><td class="amount">42</td><td class="amount">45</td></tr>
-        <tr><td>Mar 25</td><td class="amount">2,283</td><td class="amount">3,212</td><td class="amount">2,104</td>
-          <td class="amount">2,422</td><td class="amount"><strong>2,546</strong></td>
-          <td class="amount">2,641</td>
-          <td class="amount">45</td><td class="amount">45</td><td class="amount">52</td></tr>
-        <tr><td>Apr 25</td><td class="amount">2,408</td><td class="amount">3,410</td><td class="amount">2,072</td>
-          <td class="amount">2,461</td><td class="amount"><strong>2,670</strong></td>
-          <td class="amount">2,655</td>
-          <td class="amount">46</td><td class="amount">42</td><td class="amount">50</td></tr>
-        <tr><td>May 25</td><td class="amount">2,406</td><td class="amount">4,130</td><td class="amount">2,084</td>
-          <td class="amount">2,430</td><td class="amount"><strong>3,427</strong></td>
-          <td class="amount">2,725</td>
-          <td class="amount">53</td><td class="amount">40</td><td class="amount">47</td></tr>
-        <tr><td>Jun 25</td><td class="amount">2,450</td><td class="amount">3,523</td><td class="amount">2,149</td>
-          <td class="amount">2,463</td><td class="amount"><strong>2,852</strong></td>
-          <td class="amount">2,746</td>
-          <td class="amount">44</td><td class="amount">41</td><td class="amount">47</td></tr>
-        <tr><td>Jul 25</td><td class="amount">2,339</td><td class="amount">3,464</td><td class="amount">2,238</td>
-          <td class="amount">2,364</td><td class="amount"><strong>2,978</strong></td>
-          <td class="amount">2,765</td>
-          <td class="amount">44</td><td class="amount">43</td><td class="amount">46</td></tr>
-        <tr><td>Aug 25</td><td class="amount">2,238</td><td class="amount">3,312</td><td class="amount">2,335</td>
-          <td class="amount">2,326</td><td class="amount"><strong>2,959</strong></td>
-          <td class="amount">2,775</td>
-          <td class="amount">43</td><td class="amount">46</td><td class="amount">46</td></tr>
-        <tr><td>Sep 25</td><td class="amount">2,619</td><td class="amount">3,550</td><td class="amount">2,499</td>
-          <td class="amount">2,665</td><td class="amount"><strong>3,020</strong></td>
-          <td class="amount">2,788</td>
-          <td class="amount">45</td><td class="amount">48</td><td class="amount">51</td></tr>
-        <tr><td>Oct 25</td><td class="amount">2,806</td><td class="amount">3,947</td><td class="amount">2,529</td>
-          <td class="amount">2,876</td><td class="amount"><strong>3,228</strong></td>
-          <td class="amount">2,805</td>
-          <td class="amount">47</td><td class="amount">46</td><td class="amount">52</td></tr>
-        <tr><td>Nov 25</td><td class="amount">2,825</td><td class="amount">4,084</td><td class="amount">2,341</td>
-          <td class="amount">2,937</td><td class="amount"><strong>3,112</strong></td>
-          <td class="amount">2,822</td>
-          <td class="amount">45</td><td class="amount">39</td><td class="amount">49</td></tr>
-        <tr><td>Dec 25</td><td class="amount">2,722</td><td class="amount">3,292</td><td class="amount">2,009</td>
-          <td class="amount">3,121</td><td class="amount"><strong>1,811</strong></td>
-          <td class="amount">2,815</td>
-          <td class="amount">36</td><td class="amount">33</td><td class="amount">51</td></tr>
-        <tr><td>Jan 26</td><td class="amount">2,242</td><td class="amount">3,564</td><td class="amount">2,044</td>
-          <td class="amount">2,270</td><td class="amount"><strong>2,971</strong></td>
-          <td class="amount">2,842</td>
-          <td class="amount">42</td><td class="amount">36</td><td class="amount">40</td></tr>
-        <tr><td>Feb 26</td><td class="amount">2,276</td><td class="amount">3,278</td><td class="amount">2,085</td>
-          <td class="amount">2,352</td><td class="amount"><strong>2,623</strong></td>
-          <td class="amount">2,850</td>
-          <td class="amount">41</td><td class="amount">40</td><td class="amount">45</td></tr>
-        <tr><td>Mar 26</td><td class="amount">2,436</td><td class="amount">3,428</td><td class="amount">2,274</td>
-          <td class="amount">2,477</td><td class="amount"><strong>2,853</strong></td>
-          <td class="amount">2,875</td>
-          <td class="amount">45</td><td class="amount">45</td><td class="amount">49</td></tr>
-        <tr><td>Apr 26</td><td class="amount">2,553</td><td class="amount">3,625</td><td class="amount">2,241</td>
-          <td class="amount">2,661</td><td class="amount"><strong>2,841</strong></td>
-          <td class="amount">2,890</td>
-          <td class="amount">46</td><td class="amount">43</td><td class="amount">51</td></tr>
-        <tr><td>May 26</td><td class="amount">2,638</td><td class="amount">3,769</td><td class="amount">2,259</td>
-          <td class="amount">2,721</td><td class="amount"><strong>2,929</strong></td>
-          <td class="amount">2,848</td>
-          <td class="amount">45</td><td class="amount">41</td><td class="amount">49</td></tr>
-        <tr><td>Jun 26</td><td class="amount">2,705</td><td class="amount">3,878</td><td class="amount">2,275</td>
-          <td class="amount">2,700</td><td class="amount"><strong>3,081</strong></td>
-          <td class="amount">2,867</td>
-          <td class="amount">45</td><td class="amount">40</td><td class="amount">47</td></tr>
-        <tr><td>Jul 26</td><td class="amount">2,503</td><td class="amount">3,761</td><td class="amount">2,360</td>
-          <td class="amount">2,480</td><td class="amount"><strong>3,263</strong></td>
-          <td class="amount">2,891</td>
-          <td class="amount">44</td><td class="amount">42</td><td class="amount">44</td></tr>
-        <tr><td>Aug 26</td><td class="amount">2,452</td><td class="amount">3,589</td><td class="amount">2,460</td>
-          <td class="amount">2,519</td><td class="amount"><strong>3,141</strong></td>
-          <td class="amount">2,906</td>
-          <td class="amount">43</td><td class="amount">45</td><td class="amount">46</td></tr>
-        <tr><td>Sep 26</td><td class="amount">2,780</td><td class="amount">3,817</td><td class="amount">2,624</td>
-          <td class="amount">2,852</td><td class="amount"><strong>3,200</strong></td>
-          <td class="amount">2,921</td>
-          <td class="amount">45</td><td class="amount">47</td><td class="amount">51</td></tr>
+          <td class="amount">61</td><td class="amount">39</td><td class="amount">52</td></tr>
+        <tr><td>Dec 23</td><td class="amount">1,108</td><td class="amount">1,839</td><td class="amount">798</td>
+          <td class="amount">1,341</td><td class="amount"><strong>765</strong></td>
+          <td class="amount">1,203</td>
+          <td class="amount">49</td><td class="amount">33</td><td class="amount">55</td></tr>
+        <tr><td>Jan 24</td><td class="amount">942</td><td class="amount">1,991</td><td class="amount">809</td>
+          <td class="amount">994</td><td class="amount"><strong>1,279</strong></td>
+          <td class="amount">1,220</td>
+          <td class="amount">56</td><td class="amount">35</td><td class="amount">43</td></tr>
+        <tr><td>Feb 24</td><td class="amount">956</td><td class="amount">1,888</td><td class="amount">842</td>
+          <td class="amount">971</td><td class="amount"><strong>1,226</strong></td>
+          <td class="amount">1,236</td>
+          <td class="amount">57</td><td class="amount">40</td><td class="amount">46</td></tr>
+        <tr><td>Mar 24</td><td class="amount">1,041</td><td class="amount">1,934</td><td class="amount">883</td>
+          <td class="amount">1,094</td><td class="amount"><strong>1,185</strong></td>
+          <td class="amount">1,243</td>
+          <td class="amount">60</td><td class="amount">44</td><td class="amount">54</td></tr>
+        <tr><td>Apr 24</td><td class="amount">1,080</td><td class="amount">2,144</td><td class="amount">879</td>
+          <td class="amount">1,117</td><td class="amount"><strong>1,357</strong></td>
+          <td class="amount">1,254</td>
+          <td class="amount">64</td><td class="amount">42</td><td class="amount">53</td></tr>
+        <tr><td>May 24</td><td class="amount">1,112</td><td class="amount">2,218</td><td class="amount">890</td>
+          <td class="amount">1,197</td><td class="amount"><strong>1,366</strong></td>
+          <td class="amount">1,263</td>
+          <td class="amount">63</td><td class="amount">40</td><td class="amount">54</td></tr>
+        <tr><td>Jun 24</td><td class="amount">1,110</td><td class="amount">2,219</td><td class="amount">890</td>
+          <td class="amount">1,200</td><td class="amount"><strong>1,338</strong></td>
+          <td class="amount">1,272</td>
+          <td class="amount">61</td><td class="amount">39</td><td class="amount">52</td></tr>
+        <tr><td>Jul 24</td><td class="amount">1,050</td><td class="amount">2,203</td><td class="amount">934</td>
+          <td class="amount">1,122</td><td class="amount"><strong>1,461</strong></td>
+          <td class="amount">1,291</td>
+          <td class="amount">61</td><td class="amount">41</td><td class="amount">49</td></tr>
+        <tr><td>Aug 24</td><td class="amount">1,035</td><td class="amount">2,139</td><td class="amount">997</td>
+          <td class="amount">1,125</td><td class="amount"><strong>1,442</strong></td>
+          <td class="amount">1,301</td>
+          <td class="amount">61</td><td class="amount">45</td><td class="amount">51</td></tr>
+        <tr><td>Sep 24</td><td class="amount">1,123</td><td class="amount">2,214</td><td class="amount">1,050</td>
+          <td class="amount">1,258</td><td class="amount"><strong>1,444</strong></td>
+          <td class="amount">1,307</td>
+          <td class="amount">63</td><td class="amount">47</td><td class="amount">56</td></tr>
+        <tr><td>Oct 24</td><td class="amount">1,192</td><td class="amount">2,434</td><td class="amount">1,078</td>
+          <td class="amount">1,314</td><td class="amount"><strong>1,632</strong></td>
+          <td class="amount">1,324</td>
+          <td class="amount">66</td><td class="amount">46</td><td class="amount">56</td></tr>
+        <tr><td>Nov 24</td><td class="amount">1,276</td><td class="amount">2,625</td><td class="amount">1,017</td>
+          <td class="amount">1,376</td><td class="amount"><strong>1,705</strong></td>
+          <td class="amount">1,350</td>
+          <td class="amount">67</td><td class="amount">41</td><td class="amount">55</td></tr>
+        <tr><td>Dec 24</td><td class="amount">1,184</td><td class="amount">2,100</td><td class="amount">850</td>
+          <td class="amount">1,500</td><td class="amount"><strong>880</strong></td>
+          <td class="amount">1,360</td>
+          <td class="amount">52</td><td class="amount">33</td><td class="amount">59</td></tr>
+        <tr><td>Jan 25</td><td class="amount">1,028</td><td class="amount">2,272</td><td class="amount">860</td>
+          <td class="amount">1,067</td><td class="amount"><strong>1,491</strong></td>
+          <td class="amount">1,377</td>
+          <td class="amount">59</td><td class="amount">36</td><td class="amount">44</td></tr>
+        <tr><td>Feb 25</td><td class="amount">1,026</td><td class="amount">2,152</td><td class="amount">897</td>
+          <td class="amount">1,133</td><td class="amount"><strong>1,344</strong></td>
+          <td class="amount">1,387</td>
+          <td class="amount">61</td><td class="amount">40</td><td class="amount">51</td></tr>
+        <tr><td>Mar 25</td><td class="amount">1,128</td><td class="amount">2,281</td><td class="amount">955</td>
+          <td class="amount">1,251</td><td class="amount"><strong>1,404</strong></td>
+          <td class="amount">1,405</td>
+          <td class="amount">65</td><td class="amount">44</td><td class="amount">58</td></tr>
+        <tr><td>Apr 25</td><td class="amount">1,143</td><td class="amount">2,344</td><td class="amount">941</td>
+          <td class="amount">1,264</td><td class="amount"><strong>1,442</strong></td>
+          <td class="amount">1,412</td>
+          <td class="amount">65</td><td class="amount">41</td><td class="amount">56</td></tr>
+        <tr><td>May 25</td><td class="amount">1,165</td><td class="amount">2,933</td><td class="amount">944</td>
+          <td class="amount">1,265</td><td class="amount"><strong>2,041</strong></td>
+          <td class="amount">1,469</td>
+          <td class="amount">78</td><td class="amount">40</td><td class="amount">54</td></tr>
+        <tr><td>Jun 25</td><td class="amount">1,209</td><td class="amount">2,482</td><td class="amount">956</td>
+          <td class="amount">1,413</td><td class="amount"><strong>1,429</strong></td>
+          <td class="amount">1,476</td>
+          <td class="amount">64</td><td class="amount">39</td><td class="amount">58</td></tr>
+        <tr><td>Jul 25</td><td class="amount">1,158</td><td class="amount">2,546</td><td class="amount">998</td>
+          <td class="amount">1,280</td><td class="amount"><strong>1,662</strong></td>
+          <td class="amount">1,493</td>
+          <td class="amount">66</td><td class="amount">41</td><td class="amount">52</td></tr>
+        <tr><td>Aug 25</td><td class="amount">1,108</td><td class="amount">2,425</td><td class="amount">1,062</td>
+          <td class="amount">1,214</td><td class="amount"><strong>1,680</strong></td>
+          <td class="amount">1,513</td>
+          <td class="amount">64</td><td class="amount">44</td><td class="amount">51</td></tr>
+        <tr><td>Sep 25</td><td class="amount">1,221</td><td class="amount">2,502</td><td class="amount">1,133</td>
+          <td class="amount">1,327</td><td class="amount"><strong>1,708</strong></td>
+          <td class="amount">1,535</td>
+          <td class="amount">65</td><td class="amount">48</td><td class="amount">56</td></tr>
+        <tr><td>Oct 25</td><td class="amount">1,331</td><td class="amount">2,774</td><td class="amount">1,147</td>
+          <td class="amount">1,454</td><td class="amount"><strong>1,870</strong></td>
+          <td class="amount">1,555</td>
+          <td class="amount">69</td><td class="amount">46</td><td class="amount">59</td></tr>
+        <tr><td>Nov 25</td><td class="amount">1,391</td><td class="amount">2,852</td><td class="amount">1,050</td>
+          <td class="amount">1,515</td><td class="amount"><strong>1,789</strong></td>
+          <td class="amount">1,562</td>
+          <td class="amount">66</td><td class="amount">39</td><td class="amount">56</td></tr>
+        <tr><td>Dec 25</td><td class="amount">1,292</td><td class="amount">2,350</td><td class="amount">900</td>
+          <td class="amount">1,650</td><td class="amount"><strong>995</strong></td>
+          <td class="amount">1,571</td>
+          <td class="amount">53</td><td class="amount">32</td><td class="amount">59</td></tr>
       </tbody>
     </table>
   </div>
@@ -399,7 +399,7 @@
     </form>
   </div>
 </div>
-<script>window.__NWC__ = {"flags": [{"amount": -1144.7499999999998, "i": 2, "kind": "year_end", "month": "2023-12", "nwc": 1500.6000000000001, "reason": "Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern", "z": 9.448075269018367e-16}, {"amount": -879.3999999999996, "i": 14, "kind": "year_end", "month": "2024-12", "nwc": 1894.2000000000003, "reason": "Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern", "z": 5.510667905236768}, {"amount": 554.7691890599847, "i": 19, "kind": "outlier", "month": "2025-05", "nwc": 3427.3999999999996, "reason": "NWC is far from its trend and seasonal pattern (one-off)", "z": 19.55363025502041}, {"amount": -1230.0000000000005, "i": 26, "kind": "year_end", "month": "2025-12", "nwc": 1811.4999999999995, "reason": "Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern", "z": -1.2973878165103756}], "peg": {"candidates": [{"key": "avg12", "label": "Simple 12-month average", "note": "As reported, including any distorted months", "pct_revenue": 9.441966329966329, "value": 2921.108333333333}, {"key": "avg24", "label": "Simple 24-month average", "note": "Smooths one year of noise but includes growth lag", "pct_revenue": 9.227636363636362, "value": 2854.7999999999997}, {"key": "norm12", "label": "Normalised 12-month average", "note": "Flagged months replaced by interpolation: the annual normal level", "pct_revenue": 9.773279461279461, "value": 3023.608333333333}, {"key": "completion", "label": "Seasonally adjusted for completion month", "note": "Normalised level plus the seasonal index for the completion month", "pct_revenue": 10.105539402478893, "value": 3126.4012526419074}], "completion_month": 9, "high": 3126.4012526419074, "latest": 3200.0999999999995, "latest_month": "2026-09", "low": 2854.7999999999997, "ltm_revenue": 30937.5, "norm12": 3023.608333333333, "recommended": "completion", "seasonal_adj": 102.7929193085741, "value": 3126.4012526419074, "why": "NWC is structurally seasonal, so the peg should reflect the expected level in the completion month."}, "seasonality": {"normalised": {"amplitude": 586.071677234298, "amplitude_pct": 20.799390892165412, "consistency": 0.9722222222222222, "index": {"1": -21.064822237317607, "10": 304.8762526419085, "11": 160.1262526419076, "12": 73.2929193085741, "2": -281.19542459238954, "3": -250.62602694746298, "4": -154.82791402475928, "5": -78.34458069142572, "6": -7.119580691425805, "7": 94.40541930857519, "8": 57.68458597524144, "9": 102.7929193085741}, "level": 2817.7348090277774, "peak_months": [10, 11], "structural": true, "trough_months": [2, 3], "years_observed": 3.0}, "raw": {"amplitude": 1393.3386334541053, "amplitude_pct": 50.51340897368435, "consistency": 0.9444444444444444, "index": {"1": 74.52035321054817, "10": 419.62664427334926, "11": 267.5556684279393, "12": -973.7119891807561, "2": -202.3608557266509, "3": -154.31496200684361, "4": -86.10640222423464, "5": 59.15164427334846, "6": 66.69747760668159, "7": 187.16414427334874, "8": 149.52296734098334, "9": 192.2553097322864}, "level": 2758.353993055555, "peak_months": [10, 11], "structural": true, "trough_months": [12, 2], "years_observed": 3.0}}, "series": [{"ccc": 41.07888350063245, "cogs": 1590.8, "dio": 42.4797009890202, "dpo": 45.50454174000503, "dso": 44.10372425161728, "inventory": 2221.7, "month": "2023-10", "normalised": 3004.7999999999993, "nwc": 3004.7999999999993, "other_ca": 196.1, "other_cl": 522.2, "payables": 2379.9, "pct_revenue": null, "receivables": 3489.1, "revenue": 2406.3, "rolling12": null, "seasonal": 419.62664427334926, "trend": 2475.4199849033803}, {"ccc": 35.82351703658514, "cogs": 1599.7, "dio": 39.58504414146163, "dpo": 47.865851747375025, "dso": 44.10432464249853, "inventory": 2076.1, "month": "2023-11", "normalised": 2725.7, "nwc": 2725.7, "other_ca": 197.5, "other_cl": 527.3, "payables": 2510.4, "pct_revenue": null, "receivables": 3489.8, "revenue": 2407.2, "rolling12": null, "seasonal": 267.5556684279393, "trend": 2491.587642512076}, {"ccc": 16.650647764937183, "cogs": 1550.5, "dio": 33.61872495254166, "dpo": 52.979276523940094, "dso": 36.01119933633562, "inventory": 1746.7, "month": "2023-12", "normalised": 2645.35, "nwc": 1500.6000000000001, "other_ca": 198.8, "other_cl": 522.8, "payables": 2752.6, "pct_revenue": null, "receivables": 2830.5, "revenue": 2358.8, "rolling12": null, "seasonal": -973.7119891807561, "trend": 2507.7553001207716}, {"ccc": 38.30216697147381, "cogs": 1258.7, "dio": 36.604311733085346, "dpo": 40.19520175100365, "dso": 41.89305698939211, "inventory": 1768.6, "month": "2024-01", "normalised": 2565.0, "nwc": 2565.0, "other_ca": 200.2, "other_cl": 530.2, "payables": 1942.1, "pct_revenue": null, "receivables": 3068.5, "revenue": 1917.7, "rolling12": null, "seasonal": 74.52035321054817, "trend": 2523.9229577294673}, {"ccc": 37.27182278825474, "cogs": 1297.0, "dio": 40.773829818323506, "dpo": 44.73387803808875, "dso": 41.23187100801998, "inventory": 1834.8, "month": "2024-02", "normalised": 2321.4000000000005, "nwc": 2321.4000000000005, "other_ca": 201.6, "other_cl": 524.7, "payables": 2013.0, "pct_revenue": null, "receivables": 2822.7, "revenue": 1970.4, "rolling12": null, "seasonal": -202.3608557266509, "trend": 2540.090615338163}, {"ccc": 38.58629017362496, "cogs": 1445.7, "dio": 44.22480256910082, "dpo": 51.066158094666875, "dso": 45.42764569919102, "inventory": 1939.3, "month": "2024-03", "normalised": 2368.4999999999995, "nwc": 2368.4999999999995, "other_ca": 203.0, "other_cl": 549.9, "payables": 2239.3, "pct_revenue": null, "receivables": 3015.4, "revenue": 2168.9, "rolling12": null, "seasonal": -154.31496200684361, "trend": 2556.2582729468586}, {"ccc": 38.65738897826773, "cogs": 1428.2, "dio": 42.81480016303436, "dpo": 49.74349061353665, "dso": 45.58607942877002, "inventory": 1957.0, "month": "2024-04", "normalised": 2501.2999999999993, "nwc": 2501.2999999999993, "other_ca": 204.4, "other_cl": 548.8, "payables": 2273.7, "pct_revenue": null, "receivables": 3162.4, "revenue": 2190.9, "rolling12": null, "seasonal": -86.10640222423464, "trend": 2552.7083333333335}, {"ccc": 38.09409484579739, "cogs": 1484.6, "dio": 41.38229895606286, "dpo": 47.7510611448893, "dso": 44.46285703462383, "inventory": 1976.6, "month": "2024-05", "normalised": 2586.899999999999, "nwc": 2586.899999999999, "other_ca": 205.8, "other_cl": 530.4, "payables": 2280.8, "pct_revenue": null, "receivables": 3215.7, "revenue": 2239.7, "rolling12": null, "seasonal": 59.15164427334846, "trend": 2561.191666666666}, {"ccc": 36.703849144122664, "cogs": 1542.4, "dio": 40.832285868198944, "dpo": 49.02495959777338, "dso": 44.896522873697094, "inventory": 1993.6, "month": "2024-06", "normalised": 2590.2999999999993, "nwc": 2590.2999999999993, "other_ca": 207.2, "other_cl": 554.2, "payables": 2393.6, "pct_revenue": null, "receivables": 3337.3, "revenue": 2352.3, "rolling12": null, "seasonal": 66.69747760668159, "trend": 2584.8666666666663}, {"ccc": 39.73610754975998, "cogs": 1460.7, "dio": 42.15917953517393, "dpo": 46.75248456893287, "dso": 44.32941258351893, "inventory": 2073.4, "month": "2024-07", "normalised": 2758.3999999999996, "nwc": 2758.3999999999996, "other_ca": 208.6, "other_cl": 539.8, "payables": 2299.3, "pct_revenue": null, "receivables": 3315.5, "revenue": 2232.8, "rolling12": null, "seasonal": 187.16414427334874, "trend": 2604.6791666666663}, {"ccc": 43.22971439479051, "cogs": 1405.3, "dio": 44.62109268668904, "dpo": 44.25264835314399, "dso": 42.86127006124546, "inventory": 2155.7, "month": "2024-08", "normalised": 2839.0999999999995, "nwc": 2839.0999999999995, "other_ca": 210.0, "other_cl": 540.8, "payables": 2137.9, "pct_revenue": null, "receivables": 3152.1, "revenue": 2125.6, "rolling12": null, "seasonal": 149.52296734098334, "trend": 2616.95}, {"ccc": 42.64073605510093, "cogs": 1570.2, "dio": 48.26405482169425, "dpo": 50.1482124340652, "dso": 44.52489366747188, "inventory": 2346.4, "month": "2024-09", "normalised": 2855.9999999999995, "nwc": 2855.9999999999995, "other_ca": 211.5, "other_cl": 556.4, "payables": 2438.0, "pct_revenue": 9.534788993979795, "receivables": 3292.5, "revenue": 2389.3, "rolling12": 2551.4999999999995, "seasonal": 192.2553097322864, "trend": 2633.204166666667}, {"ccc": 42.3185330240863, "cogs": 1692.8, "dio": 46.44693999957157, "dpo": 50.53220658483816, "dso": 46.40379960935289, "inventory": 2376.2, "month": "2024-10", "normalised": 3033.8, "nwc": 3033.8, "other_ca": 212.9, "other_cl": 563.0, "payables": 2585.2, "pct_revenue": 9.49273773195212, "receivables": 3592.9, "revenue": 2550.3, "rolling12": 2553.9166666666665, "seasonal": 419.62664427334926, "trend": 2647.6166666666663}, {"ccc": 35.17098381857141, "cogs": 1812.4, "dio": 39.641629231193605, "dpo": 50.065782992473494, "dso": 45.59513757985129, "inventory": 2204.9, "month": "2024-11", "normalised": 2900.2999999999997, "nwc": 2900.2999999999997, "other_ca": 214.4, "other_cl": 551.4, "payables": 2784.7, "pct_revenue": 9.444176842683257, "receivables": 3817.1, "revenue": 2699.6, "rolling12": 2568.4666666666662, "seasonal": 267.5556684279393, "trend": 2689.6541666666667}, {"ccc": 22.013220755260825, "cogs": 1546.9, "dio": 34.024811464539496, "dpo": 47.86014726549356, "dso": 35.84855655621488, "inventory": 1883.8, "month": "2024-12", "normalised": 2773.6, "nwc": 1894.2000000000003, "other_ca": 215.8, "other_cl": 548.1, "payables": 2649.8, "pct_revenue": 9.56179301691858, "receivables": 2992.5, "revenue": 2367.3, "rolling12": 2601.2666666666664, "seasonal": -973.7119891807561, "trend": 2735.583333333334}, {"ccc": 36.893779708729745, "cogs": 1365.2, "dio": 36.60815959360779, "dpo": 40.604270293152716, "dso": 40.88989040827467, "inventory": 1895.4, "month": "2025-01", "normalised": 2646.9, "nwc": 2646.9, "other_ca": 217.3, "other_cl": 565.1, "payables": 2102.3, "pct_revenue": 9.530791878160223, "receivables": 3201.6, "revenue": 2077.8, "rolling12": 2608.0916666666667, "seasonal": 74.52035321054817, "trend": 2755.6541666666667}, {"ccc": 38.88498836602015, "cogs": 1389.1, "dio": 41.812662745280385, "dpo": 45.33011136427042, "dso": 42.40243698501018, "inventory": 1970.9, "month": "2025-02", "normalised": 2534.0000000000005, "nwc": 2534.0000000000005, "other_ca": 218.8, "other_cl": 575.6, "payables": 2136.7, "pct_revenue": 9.538959041723578, "receivables": 3056.6, "revenue": 2132.7, "rolling12": 2625.808333333333, "seasonal": -202.3608557266509, "trend": 2769.804166666667}, {"ccc": 38.35705678257542, "cogs": 1525.4, "dio": 44.856356753978076, "dpo": 51.64088604341425, "dso": 45.141586072011584, "inventory": 2103.8, "month": "2025-03", "normalised": 2546.0, "nwc": 2546.0, "other_ca": 220.2, "other_cl": 568.3, "payables": 2422.0, "pct_revenue": 9.553130833683051, "receivables": 3212.3, "revenue": 2282.9, "rolling12": 2640.6, "seasonal": -154.31496200684361, "trend": 2781.6416666666664}, {"ccc": 37.72081311348945, "cogs": 1593.9, "dio": 41.92715264838968, "dpo": 49.80860726643599, "dso": 45.60226773153576, "inventory": 2071.5, "month": "2025-04", "normalised": 2669.7, "nwc": 2669.7, "other_ca": 221.7, "other_cl": 572.9, "payables": 2460.9, "pct_revenue": 9.528920349238597, "receivables": 3410.3, "revenue": 2408.4, "rolling12": 2654.633333333333, "seasonal": -86.10640222423464, "trend": 2796.5791666666664}, {"ccc": 46.39919344831302, "cogs": 1578.5, "dio": 40.48735578355826, "dpo": 47.19057324705181, "dso": 53.102410911806565, "inventory": 2084.4, "month": "2025-05", "normalised": 2760.8999999999996, "nwc": 3427.3999999999996, "other_ca": 223.2, "other_cl": 580.7, "payables": 2429.5, "pct_revenue": 9.722440284607096, "receivables": 4130.0, "revenue": 2405.6, "rolling12": 2724.6749999999997, "seasonal": 59.15164427334846, "trend": 2813.4791666666665}, {"ccc": 38.258645892598956, "cogs": 1597.8, "dio": 41.10860131650665, "dpo": 47.11133705085741, "dso": 44.261381626949714, "inventory": 2149.0, "month": "2025-06", "normalised": 2852.0999999999995, "nwc": 2852.0999999999995, "other_ca": 224.7, "other_cl": 582.2, "payables": 2462.8, "pct_revenue": 9.76627599073567, "receivables": 3523.4, "revenue": 2449.9, "rolling12": 2746.491666666667, "seasonal": 66.69747760668159, "trend": 2818.8458333333333}, {"ccc": 41.482482748587316, "cogs": 1537.7, "dio": 43.31761773440815, "dpo": 45.77017925328808, "dso": 43.935044267467234, "inventory": 2237.8, "month": "2025-07", "normalised": 2978.3, "nwc": 2978.3, "other_ca": 226.3, "other_cl": 585.5, "payables": 2364.5, "pct_revenue": 9.794311719473253, "receivables": 3464.2, "revenue": 2339.4, "rolling12": 2764.816666666666, "seasonal": 187.16414427334874, "trend": 2828.9125}, {"ccc": 43.18095441580075, "cogs": 1458.9, "dio": 46.38369536827443, "dpo": 46.200972923559114, "dso": 42.99823197108543, "inventory": 2335.4, "month": "2025-08", "normalised": 2958.8, "nwc": 2958.8, "other_ca": 227.8, "other_cl": 589.7, "payables": 2326.2, "pct_revenue": 9.790560367893958, "receivables": 3311.5, "revenue": 2238.3, "rolling12": 2774.7916666666665, "seasonal": 149.52296734098334, "trend": 2846.133333333333}, {"ccc": 41.791982163262716, "cogs": 1734.8, "dio": 48.19197277761339, "dpo": 51.4030995054318, "dso": 45.003108891081126, "inventory": 2498.8, "month": "2025-09", "normalised": 3020.4, "nwc": 3020.4, "other_ca": 229.3, "other_cl": 591.9, "payables": 2665.3, "pct_revenue": 9.759662275359682, "receivables": 3549.5, "revenue": 2619.4, "rolling12": 2788.491666666667, "seasonal": 192.2553097322864, "trend": 2862.6250000000005}, {"ccc": 40.75008699614489, "cogs": 1868.4, "dio": 45.59165168605914, "dpo": 51.83589814503861, "dso": 46.994333455124355, "inventory": 2529.2, "month": "2025-10", "normalised": 3227.8999999999996, "nwc": 3227.8999999999996, "other_ca": 230.9, "other_cl": 603.3, "payables": 2875.6, "pct_revenue": 9.729304702767081, "receivables": 3946.7, "revenue": 2805.7, "rolling12": 2804.6666666666665, "seasonal": 419.62664427334926, "trend": 2882.541666666666}, {"ccc": 35.24001880118641, "cogs": 1877.4, "dio": 38.97846494909316, "dpo": 48.90497846951064, "dso": 45.16653232160389, "inventory": 2341.1, "month": "2025-11", "normalised": 3111.7999999999997, "nwc": 3111.7999999999997, "other_ca": 232.4, "other_cl": 607.9, "payables": 2937.3, "pct_revenue": 9.748107800673754, "receivables": 4083.5, "revenue": 2824.8, "rolling12": 2822.2916666666665, "seasonal": 267.5556684279393, "trend": 2868.9208333333336}, {"ccc": 17.6606452843846, "cogs": 1800.0, "dio": 33.05258033106134, "dpo": 51.350954776587685, "dso": 35.959019729910935, "inventory": 2008.8, "month": "2025-12", "normalised": 3041.5, "nwc": 1811.4999999999995, "other_ca": 234.0, "other_cl": 602.0, "payables": 3120.9, "pct_revenue": 9.606513075285255, "receivables": 3291.6, "revenue": 2722.3, "rolling12": 2815.4, "seasonal": -973.7119891807561, "trend": 2857.683333333334}, {"ccc": 37.76145991064617, "cogs": 1492.7, "dio": 36.07040966325603, "dpo": 40.0645055221369, "dso": 41.755555769527035, "inventory": 2043.7, "month": "2026-01", "normalised": 2971.2000000000003, "nwc": 2971.2000000000003, "other_ca": 235.6, "other_cl": 602.4, "payables": 2270.0, "pct_revenue": 9.644656702237754, "receivables": 3564.3, "revenue": 2242.1, "rolling12": 2842.4249999999997, "seasonal": 74.52035321054817, "trend": 2879.066666666667}, {"ccc": 36.2253941032578, "cogs": 1502.8, "dio": 39.675815869043895, "dpo": 44.76397143155042, "dso": 41.31354966576432, "inventory": 2085.1, "month": "2026-02", "normalised": 2623.0, "nwc": 2623.0, "other_ca": 237.1, "other_cl": 624.8, "payables": 2352.5, "pct_revenue": 9.623031952492223, "receivables": 3278.1, "revenue": 2276.0, "rolling12": 2849.8416666666667, "seasonal": -202.3608557266509, "trend": 2898.5333333333333}, {"ccc": 40.94391547597519, "cogs": 1608.3, "dio": 45.06605955949433, "dpo": 49.0995481993136, "dso": 44.977404115794464, "inventory": 2273.7, "month": "2026-03", "normalised": 2852.7999999999997, "nwc": 2852.7999999999997, "other_ca": 238.7, "other_cl": 609.9, "payables": 2477.2, "pct_revenue": 9.659556003471344, "receivables": 3427.5, "revenue": 2435.6, "rolling12": 2875.408333333333, "seasonal": -154.31496200684361, "trend": 2913.620833333333}, {"ccc": 37.55026457478563, "cogs": 1692.0, "dio": 42.572947679623574, "dpo": 50.55786887635068, "dso": 45.53518577151274, "inventory": 2240.9, "month": "2026-04", "normalised": 2840.9, "nwc": 2840.9, "other_ca": 240.3, "other_cl": 604.1, "payables": 2661.2, "pct_revenue": 9.660652317814373, "receivables": 3625.0, "revenue": 2552.7, "rolling12": 2889.6749999999997, "seasonal": -86.10640222423464, "trend": 2960.44971316425}, {"ccc": 36.744279745862535, "cogs": 1745.6, "dio": 40.85715630511901, "dpo": 49.21376761330982, "dso": 45.10089105405335, "inventory": 2259.3, "month": "2026-05", "normalised": 2929.2999999999993, "nwc": 2929.2999999999993, "other_ca": 241.9, "other_cl": 619.6, "payables": 2721.4, "pct_revenue": 9.448629951421578, "receivables": 3769.1, "revenue": 2637.5, "rolling12": 2848.1666666666665, "seasonal": 59.15164427334846, "trend": 2976.617370772946}, {"ccc": 37.37734753790483, "cogs": 1779.2, "dio": 39.788064522312524, "dpo": 47.234224045391805, "dso": 44.823507060984106, "inventory": 2274.7, "month": "2026-06", "normalised": 3080.500000000001, "nwc": 3080.500000000001, "other_ca": 243.6, "other_cl": 615.8, "payables": 2700.4, "pct_revenue": 9.43185818001191, "receivables": 3878.4, "revenue": 2705.3, "rolling12": 2867.2000000000003, "seasonal": 66.69747760668159, "trend": 2992.7850283816415}, {"ccc": 41.619903055399654, "cogs": 1632.4, "dio": 41.755385674396955, "dpo": 43.8804002171721, "dso": 43.744917598174794, "inventory": 2359.9, "month": "2026-07", "normalised": 3263.1000000000004, "nwc": 3263.1000000000004, "other_ca": 245.2, "other_cl": 623.2, "payables": 2480.0, "pct_revenue": 9.459055621358566, "receivables": 3761.2, "revenue": 2502.9, "rolling12": 2890.933333333333, "seasonal": 187.16414427334874, "trend": 3008.952685990337}, {"ccc": 41.67807586295448, "cogs": 1630.1, "dio": 44.521862665370804, "dpo": 45.59332665569152, "dso": 42.7495398532752, "inventory": 2459.9, "month": "2026-08", "normalised": 3141.2000000000007, "nwc": 3141.2000000000007, "other_ca": 246.8, "other_cl": 635.3, "payables": 2519.1, "pct_revenue": 9.44264113219849, "receivables": 3588.9, "revenue": 2452.4, "rolling12": 2906.133333333333, "seasonal": 149.52296734098334, "trend": 3025.120343599033}, {"ccc": 40.95093303543442, "cogs": 1854.5, "dio": 46.78412644127419, "dpo": 50.864251514559314, "dso": 45.03105810871954, "inventory": 2623.5, "month": "2026-09", "normalised": 3200.0999999999995, "nwc": 3200.0999999999995, "other_ca": 248.5, "other_cl": 637.0, "payables": 2852.3, "pct_revenue": 9.441966329966329, "receivables": 3817.4, "revenue": 2780.2, "rolling12": 2921.108333333333, "seasonal": 192.2553097322864, "trend": 3041.2880012077285}]};</script>
+<script>window.__NWC__ = {"flags": [{"amount": -569.2000000000002, "i": 11, "kind": "year_end", "month": "2023-12", "nwc": 764.7999999999998, "reason": "Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern", "z": -10.424940167514672}, {"amount": -718.3999999999999, "i": 23, "kind": "year_end", "month": "2024-12", "nwc": 880.0, "reason": "Year-end NWC is below the neighbouring months and reverses, a repeating window dressing pattern", "z": -11.409299086617297}, {"amount": 484.29478572866304, "i": 28, "kind": "outlier", "month": "2025-05", "nwc": 2040.7999999999995, "reason": "NWC is far from its trend and seasonal pattern (one-off)", "z": 8.638737130057818}, {"amount": -671.5262680152975, "i": 35, "kind": "year_end", "month": "2025-12", "nwc": 995.0, "reason": "Year-end NWC is below its normal level, the same repeating window dressing pattern", "z": -12.530211094879894}], "peg": {"candidates": [{"key": "avg12", "label": "Simple 12-month average", "note": "As reported, including any distorted months", "pct_revenue": 11.06457322469407, "value": 1571.158333333333}, {"key": "avg24", "label": "Simple 24-month average", "note": "Smooths one year of noise but includes growth lag", "pct_revenue": 10.319556241006394, "value": 1465.3666666666668}, {"key": "norm12", "label": "Normalised 12-month average", "note": "Flagged months replaced by interpolation: the annual normal level", "pct_revenue": 11.175020011878019, "value": 1586.8416666666665}, {"key": "completion", "label": "Seasonally adjusted for completion month", "note": "Normalised level plus the seasonal index for the completion month", "pct_revenue": 10.16103534277628, "value": 1442.8568576388886}], "completion_month": 3, "high": 1586.8416666666665, "latest": 995.0, "latest_month": "2025-12", "low": 1442.8568576388886, "ltm_revenue": 14199.899999999998, "norm12": 1586.8416666666665, "recommended": "completion", "seasonal_adj": -143.9848090277778, "value": 1442.8568576388886, "why": "NWC is structurally seasonal, so the peg should reflect the expected level in the completion month."}, "seasonality": {"normalised": {"amplitude": 304.471355072463, "amplitude_pct": 21.549145430204337, "consistency": 0.8611111111111112, "index": {"1": -65.1973090277781, "10": 148.21935763888885, "11": 128.98342104468614, "12": 102.00685763888877, "2": -156.25199743357413, "3": -143.9848090277778, "4": -20.022309027777702, "5": -32.35564236111119, "6": -84.5431423611114, "7": 17.777690972222253, "8": 38.74852430555533, "9": 66.61935763888896}, "level": 1412.9161458333333, "peak_months": [10, 11], "structural": true, "trough_months": [2, 3], "years_observed": 3.0}, "raw": {"amplitude": 815.0708333333328, "amplitude_pct": 59.29320368534643, "consistency": 0.9166666666666666, "index": {"1": -1.7970893719811631, "10": 224.05291062801896, "11": 151.83411231884068, "12": -591.0179227053138, "2": -70.62586050724595, "3": -117.21792270531428, "4": 43.377910628019016, "5": 93.25231884058034, "6": -14.92625603864777, "7": 88.82987318840587, "8": 90.75593297101481, "9": 103.48199275362326}, "level": 1374.6446180555552, "peak_months": [10, 11], "structural": true, "trough_months": [12, 3], "years_observed": 3.0}}, "series": [{"ccc": 53.6897629391627, "cogs": 567.8, "dio": 42.59297581307973, "dpo": 49.01593871081368, "dso": 60.112725836896644, "inventory": 795.1, "month": "2023-01", "normalised": 1071.6, "nwc": 1071.6, "other_ca": 112.3, "other_cl": 630.9, "payables": 915.0, "pct_revenue": null, "receivables": 1710.1, "revenue": 865.3, "rolling12": null, "seasonal": -1.7970893719811631, "trend": 1095.1006642512068}, {"ccc": 50.85843022403133, "cogs": 591.7, "dio": 43.142087106511426, "dpo": 50.73379330171051, "dso": 58.45013641923041, "inventory": 822.3, "month": "2023-02", "normalised": 1039.1, "nwc": 1039.1, "other_ca": 109.3, "other_cl": 627.6, "payables": 967.0, "pct_revenue": null, "receivables": 1702.1, "revenue": 906.2, "rolling12": null, "seasonal": -70.62586050724595, "trend": 1111.0746044685982}, {"ccc": 50.53045927021112, "cogs": 645.2, "dio": 44.070205574333684, "dpo": 53.74279658669031, "dso": 60.203050282567744, "inventory": 871.6, "month": "2023-03", "normalised": 1095.1, "nwc": 1095.1, "other_ca": 107.1, "other_cl": 641.9, "payables": 1062.9, "pct_revenue": null, "receivables": 1821.2, "revenue": 988.9, "rolling12": null, "seasonal": -117.21792270531428, "trend": 1127.0485446859893}, {"ccc": 52.7999906540741, "cogs": 646.2, "dio": 42.44862195316234, "dpo": 50.62337369231586, "dso": 60.97474239322762, "inventory": 876.0, "month": "2023-04", "normalised": 1233.4, "nwc": 1233.4, "other_ca": 114.4, "other_cl": 638.3, "payables": 1044.7, "pct_revenue": null, "receivables": 1926.0, "revenue": 987.2, "rolling12": null, "seasonal": 43.377910628019016, "trend": 1143.0224849033807}, {"ccc": 51.233786462352256, "cogs": 667.1, "dio": 40.77712535103396, "dpo": 50.03491192238958, "dso": 60.49157303370787, "inventory": 875.2, "month": "2023-05", "normalised": 1250.9, "nwc": 1250.9, "other_ca": 109.2, "other_cl": 642.0, "payables": 1073.9, "pct_revenue": null, "receivables": 1982.4, "revenue": 1014.3, "rolling12": null, "seasonal": 93.25231884058034, "trend": 1158.996425120772}, {"ccc": 49.36808689249868, "cogs": 677.5, "dio": 39.203398131404455, "dpo": 50.378177114727734, "dso": 60.54286587582197, "inventory": 855.3, "month": "2023-06", "normalised": 1232.8, "nwc": 1232.8, "other_ca": 112.0, "other_cl": 643.3, "payables": 1099.1, "pct_revenue": null, "receivables": 2007.9, "revenue": 1024.8, "rolling12": null, "seasonal": -14.92625603864777, "trend": 1174.9703653381634}, {"ccc": 50.63157910608938, "cogs": 642.5, "dio": 41.04895324845252, "dpo": 48.534107493331994, "dso": 58.11673335096886, "inventory": 893.9, "month": "2023-07", "normalised": 1228.3999999999999, "nwc": 1228.3999999999999, "other_ca": 107.0, "other_cl": 641.7, "payables": 1056.9, "pct_revenue": null, "receivables": 1926.1, "revenue": 985.1, "rolling12": null, "seasonal": 88.82987318840587, "trend": 1211.6083333333331}, {"ccc": 56.86369206759916, "cogs": 625.2, "dio": 44.35372969360477, "dpo": 46.01904688463911, "dso": 58.52900925863351, "inventory": 945.5, "month": "2023-08", "normalised": 1328.7999999999997, "nwc": 1328.7999999999997, "other_ca": 113.6, "other_cl": 647.5, "payables": 981.0, "pct_revenue": null, "receivables": 1898.2, "revenue": 949.5, "rolling12": null, "seasonal": 90.75593297101481, "trend": 1227.9999999999998}, {"ccc": 55.88822061336755, "cogs": 700.1, "dio": 46.645174814513666, "dpo": 51.732137412338645, "dso": 60.97518321119254, "inventory": 1005.9, "month": "2023-09", "normalised": 1368.2000000000003, "nwc": 1368.2000000000003, "other_ca": 114.3, "other_cl": 642.4, "payables": 1115.6, "pct_revenue": null, "receivables": 2006.0, "revenue": 1067.4, "rolling12": null, "seasonal": 103.48199275362326, "trend": 1239.5291666666667}, {"ccc": 55.35497898135078, "cogs": 720.2, "dio": 45.19451234417012, "dpo": 52.323209484233686, "dso": 62.483676121414355, "inventory": 1013.1, "month": "2023-10", "normalised": 1433.2999999999997, "nwc": 1433.2999999999997, "other_ca": 109.4, "other_cl": 650.4, "payables": 1172.9, "pct_revenue": null, "receivables": 2134.1, "revenue": 1099.7, "rolling12": null, "seasonal": 224.05291062801896, "trend": 1248.4583333333335}, {"ccc": 47.1240006323399, "cogs": 794.9, "dio": 38.50690682556879, "dpo": 52.49593716143012, "dso": 61.11303096820124, "inventory": 934.8, "month": "2023-11", "normalised": 1389.4000000000003, "nwc": 1389.4000000000003, "other_ca": 111.5, "other_cl": 640.3, "payables": 1274.4, "pct_revenue": null, "receivables": 2257.8, "revenue": 1204.1, "rolling12": null, "seasonal": 151.83411231884068, "trend": 1258.4416666666666}, {"ccc": 27.08183788549531, "cogs": 724.8, "dio": 32.52963301933123, "dpo": 54.63837671324614, "dso": 49.190581579410214, "inventory": 798.5, "month": "2023-12", "normalised": 1334.0, "nwc": 764.7999999999998, "other_ca": 110.1, "other_cl": 641.6, "payables": 1341.2, "pct_revenue": 9.860438302418286, "receivables": 1839.0, "revenue": 1107.6, "rolling12": 1202.9833333333333, "seasonal": -591.0179227053138, "trend": 1267.6625}, {"ccc": 47.86646757838179, "cogs": 598.1, "dio": 34.840282368495615, "dpo": 42.82433421475116, "dso": 55.85051942463733, "inventory": 808.6, "month": "2024-01", "normalised": 1278.6, "nwc": 1278.6, "other_ca": 111.4, "other_cl": 638.9, "payables": 993.9, "pct_revenue": 9.93942454677017, "receivables": 1991.4, "revenue": 941.9, "rolling12": 1220.2333333333333, "seasonal": -1.7970893719811631, "trend": 1281.7458333333334}, {"ccc": 51.177206735084475, "cogs": 596.5, "dio": 40.01517401271231, "dpo": 46.18122850890904, "dso": 57.3432612312812, "inventory": 841.7, "month": "2024-02", "normalised": 1225.5000000000005, "nwc": 1225.5000000000005, "other_ca": 112.9, "other_cl": 646.1, "payables": 971.4, "pct_revenue": 10.025690951376493, "receivables": 1888.4, "revenue": 955.5, "rolling12": 1235.7666666666667, "seasonal": -70.62586050724595, "trend": 1296.1250000000002}, {"ccc": 49.61331698760226, "cogs": 648.0, "dio": 43.73819602735266, "dpo": 54.19732985998047, "dso": 60.072450820230074, "inventory": 883.2, "month": "2024-03", "normalised": 1185.4, "nwc": 1185.4, "other_ca": 110.4, "other_cl": 648.1, "payables": 1094.4, "pct_revenue": 10.044447496478941, "receivables": 1934.3, "revenue": 1040.8, "rolling12": 1243.2916666666667, "seasonal": -117.21792270531428, "trend": 1303.9666666666667}, {"ccc": 52.28909459786669, "cogs": 676.3, "dio": 41.76749271137027, "dpo": 53.06447834235735, "dso": 63.58608022885378, "inventory": 879.2, "month": "2024-04", "normalised": 1357.4, "nwc": 1357.4, "other_ca": 112.5, "other_cl": 660.9, "payables": 1117.0, "pct_revenue": 10.052643818260549, "receivables": 2143.6, "revenue": 1079.9, "rolling12": 1253.625, "seasonal": 43.377910628019016, "trend": 1315.3708333333334}, {"ccc": 48.83726939915016, "cogs": 713.5, "dio": 39.83959417018354, "dpo": 53.604561291588965, "dso": 62.602236520555586, "inventory": 889.7, "month": "2024-05", "normalised": 1366.5, "nwc": 1366.5, "other_ca": 114.5, "other_cl": 658.4, "payables": 1197.1, "pct_revenue": 10.05114719837475, "receivables": 2217.8, "revenue": 1112.0, "rolling12": 1263.2583333333334, "seasonal": 93.25231884058034, "trend": 1336.8041666666668}, {"ccc": 47.758428823915594, "cogs": 700.5, "dio": 38.85207864899775, "dpo": 52.40228675309764, "dso": 61.308636928015495, "inventory": 890.0, "month": "2024-06", "normalised": 1338.5, "nwc": 1338.5, "other_ca": 114.4, "other_cl": 684.1, "payables": 1200.4, "pct_revenue": 10.052922597079643, "receivables": 2218.6, "revenue": 1110.2, "rolling12": 1272.0666666666668, "seasonal": -14.92625603864777, "trend": 1354.775}, {"ccc": 53.17418402207409, "cogs": 657.7, "dio": 41.15653810879954, "dpo": 49.41515422117102, "dso": 61.43280013444557, "inventory": 934.4, "month": "2024-07", "normalised": 1460.7000000000003, "nwc": 1460.7000000000003, "other_ca": 116.9, "other_cl": 672.0, "payables": 1121.9, "pct_revenue": 10.153430667264194, "receivables": 2203.3, "revenue": 1050.5, "rolling12": 1291.4250000000002, "seasonal": 88.82987318840587, "trend": 1368.4375}, {"ccc": 55.2822260240298, "cogs": 657.0, "dio": 45.149550913060736, "dpo": 50.950029773719734, "dso": 61.082704884688795, "inventory": 997.1, "month": "2024-08", "normalised": 1441.5999999999992, "nwc": 1441.5999999999992, "other_ca": 118.7, "other_cl": 688.2, "payables": 1125.2, "pct_revenue": 10.159044405916624, "receivables": 2139.2, "revenue": 1035.0, "rolling12": 1300.825, "seasonal": 90.75593297101481, "trend": 1382.2375}, {"ccc": 53.618390348345116, "cogs": 721.0, "dio": 47.04370732426192, "dpo": 56.38969396276465, "dso": 62.964376986847846, "inventory": 1049.5, "month": "2024-09", "normalised": 1443.6000000000001, "nwc": 1443.6000000000001, "other_ca": 121.3, "other_cl": 683.2, "payables": 1258.0, "pct_revenue": 10.163902345461096, "receivables": 2214.0, "revenue": 1123.1, "rolling12": 1307.1083333333333, "seasonal": 103.48199275362326, "trend": 1396.2750000000003}, {"ccc": 56.216009824357975, "cogs": 759.1, "dio": 46.01568714613262, "dpo": 56.09669645781667, "dso": 66.29701913604202, "inventory": 1077.7, "month": "2024-10", "normalised": 1631.6, "nwc": 1631.6, "other_ca": 120.4, "other_cl": 686.4, "payables": 1313.8, "pct_revenue": 10.219370711796708, "receivables": 2433.7, "revenue": 1191.6, "rolling12": 1323.6333333333332, "seasonal": 224.05291062801896, "trend": 1408.8958333333333}, {"ccc": 52.38318566526697, "cogs": 809.8, "dio": 40.51437835713351, "dpo": 54.83607362766934, "dso": 66.7048809358028, "inventory": 1016.7, "month": "2024-11", "normalised": 1705.4999999999995, "nwc": 1705.4999999999995, "other_ca": 121.6, "other_cl": 681.4, "payables": 1376.1, "pct_revenue": 10.365366748823316, "receivables": 2624.7, "revenue": 1275.8, "rolling12": 1349.975, "seasonal": 151.83411231884068, "trend": 1440.5124999999998}, {"ccc": 27.04236926859864, "cogs": 762.4, "dio": 33.27006391283833, "dpo": 58.71187749324411, "dso": 52.48418284900442, "inventory": 850.0, "month": "2024-12", "normalised": 1598.3999999999999, "nwc": 880.0, "other_ca": 120.0, "other_cl": 690.0, "payables": 1500.0, "pct_revenue": 10.378435114503818, "receivables": 2100.0, "revenue": 1183.7, "rolling12": 1359.575, "seasonal": -591.0179227053138, "trend": 1472.366666666666}, {"ccc": 50.850287290867534, "cogs": 620.7, "dio": 35.790106708012225, "dpo": 44.40370057914178, "dso": 59.46388116199709, "inventory": 860.1, "month": "2025-01", "normalised": 1491.3000000000002, "nwc": 1491.3000000000002, "other_ca": 121.4, "other_cl": 695.5, "payables": 1067.1, "pct_revenue": 10.445406766421199, "receivables": 2272.4, "revenue": 1027.6, "rolling12": 1377.3, "seasonal": -1.7970893719811631, "trend": 1484.5041666666666}, {"ccc": 50.03200043852429, "cogs": 644.6, "dio": 40.37104847857179, "dpo": 51.00045618188095, "dso": 60.661408141833455, "inventory": 897.1, "month": "2025-02", "normalised": 1344.0000000000002, "nwc": 1344.0000000000002, "other_ca": 119.9, "other_cl": 692.0, "payables": 1133.3, "pct_revenue": 10.464111945083543, "receivables": 2152.3, "revenue": 1026.3, "rolling12": 1387.175, "seasonal": -70.62586050724595, "trend": 1502.8041666666666}, {"ccc": 51.74725523795075, "cogs": 708.5, "dio": 44.15486624784679, "dpo": 57.81601479379876, "dso": 65.40840378390271, "inventory": 955.1, "month": "2025-03", "normalised": 1403.8000000000002, "nwc": 1403.8000000000002, "other_ca": 123.5, "other_cl": 705.0, "payables": 1250.6, "pct_revenue": 10.532123773765896, "receivables": 2280.8, "revenue": 1128.0, "rolling12": 1405.375, "seasonal": -117.21792270531428, "trend": 1523.7583333333332}, {"ccc": 50.67915849759721, "cogs": 720.9, "dio": 41.40567743490839, "dpo": 55.59474445515911, "dso": 64.86822551784793, "inventory": 941.1, "month": "2025-04", "normalised": 1441.9, "nwc": 1441.9, "other_ca": 126.5, "other_cl": 706.1, "payables": 1263.6, "pct_revenue": 10.535076727232948, "receivables": 2344.0, "revenue": 1143.0, "rolling12": 1412.4166666666667, "seasonal": 43.377910628019016, "trend": 1544.716666666667}, {"ccc": 64.25674616392493, "cogs": 723.5, "dio": 40.0026708161085, "dpo": 53.63358725440105, "dso": 77.88766260221749, "inventory": 943.8, "month": "2025-05", "normalised": 1435.3000000000002, "nwc": 2040.7999999999995, "other_ca": 129.1, "other_cl": 699.8, "payables": 1265.4, "pct_revenue": 10.910827804647317, "receivables": 2933.1, "revenue": 1165.3, "rolling12": 1468.6083333333333, "seasonal": 93.25231884058034, "trend": 1558.1083333333333}, {"ccc": 45.680621029529306, "cogs": 783.0, "dio": 39.17678683667055, "dpo": 57.890533806231474, "dso": 64.39436799909024, "inventory": 956.3, "month": "2025-06", "normalised": 1428.7, "nwc": 1428.7, "other_ca": 132.0, "other_cl": 728.7, "payables": 1413.1, "pct_revenue": 10.886680433660299, "receivables": 2482.2, "revenue": 1209.1, "rolling12": 1476.125, "seasonal": -14.92625603864777, "trend": 1566.3666666666666}, {"ccc": 54.24068750705895, "cogs": 725.4, "dio": 40.81494466597965, "dpo": 52.348447511089205, "dso": 65.7741903521685, "inventory": 998.3, "month": "2025-07", "normalised": 1661.7999999999997, "nwc": 1661.7999999999997, "other_ca": 128.2, "other_cl": 730.5, "payables": 1280.4, "pct_revenue": 10.92366980085123, "receivables": 2546.2, "revenue": 1158.0, "rolling12": 1492.8833333333332, "seasonal": 88.82987318840587, "trend": 1574.3188707729462}, {"ccc": 57.354997943233265, "cogs": 679.5, "dio": 44.30081356551945, "dpo": 50.61520179167237, "dso": 63.66938616938618, "inventory": 1062.2, "month": "2025-08", "normalised": 1679.7, "nwc": 1679.7, "other_ca": 134.7, "other_cl": 728.2, "payables": 1213.6, "pct_revenue": 11.010204304440547, "receivables": 2424.6, "revenue": 1107.8, "rolling12": 1512.7250000000001, "seasonal": 90.75593297101481, "trend": 1590.2928109903376}, {"ccc": 57.29102718241186, "cogs": 758.5, "dio": 47.78456364981049, "dpo": 55.958849496163445, "dso": 65.46531302876481, "inventory": 1132.9, "month": "2025-09", "normalised": 1708.3999999999999, "nwc": 1708.3999999999999, "other_ca": 131.9, "other_cl": 731.3, "payables": 1326.7, "pct_revenue": 11.091699006790826, "receivables": 2501.6, "revenue": 1221.1, "rolling12": 1534.7916666666667, "seasonal": 103.48199275362326, "trend": 1606.266751207729}, {"ccc": 56.78378812474354, "cogs": 823.3, "dio": 46.2807345332331, "dpo": 58.673108388979784, "dso": 69.17616198049022, "inventory": 1146.9, "month": "2025-10", "normalised": 1869.8, "nwc": 1869.8, "other_ca": 139.2, "other_cl": 736.7, "payables": 1454.0, "pct_revenue": 11.123254510547467, "receivables": 2774.4, "revenue": 1330.8, "rolling12": 1554.6416666666664, "seasonal": 224.05291062801896, "trend": 1622.24069142512}, {"ccc": 48.81369549102966, "cogs": 882.0, "dio": 38.90661782612224, "dpo": 56.10626877181589, "dso": 66.01334643672331, "inventory": 1050.5, "month": "2025-11", "normalised": 1788.6999999999998, "nwc": 1788.6999999999998, "other_ca": 137.7, "other_cl": 737.1, "payables": 1514.9, "pct_revenue": 11.08144452802339, "receivables": 2852.5, "revenue": 1391.1, "rolling12": 1561.5749999999998, "seasonal": 151.83411231884068, "trend": 1638.2146316425114}, {"ccc": 26.434672005627824, "cogs": 830.2, "dio": 32.39006113192664, "dpo": 59.38177874186551, "dso": 53.42638961556669, "inventory": 900.0, "month": "2025-12", "normalised": 1788.6999999999998, "nwc": 995.0, "other_ca": 140.0, "other_cl": 745.0, "payables": 1650.0, "pct_revenue": 11.06457322469407, "receivables": 2350.0, "revenue": 1291.8, "rolling12": 1571.158333333333, "seasonal": -591.0179227053138, "trend": 1654.1885718599028}]};</script>
 
   </div>
 </div>
@@ -412,7 +412,7 @@
   <script src="static/js/nwc_charts.js"></script>
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

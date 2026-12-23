@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -130,23 +130,23 @@
   <a class="btn btn-secondary" href="net_debt_schedule_1.xlsx">Export Excel</a>
 </div>
 
-<div class="card card-pad nd-warn"><strong>Worked example, not a real company.</strong> Figures are illustrative and are not taken from this deal's ledger.</div>
+
   <div class="card card-pad">
     <div class="stats">
-      <div><div class="page-subtitle">Reported net debt</div><div class="value">&pound;16,600k</div></div>
-      <div><div class="page-subtitle">Adjustments</div><div class="value">3,370k</div></div>
-      <div><div class="page-subtitle">Adjusted net debt</div><div class="value" style="color:var(--brass-hover)">&pound;19,970k</div></div>
-      <div><div class="page-subtitle">Implied equity value</div><div class="value">&pound;84,730k</div></div>
+      <div><div class="page-subtitle">Reported net debt</div><div class="value">&pound;1,400k</div></div>
+      <div><div class="page-subtitle">Adjustments</div><div class="value">1,310k</div></div>
+      <div><div class="page-subtitle">Adjusted net debt</div><div class="value" style="color:var(--brass-hover)">&pound;2,710k</div></div>
+      <div><div class="page-subtitle">Implied equity value</div><div class="value">&pound;9,095k</div></div>
     </div>
-    <p class="page-subtitle">At LTM Sep-26 locked box. Locked box, pre-IFRS 16 basis.</p>
+    <p class="page-subtitle">At Year to Dec 2025. Locked box, post-IFRS 16 basis.</p>
   </div>
-  <div class="card card-pad nd-warn">Possible double count of 350k: &#39;Senior Term Loan A (principal)&#39; is labelled as principal, and &#39;Unamortised debt issue costs&#39; is also added. The gross-up is only right if the loan balance is shown net of issue costs. Check it to the loan agreement and TB.</div>
+  
 
   <div class="card card-pad stmt-wrap">
     <h3 style="font-family: var(--font-display); margin:0 0 4px;">Adjusted net debt schedule (&pound;'000)</h3>
     <p class="page-subtitle">Debt and debt-like items are positive because they reduce equity value. Cash is shown in brackets.</p>
     <table class="data-table stmt">
-      <thead><tr><th>Line item</th><th>Ref</th><th class="amount">FY24 audited</th><th class="amount">FY25 audited</th><th class="amount">LTM Sep-26 locked box</th><th>Rationale</th></tr></thead>
+      <thead><tr><th>Line item</th><th>Ref</th><th class="amount">Not provided</th><th class="amount">Year to Dec 2024</th><th class="amount">Year to Dec 2025</th><th>Rationale</th></tr></thead>
       <tbody>
       
       
@@ -154,19 +154,25 @@
         <tr class="section"><td colspan="6">Reported debt</td></tr>
         
         <tr>
-          <td class="line-label">Senior Term Loan A (principal)
+          <td class="line-label">Bank loan - term loan A
             </td>
-          <td>BS-210</td><td class="amount">22,000</td><td class="amount">20,000</td><td class="amount">18,500</td><td class="nd-why">Principal repayable at completion</td>
+          <td>2100</td><td class="amount">&ndash;</td><td class="amount">2,400</td><td class="amount">2,000</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
         </tr>
         
         <tr>
-          <td class="line-label">IFRS 16 lease liabilities
+          <td class="line-label">Revolving credit facility
             </td>
-          <td>BS-215</td><td class="amount">4,600</td><td class="amount">4,400</td><td class="amount">4,200</td><td class="nd-why">Capitalised property and fleet leases</td>
+          <td>2110</td><td class="amount">&ndash;</td><td class="amount">500</td><td class="amount">500</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
+        </tr>
+        
+        <tr>
+          <td class="line-label">Finance lease liabilities
+            </td>
+          <td>2120</td><td class="amount">&ndash;</td><td class="amount">410</td><td class="amount">320</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
         </tr>
         
         
-        <tr class="total"><td colspan="2">Total reported debt</td><td class="amount">26,600</td><td class="amount">24,400</td><td class="amount">22,700</td><td></td></tr>
+        <tr class="total"><td colspan="2">Total reported debt</td><td class="amount">&ndash;</td><td class="amount">3,310</td><td class="amount">2,820</td><td></td></tr>
       
         
         
@@ -175,105 +181,45 @@
         <tr class="section"><td colspan="6">Reported cash</td></tr>
         
         <tr>
-          <td class="line-label">Cash and cash equivalents
+          <td class="line-label">Cash at bank - operating
             </td>
-          <td>BS-100</td><td class="amount">(5,200)</td><td class="amount">(5,800)</td><td class="amount">(6,100)</td><td class="nd-why">Gross cash per bank reconciliations</td>
+          <td>1000</td><td class="amount">&ndash;</td><td class="amount">(980)</td><td class="amount">(1,420)</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
         </tr>
         
         
-        <tr class="total"><td colspan="2">Total reported cash</td><td class="amount">(5,200)</td><td class="amount">(5,800)</td><td class="amount">(6,100)</td><td></td></tr>
+        <tr class="total"><td colspan="2">Total reported cash</td><td class="amount">&ndash;</td><td class="amount">(980)</td><td class="amount">(1,420)</td><td></td></tr>
       
         
         
-        <tr class="total"><td colspan="2">Reported net debt</td><td class="amount">21,400</td><td class="amount">18,600</td><td class="amount">16,600</td><td></td></tr>
+        <tr class="total"><td colspan="2">Reported net debt</td><td class="amount">&ndash;</td><td class="amount">2,330</td><td class="amount">1,400</td><td></td></tr>
       
       
         
         <tr class="section"><td colspan="6">Debt-like adjustments</td></tr>
         
         <tr>
-          <td class="line-label">Unamortised debt issue costs
+          <td class="line-label">Corporation tax payable
             </td>
-          <td>BS-211</td><td class="amount">450</td><td class="amount">400</td><td class="amount">350</td><td class="nd-why">Gross-up loan to full face value</td>
+          <td>2200</td><td class="amount">&ndash;</td><td class="amount">340</td><td class="amount">380</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
         </tr>
         
         <tr>
-          <td class="line-label">Accrued loan interest
+          <td class="line-label">Deferred income
             </td>
-          <td>BS-230</td><td class="amount">260</td><td class="amount">240</td><td class="amount">220</td><td class="nd-why">Financing cost unpaid at cut-off</td>
+          <td>2250</td><td class="amount">&ndash;</td><td class="amount">650</td><td class="amount">720</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
         </tr>
         
         <tr>
-          <td class="line-label">Corporation tax (CT) payable
+          <td class="line-label">Director Current Account
             </td>
-          <td>BS-245</td><td class="amount">980</td><td class="amount">1,050</td><td class="amount">1,150</td><td class="nd-why">Excluded from NWC; debt-like</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Stretched capex creditors (over 60 days)
-            </td>
-          <td>BS-220</td><td class="amount">300</td><td class="amount">410</td><td class="amount">450</td><td class="nd-why">Overdue capital asset payables</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Unfunded deferred income
-            <span class="pill pill-amber">disputed</span></td>
-          <td>BS-250</td><td class="amount">720</td><td class="amount">760</td><td class="amount">800</td><td class="nd-why">Cash collected up front; cost still to come. Seller argues it is working capital</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Property dilapidations provision
-            </td>
-          <td>BS-260</td><td class="amount">250</td><td class="amount">280</td><td class="amount">300</td><td class="nd-why">End-of-lease make-good liability</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Accrued exit / deal bonuses
-            </td>
-          <td>BS-235</td><td class="amount">&ndash;</td><td class="amount">&ndash;</td><td class="amount">600</td><td class="nd-why">Seller-triggered staff bonuses and NICs</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Unpaid seller transaction costs
-            </td>
-          <td>BS-225</td><td class="amount">&ndash;</td><td class="amount">&ndash;</td><td class="amount">950</td><td class="nd-why">Legal and corporate finance fees on target balance sheet</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Reversal of IFRS 16 leases
-            </td>
-          <td></td><td class="amount">(4,600)</td><td class="amount">(4,400)</td><td class="amount">(4,200)</td><td class="nd-why">Multiple is applied to pre-IFRS 16 EBITDA, so lease debt is removed</td>
+          <td>2360</td><td class="amount">&ndash;</td><td class="amount">90</td><td class="amount">210</td><td class="nd-why">Classified from the trial balance by account name; confirm</td>
         </tr>
         
         
-        <tr class="total"><td colspan="2">Total debt-like adjustments</td><td class="amount">(1,640)</td><td class="amount">(1,260)</td><td class="amount">620</td><td></td></tr>
+        <tr class="total"><td colspan="2">Total debt-like adjustments</td><td class="amount">&ndash;</td><td class="amount">1,080</td><td class="amount">1,310</td><td></td></tr>
       
         
         
-      
-        
-        <tr class="section"><td colspan="6">Trapped / restricted cash adjustments</td></tr>
-        
-        <tr>
-          <td class="line-label">Trapped cash (foreign subsidiaries)
-            </td>
-          <td>BS-102</td><td class="amount">750</td><td class="amount">800</td><td class="amount">850</td><td class="nd-why">Withholding tax / FX repatriation block</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Rent deposits and escrow accounts
-            </td>
-          <td>BS-105</td><td class="amount">400</td><td class="amount">400</td><td class="amount">400</td><td class="nd-why">Collateralised; unavailable to buyer</td>
-        </tr>
-        
-        <tr>
-          <td class="line-label">Minimum operating cash (till / float)
-            <span class="pill pill-amber">disputed</span></td>
-          <td>Memo</td><td class="amount">1,400</td><td class="amount">1,450</td><td class="amount">1,500</td><td class="nd-why">Cash needed to run daily operations. Seller argues nil</td>
-        </tr>
-        
-        
-        <tr class="total"><td colspan="2">Total trapped / restricted cash adjustments</td><td class="amount">2,550</td><td class="amount">2,650</td><td class="amount">2,750</td><td></td></tr>
       
         
         
@@ -282,7 +228,7 @@
         
       
       
-        <tr class="total ebitda"><td colspan="2">Adjusted net debt</td><td class="amount">22,310</td><td class="amount">19,990</td><td class="amount">19,970</td><td></td></tr>
+        <tr class="total ebitda"><td colspan="2">Adjusted net debt</td><td class="amount">&ndash;</td><td class="amount">3,410</td><td class="amount">2,710</td><td></td></tr>
       
       </tbody>
     </table>
@@ -291,19 +237,19 @@
   <div class="card card-pad stmt-wrap">
     <h3 style="font-family: var(--font-display); margin-top:0;">Leverage, coverage and liquidity</h3>
     <table class="data-table">
-      <thead><tr><th>Ratio</th><th class="amount">FY24 audited</th><th class="amount">FY25 audited</th><th class="amount">LTM Sep-26 locked box</th><th>Basis</th></tr></thead>
+      <thead><tr><th>Ratio</th><th class="amount">Not provided</th><th class="amount">Year to Dec 2024</th><th class="amount">Year to Dec 2025</th><th>Basis</th></tr></thead>
       <tbody>
-        <tr><td>Reported leverage (post-IFRS 16)</td><td class="amount">2.10x</td><td class="amount">1.72x</td><td class="amount">1.43x</td><td class="nd-why">Reported net debt / post-IFRS 16 EBITDA</td></tr>
+        <tr><td>Reported leverage (post-IFRS 16)</td><td class="amount">n/a</td><td class="amount">1.53x</td><td class="amount">0.74x</td><td class="nd-why">Reported net debt / post-IFRS 16 EBITDA</td></tr>
       
-        <tr><td>Adjusted leverage (pre-IFRS 16)</td><td class="amount">2.35x</td><td class="amount">2.02x</td><td class="amount">1.90x</td><td class="nd-why">Adjusted net debt / EBITDA on the deal basis</td></tr>
+        <tr><td>Adjusted leverage (post-IFRS 16)</td><td class="amount">n/a</td><td class="amount">2.24x</td><td class="amount">1.44x</td><td class="nd-why">Adjusted net debt / EBITDA on the deal basis</td></tr>
       
-        <tr><td>Net debt / enterprise value</td><td class="amount">n/a</td><td class="amount">n/a</td><td class="amount">19.0%</td><td class="nd-why">Adjusted net debt / headline EV</td></tr>
+        <tr><td>Net debt / enterprise value</td><td class="amount">n/a</td><td class="amount">n/a</td><td class="amount">22.1%</td><td class="nd-why">Adjusted net debt / headline EV</td></tr>
       
-        <tr><td>EBITDA interest cover</td><td class="amount">5.40x</td><td class="amount">5.95x</td><td class="amount">6.36x</td><td class="nd-why">EBITDA on the deal basis / cash interest</td></tr>
+        <tr><td>EBITDA interest cover</td><td class="amount">n/a</td><td class="amount">7.26x</td><td class="amount">10.47x</td><td class="nd-why">EBITDA on the deal basis / cash interest</td></tr>
       
-        <tr><td>Trapped / restricted cash</td><td class="amount">49.0%</td><td class="amount">45.7%</td><td class="amount">45.1%</td><td class="nd-why">Cash adjustments / gross cash</td></tr>
+        <tr><td>Trapped / restricted cash</td><td class="amount">n/a</td><td class="amount">0.0%</td><td class="amount">0.0%</td><td class="nd-why">Cash adjustments / gross cash</td></tr>
       
-        <tr><td>Net debt adjustment delta</td><td class="amount">910</td><td class="amount">1,390</td><td class="amount">3,370</td><td class="nd-why">Adjusted less reported net debt</td></tr>
+        <tr><td>Net debt adjustment delta</td><td class="amount">&ndash;</td><td class="amount">1,080</td><td class="amount">1,310</td><td class="nd-why">Adjusted less reported net debt</td></tr>
       </tbody>
     </table>
   </div>
@@ -320,7 +266,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

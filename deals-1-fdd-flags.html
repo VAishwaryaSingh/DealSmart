@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -152,7 +152,7 @@
     
     <label for="period"><strong>Period</strong></label>
     <select id="period" name="period" class="filter" onchange="go(this.form)">
-      <option value="p0" selected>LTM to Jun 2025</option><option value="p1" >12 months to Jun 2024</option><option value="all" >All 24 months</option>
+      <option value="p0" selected>LTM to Dec 2025</option><option value="p1" >12 months to Dec 2024</option><option value="all" >All 24 months</option>
     </select>
     <noscript><button type="submit">Apply</button></noscript>
   </form>
@@ -169,11 +169,11 @@
   <div class="card card-pad stmt-wrap" style="border-left: 5px solid #B0306A;">
     <h3 style="font-family: var(--font-display); margin:0;">Large round-number or weekend entries
       <span class="pill pill-red">1 found</span></h3>
-    <p class="page-subtitle">Entries in the largest 10% (from 13,116.45) that are round numbers, or weekend postings other than customer invoices and routine monthly entries.</p>
+    <p class="page-subtitle">Entries in the largest 10% (from 111,058.08) that are round numbers, or weekend postings other than customer invoices and routine monthly entries.</p>
     
     <table class="data-table">
       <thead><tr><th>Date</th><th>Account</th><th>Description</th><th>Amount</th><th>Why</th></tr></thead>
-      <tbody><tr><td>2024-07-01</td><td>Salaries and Wages</td><td>Employee severance - department closure, one-time restructuring</td><td>52,000.00</td><td>round number</td></tr></tbody>
+      <tbody><tr><td>2025-03-14</td><td>Professional Fees</td><td>Legal fees - Meridian Logistics contract claim, one-off</td><td>120,000.00</td><td>round number</td></tr></tbody>
     </table>
     
   </div>
@@ -192,10 +192,15 @@
     
   </div>
   
-  <div class="card card-pad stmt-wrap" style="border-left: 5px solid var(--forest);">
+  <div class="card card-pad stmt-wrap" style="border-left: 5px solid #B0306A;">
     <h3 style="font-family: var(--font-display); margin:0;">“One-off” items that recur
-      <span class="pill pill-forest">none found</span></h3>
+      <span class="pill pill-red">1 found</span></h3>
     <p class="page-subtitle">The same one-off category in more than one 12-month period.</p>
+    
+    <table class="data-table">
+      <thead><tr><th>Category</th><th>Seen in</th></tr></thead>
+      <tbody><tr><td>One-Time Restructuring Cost</td><td>12 months to Dec 2024, LTM to Dec 2025</td></tr></tbody>
+    </table>
     
   </div>
   
@@ -206,7 +211,7 @@
     
     <table class="data-table">
       <thead><tr><th>Customer</th><th>Share</th></tr></thead>
-      <tbody><tr><td>Meridian Industrial Group</td><td>25.3% of revenue (threshold 15%)</td></tr><tr><td>Top 5 customers</td><td>53.0% of revenue (threshold 50%)</td></tr></tbody>
+      <tbody><tr><td>Meridian Logistics</td><td>30.0% of revenue (threshold 15%)</td></tr><tr><td>Top 5 customers</td><td>57.7% of revenue (threshold 50%)</td></tr></tbody>
     </table>
     
   </div>
@@ -225,7 +230,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

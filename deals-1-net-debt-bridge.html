@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -130,25 +130,25 @@
   <a class="btn btn-secondary" href="net_debt_schedule_1.xlsx">Export Excel</a>
 </div>
 
-<div class="card card-pad nd-warn"><strong>Worked example, not a real company.</strong> Figures are illustrative and are not taken from this deal's ledger.</div>
+
   <div class="card card-pad stmt-wrap">
-    <h3 style="font-family: var(--font-display); margin-top:0;">Enterprise value to equity value (&pound;'000): LTM Sep-26 locked box</h3>
+    <h3 style="font-family: var(--font-display); margin-top:0;">Enterprise value to equity value (&pound;'000): Year to Dec 2025</h3>
     <table class="data-table stmt">
       <thead><tr><th>Component</th><th class="amount">Base</th><th class="amount">Buyer view</th><th class="amount">Seller view</th></tr></thead>
       <tbody>
       
       
       
-        <tr class=""><td>Normalised pre-IFRS 16 EBITDA</td><td class="amount">10,500</td><td class="amount">10,500</td><td class="amount">10,500</td></tr>
+        <tr class=""><td>Normalised post-IFRS 16 EBITDA</td><td class="amount">1,885</td><td class="amount">1,885</td><td class="amount">1,885</td></tr>
       
-      <tr><td>Headline multiple</td><td class="amount">10.0x</td><td class="amount">10.0x</td><td class="amount">10.0x</td></tr>
+      <tr><td>Headline multiple</td><td class="amount">6.5x</td><td class="amount">6.5x</td><td class="amount">6.5x</td></tr>
       
-        <tr class="total"><td>Headline enterprise value</td><td class="amount">105,000</td><td class="amount">105,000</td><td class="amount">105,000</td></tr>
+        <tr class="total"><td>Headline enterprise value</td><td class="amount">12,252</td><td class="amount">12,252</td><td class="amount">12,252</td></tr>
       
-      <tr><td>Less: adjusted net debt</td><td class="amount">(19,970)</td><td class="amount">(19,970)</td><td class="amount">(17,670)</td></tr>
-      <tr><td>NWC surplus / (shortfall): actual 3,200 v peg 3,500</td><td class="amount">(300)</td><td class="amount">(300)</td><td class="amount">(300)</td></tr>
+      <tr><td>Less: adjusted net debt</td><td class="amount">(2,710)</td><td class="amount">(2,710)</td><td class="amount">(2,710)</td></tr>
+      <tr><td>NWC surplus / (shortfall): actual 995 v peg 1,443</td><td class="amount">(448)</td><td class="amount">(448)</td><td class="amount">(448)</td></tr>
       
-        <tr class="total ebitda"><td>Implied equity value (100% of shares)</td><td class="amount">84,730</td><td class="amount">84,730</td><td class="amount">87,030</td></tr>
+        <tr class="total ebitda"><td>Implied equity value (100% of shares)</td><td class="amount">9,095</td><td class="amount">9,095</td><td class="amount">9,095</td></tr>
       
       
       
@@ -156,7 +156,7 @@
       
       <tr><td>Less: leakage</td><td class="amount">&ndash;</td><td class="amount">&ndash;</td><td class="amount">&ndash;</td></tr>
       
-        <tr class="total"><td>Consideration</td><td class="amount">84,730</td><td class="amount">84,730</td><td class="amount">87,030</td></tr>
+        <tr class="total"><td>Consideration</td><td class="amount">9,095</td><td class="amount">9,095</td><td class="amount">9,095</td></tr>
       
       
       </tbody>
@@ -170,15 +170,9 @@
       <thead><tr><th>Item</th><th class="amount">Buyer</th><th class="amount">Seller</th><th class="amount">Equity at stake</th><th>Rationale</th></tr></thead>
       <tbody>
       
-        <tr><td>Minimum operating cash (till / float)</td>
-          <td class="amount">1,500</td><td class="amount">&ndash;</td>
-          <td class="amount">1,500</td><td class="nd-why">Cash needed to run daily operations. Seller argues nil</td></tr>
+        <tr><td colspan="5">No disputed items. Set a buyer or seller position on a line to add one.</td></tr>
       
-        <tr><td>Unfunded deferred income</td>
-          <td class="amount">800</td><td class="amount">&ndash;</td>
-          <td class="amount">800</td><td class="nd-why">Cash collected up front; cost still to come. Seller argues it is working capital</td></tr>
       
-      <tr class="total"><td colspan="3">Total equity value at stake</td><td class="amount">2,300</td><td></td></tr>
       </tbody>
     </table>
     <p class="page-subtitle">If an item moves from net debt to working capital, check whether the actual NWC and the peg should change too.</p>
@@ -238,7 +232,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

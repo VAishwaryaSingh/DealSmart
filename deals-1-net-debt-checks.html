@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -130,8 +130,8 @@
   <a class="btn btn-secondary" href="net_debt_schedule_1.xlsx">Export Excel</a>
 </div>
 
-<div class="card card-pad nd-warn"><strong>Worked example, not a real company.</strong> Figures are illustrative and are not taken from this deal's ledger.</div>
-  <div class="card card-pad nd-warn">Possible double count of 350k: &#39;Senior Term Loan A (principal)&#39; is labelled as principal, and &#39;Unamortised debt issue costs&#39; is also added. The gross-up is only right if the loan balance is shown net of issue costs. Check it to the loan agreement and TB.</div>
+
+  
   <div class="card card-pad stmt-wrap">
     <h3 style="font-family: var(--font-display); margin-top:0;">No double counting: net debt v NWC v excluded</h3>
     <p class="page-subtitle">Each balance sheet line needs exactly one tick. This checks only the lines listed, so add any that are missing from the trial balance.</p>
@@ -139,88 +139,108 @@
       <table class="data-table">
         <thead><tr><th>Ref</th><th>Account</th><th>Net debt</th><th>NWC</th><th>Excluded</th><th>Check</th></tr></thead>
         <tbody>
-          <tr><td>BS-100</td><td>Cash and cash equivalents</td>
-            <td><input type="checkbox" name="net_debt:BS-100" aria-label="BS-100 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-100" aria-label="BS-100 nwc" ></td><td><input type="checkbox" name="excluded:BS-100" aria-label="BS-100 excluded" ></td>
+          <tr><td>1000</td><td>Cash at bank - operating</td>
+            <td><input type="checkbox" name="net_debt:1000" aria-label="1000 net_debt" checked></td><td><input type="checkbox" name="nwc:1000" aria-label="1000 nwc" ></td><td><input type="checkbox" name="excluded:1000" aria-label="1000 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-102</td><td>Trapped cash (foreign subsidiaries)</td>
-            <td><input type="checkbox" name="net_debt:BS-102" aria-label="BS-102 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-102" aria-label="BS-102 nwc" ></td><td><input type="checkbox" name="excluded:BS-102" aria-label="BS-102 excluded" ></td>
+          <tr><td>1100</td><td>Trade debtors</td>
+            <td><input type="checkbox" name="net_debt:1100" aria-label="1100 net_debt" ></td><td><input type="checkbox" name="nwc:1100" aria-label="1100 nwc" checked></td><td><input type="checkbox" name="excluded:1100" aria-label="1100 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-105</td><td>Rent deposits and escrow accounts</td>
-            <td><input type="checkbox" name="net_debt:BS-105" aria-label="BS-105 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-105" aria-label="BS-105 nwc" ></td><td><input type="checkbox" name="excluded:BS-105" aria-label="BS-105 excluded" ></td>
+          <tr><td>1200</td><td>Stock</td>
+            <td><input type="checkbox" name="net_debt:1200" aria-label="1200 net_debt" ></td><td><input type="checkbox" name="nwc:1200" aria-label="1200 nwc" checked></td><td><input type="checkbox" name="excluded:1200" aria-label="1200 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-120</td><td>Stock</td>
-            <td><input type="checkbox" name="net_debt:BS-120" aria-label="BS-120 net_debt" ></td><td><input type="checkbox" name="nwc:BS-120" aria-label="BS-120 nwc" checked></td><td><input type="checkbox" name="excluded:BS-120" aria-label="BS-120 excluded" ></td>
+          <tr><td>1300</td><td>Prepayments</td>
+            <td><input type="checkbox" name="net_debt:1300" aria-label="1300 net_debt" ></td><td><input type="checkbox" name="nwc:1300" aria-label="1300 nwc" checked></td><td><input type="checkbox" name="excluded:1300" aria-label="1300 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-130</td><td>Trade debtors</td>
-            <td><input type="checkbox" name="net_debt:BS-130" aria-label="BS-130 net_debt" ></td><td><input type="checkbox" name="nwc:BS-130" aria-label="BS-130 nwc" checked></td><td><input type="checkbox" name="excluded:BS-130" aria-label="BS-130 excluded" ></td>
+          <tr><td>1500</td><td>Plant and machinery - cost</td>
+            <td><input type="checkbox" name="net_debt:1500" aria-label="1500 net_debt" ></td><td><input type="checkbox" name="nwc:1500" aria-label="1500 nwc" ></td><td><input type="checkbox" name="excluded:1500" aria-label="1500 excluded" checked></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-135</td><td>Prepayments</td>
-            <td><input type="checkbox" name="net_debt:BS-135" aria-label="BS-135 net_debt" ></td><td><input type="checkbox" name="nwc:BS-135" aria-label="BS-135 nwc" checked></td><td><input type="checkbox" name="excluded:BS-135" aria-label="BS-135 excluded" ></td>
+          <tr><td>1510</td><td>Accumulated depreciation</td>
+            <td><input type="checkbox" name="net_debt:1510" aria-label="1510 net_debt" ></td><td><input type="checkbox" name="nwc:1510" aria-label="1510 nwc" ></td><td><input type="checkbox" name="excluded:1510" aria-label="1510 excluded" checked></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-150</td><td>Fixed assets</td>
-            <td><input type="checkbox" name="net_debt:BS-150" aria-label="BS-150 net_debt" ></td><td><input type="checkbox" name="nwc:BS-150" aria-label="BS-150 nwc" ></td><td><input type="checkbox" name="excluded:BS-150" aria-label="BS-150 excluded" checked></td>
+          <tr><td>2000</td><td>Trade creditors</td>
+            <td><input type="checkbox" name="net_debt:2000" aria-label="2000 net_debt" ></td><td><input type="checkbox" name="nwc:2000" aria-label="2000 nwc" checked></td><td><input type="checkbox" name="excluded:2000" aria-label="2000 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-200</td><td>Trade creditors</td>
-            <td><input type="checkbox" name="net_debt:BS-200" aria-label="BS-200 net_debt" ></td><td><input type="checkbox" name="nwc:BS-200" aria-label="BS-200 nwc" checked></td><td><input type="checkbox" name="excluded:BS-200" aria-label="BS-200 excluded" ></td>
+          <tr><td>2010</td><td>PAYE and NI payable</td>
+            <td><input type="checkbox" name="net_debt:2010" aria-label="2010 net_debt" ></td><td><input type="checkbox" name="nwc:2010" aria-label="2010 nwc" checked></td><td><input type="checkbox" name="excluded:2010" aria-label="2010 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-205</td><td>Accruals</td>
-            <td><input type="checkbox" name="net_debt:BS-205" aria-label="BS-205 net_debt" ></td><td><input type="checkbox" name="nwc:BS-205" aria-label="BS-205 nwc" checked></td><td><input type="checkbox" name="excluded:BS-205" aria-label="BS-205 excluded" ></td>
+          <tr><td>2020</td><td>VAT control account</td>
+            <td><input type="checkbox" name="net_debt:2020" aria-label="2020 net_debt" ></td><td><input type="checkbox" name="nwc:2020" aria-label="2020 nwc" checked></td><td><input type="checkbox" name="excluded:2020" aria-label="2020 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-210</td><td>Senior Term Loan A (principal)</td>
-            <td><input type="checkbox" name="net_debt:BS-210" aria-label="BS-210 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-210" aria-label="BS-210 nwc" ></td><td><input type="checkbox" name="excluded:BS-210" aria-label="BS-210 excluded" ></td>
+          <tr><td>2030</td><td>Payroll and holiday pay accrual</td>
+            <td><input type="checkbox" name="net_debt:2030" aria-label="2030 net_debt" ></td><td><input type="checkbox" name="nwc:2030" aria-label="2030 nwc" checked></td><td><input type="checkbox" name="excluded:2030" aria-label="2030 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-211</td><td>Unamortised debt issue costs</td>
-            <td><input type="checkbox" name="net_debt:BS-211" aria-label="BS-211 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-211" aria-label="BS-211 nwc" ></td><td><input type="checkbox" name="excluded:BS-211" aria-label="BS-211 excluded" ></td>
+          <tr><td>2040</td><td>Utilities and rent accruals</td>
+            <td><input type="checkbox" name="net_debt:2040" aria-label="2040 net_debt" ></td><td><input type="checkbox" name="nwc:2040" aria-label="2040 nwc" checked></td><td><input type="checkbox" name="excluded:2040" aria-label="2040 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-215</td><td>IFRS 16 lease liabilities</td>
-            <td><input type="checkbox" name="net_debt:BS-215" aria-label="BS-215 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-215" aria-label="BS-215 nwc" ></td><td><input type="checkbox" name="excluded:BS-215" aria-label="BS-215 excluded" ></td>
+          <tr><td>2100</td><td>Bank loan - term loan A</td>
+            <td><input type="checkbox" name="net_debt:2100" aria-label="2100 net_debt" checked></td><td><input type="checkbox" name="nwc:2100" aria-label="2100 nwc" ></td><td><input type="checkbox" name="excluded:2100" aria-label="2100 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-220</td><td>Stretched capex creditors (over 60 days)</td>
-            <td><input type="checkbox" name="net_debt:BS-220" aria-label="BS-220 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-220" aria-label="BS-220 nwc" ></td><td><input type="checkbox" name="excluded:BS-220" aria-label="BS-220 excluded" ></td>
+          <tr><td>2110</td><td>Revolving credit facility</td>
+            <td><input type="checkbox" name="net_debt:2110" aria-label="2110 net_debt" checked></td><td><input type="checkbox" name="nwc:2110" aria-label="2110 nwc" ></td><td><input type="checkbox" name="excluded:2110" aria-label="2110 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-225</td><td>Unpaid seller transaction costs</td>
-            <td><input type="checkbox" name="net_debt:BS-225" aria-label="BS-225 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-225" aria-label="BS-225 nwc" ></td><td><input type="checkbox" name="excluded:BS-225" aria-label="BS-225 excluded" ></td>
+          <tr><td>2120</td><td>Finance lease liabilities</td>
+            <td><input type="checkbox" name="net_debt:2120" aria-label="2120 net_debt" checked></td><td><input type="checkbox" name="nwc:2120" aria-label="2120 nwc" ></td><td><input type="checkbox" name="excluded:2120" aria-label="2120 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-230</td><td>Accrued loan interest</td>
-            <td><input type="checkbox" name="net_debt:BS-230" aria-label="BS-230 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-230" aria-label="BS-230 nwc" ></td><td><input type="checkbox" name="excluded:BS-230" aria-label="BS-230 excluded" ></td>
+          <tr><td>2200</td><td>Corporation tax payable</td>
+            <td><input type="checkbox" name="net_debt:2200" aria-label="2200 net_debt" checked></td><td><input type="checkbox" name="nwc:2200" aria-label="2200 nwc" ></td><td><input type="checkbox" name="excluded:2200" aria-label="2200 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-235</td><td>Accrued exit / deal bonuses</td>
-            <td><input type="checkbox" name="net_debt:BS-235" aria-label="BS-235 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-235" aria-label="BS-235 nwc" ></td><td><input type="checkbox" name="excluded:BS-235" aria-label="BS-235 excluded" ></td>
+          <tr><td>2250</td><td>Deferred income</td>
+            <td><input type="checkbox" name="net_debt:2250" aria-label="2250 net_debt" checked></td><td><input type="checkbox" name="nwc:2250" aria-label="2250 nwc" ></td><td><input type="checkbox" name="excluded:2250" aria-label="2250 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-240</td><td>VAT creditor</td>
-            <td><input type="checkbox" name="net_debt:BS-240" aria-label="BS-240 net_debt" ></td><td><input type="checkbox" name="nwc:BS-240" aria-label="BS-240 nwc" checked></td><td><input type="checkbox" name="excluded:BS-240" aria-label="BS-240 excluded" ></td>
+          <tr><td>2300</td><td>Other creditors (sundry)</td>
+            <td><input type="checkbox" name="net_debt:2300" aria-label="2300 net_debt" ></td><td><input type="checkbox" name="nwc:2300" aria-label="2300 nwc" checked></td><td><input type="checkbox" name="excluded:2300" aria-label="2300 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-245</td><td>Corporation tax (CT) payable</td>
-            <td><input type="checkbox" name="net_debt:BS-245" aria-label="BS-245 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-245" aria-label="BS-245 nwc" ></td><td><input type="checkbox" name="excluded:BS-245" aria-label="BS-245 excluded" ></td>
+          <tr><td>2310</td><td>Accrued Professional Fees - Legal Dispute</td>
+            <td><input type="checkbox" name="net_debt:2310" aria-label="2310 net_debt" ></td><td><input type="checkbox" name="nwc:2310" aria-label="2310 nwc" checked></td><td><input type="checkbox" name="excluded:2310" aria-label="2310 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-250</td><td>Unfunded deferred income</td>
-            <td><input type="checkbox" name="net_debt:BS-250" aria-label="BS-250 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-250" aria-label="BS-250 nwc" ></td><td><input type="checkbox" name="excluded:BS-250" aria-label="BS-250 excluded" ></td>
+          <tr><td>2340</td><td>Deferred Maintenance Accrual - Line 2</td>
+            <td><input type="checkbox" name="net_debt:2340" aria-label="2340 net_debt" ></td><td><input type="checkbox" name="nwc:2340" aria-label="2340 nwc" checked></td><td><input type="checkbox" name="excluded:2340" aria-label="2340 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-260</td><td>Property dilapidations provision</td>
-            <td><input type="checkbox" name="net_debt:BS-260" aria-label="BS-260 net_debt" checked></td><td><input type="checkbox" name="nwc:BS-260" aria-label="BS-260 nwc" ></td><td><input type="checkbox" name="excluded:BS-260" aria-label="BS-260 excluded" ></td>
+          <tr><td>2360</td><td>Director Current Account</td>
+            <td><input type="checkbox" name="net_debt:2360" aria-label="2360 net_debt" checked></td><td><input type="checkbox" name="nwc:2360" aria-label="2360 nwc" ></td><td><input type="checkbox" name="excluded:2360" aria-label="2360 excluded" ></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
-          <tr><td>BS-270</td><td>Deferred tax</td>
-            <td><input type="checkbox" name="net_debt:BS-270" aria-label="BS-270 net_debt" ></td><td><input type="checkbox" name="nwc:BS-270" aria-label="BS-270 nwc" ></td><td><input type="checkbox" name="excluded:BS-270" aria-label="BS-270 excluded" checked></td>
+          <tr><td>2370</td><td>VAT - Time to Pay Arrangement</td>
+            <td><input type="checkbox" name="net_debt:2370" aria-label="2370 net_debt" ></td><td><input type="checkbox" name="nwc:2370" aria-label="2370 nwc" checked></td><td><input type="checkbox" name="excluded:2370" aria-label="2370 excluded" ></td>
+            <td><span class="pill pill-forest">OK</span></td></tr>
+        
+          <tr><td>2380</td><td>Retention Bonus Accrual - Sale Process</td>
+            <td><input type="checkbox" name="net_debt:2380" aria-label="2380 net_debt" ></td><td><input type="checkbox" name="nwc:2380" aria-label="2380 nwc" checked></td><td><input type="checkbox" name="excluded:2380" aria-label="2380 excluded" ></td>
+            <td><span class="pill pill-forest">OK</span></td></tr>
+        
+          <tr><td>2390</td><td>Trade Creditors - Early Payment Programme</td>
+            <td><input type="checkbox" name="net_debt:2390" aria-label="2390 net_debt" ></td><td><input type="checkbox" name="nwc:2390" aria-label="2390 nwc" checked></td><td><input type="checkbox" name="excluded:2390" aria-label="2390 excluded" ></td>
+            <td><span class="pill pill-forest">OK</span></td></tr>
+        
+          <tr><td>2400</td><td>Deferred tax liability</td>
+            <td><input type="checkbox" name="net_debt:2400" aria-label="2400 net_debt" ></td><td><input type="checkbox" name="nwc:2400" aria-label="2400 nwc" ></td><td><input type="checkbox" name="excluded:2400" aria-label="2400 excluded" checked></td>
+            <td><span class="pill pill-forest">OK</span></td></tr>
+        
+          <tr><td>3000</td><td>Share capital</td>
+            <td><input type="checkbox" name="net_debt:3000" aria-label="3000 net_debt" ></td><td><input type="checkbox" name="nwc:3000" aria-label="3000 nwc" ></td><td><input type="checkbox" name="excluded:3000" aria-label="3000 excluded" checked></td>
+            <td><span class="pill pill-forest">OK</span></td></tr>
+        
+          <tr><td>3100</td><td>Retained earnings brought forward</td>
+            <td><input type="checkbox" name="net_debt:3100" aria-label="3100 net_debt" ></td><td><input type="checkbox" name="nwc:3100" aria-label="3100 nwc" ></td><td><input type="checkbox" name="excluded:3100" aria-label="3100 excluded" checked></td>
             <td><span class="pill pill-forest">OK</span></td></tr>
         
           <tr><td><input name="new_ref" placeholder="Add ref" size="8"></td><td colspan="5"><input name="new_name" placeholder="Account name"></td></tr>
@@ -237,34 +257,34 @@
       <thead><tr><th>Item</th><th>Usual treatment</th><th>In this schedule</th></tr></thead>
       <tbody>
         <tr><td>Bank loans and overdrafts</td><td>Widely accepted as debt</td>
-          <td>Senior Term Loan A (principal); Accrued loan interest</td></tr>
+          <td>Bank loan - term loan A; Revolving credit facility</td></tr>
       
         <tr><td>Bonds, notes and convertibles</td><td>Widely accepted as debt</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Finance leases / hire purchase</td><td>Usually debt-like</td>
-          <td>IFRS 16 lease liabilities</td></tr>
+          <td>Finance lease liabilities</td></tr>
       
         <tr><td>Accrued interest</td><td>Usually debt-like</td>
-          <td>Accrued loan interest</td></tr>
+          <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Capitalised loan costs (gross-up)</td><td>Part of the debt adjustment</td>
-          <td>Unamortised debt issue costs</td></tr>
+          <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Redemption / break costs</td><td>Usually debt-like</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Corporation tax</td><td>Almost always debt-like</td>
-          <td>Corporation tax (CT) payable</td></tr>
+          <td>Corporation tax payable</td></tr>
       
         <tr><td>Overdue tax (VAT / PAYE arrears)</td><td>Usually debt-like</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Bonuses and change-of-control costs</td><td>Usually debt-like</td>
-          <td>Accrued exit / deal bonuses</td></tr>
+          <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Unpaid transaction costs</td><td>Usually debt-like</td>
-          <td>Unpaid seller transaction costs</td></tr>
+          <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Deferred consideration</td><td>Usually debt-like</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
@@ -285,7 +305,7 @@
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Dilapidations</td><td>Usually debt-like</td>
-          <td>Property dilapidations provision</td></tr>
+          <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Lease incentives</td><td>Usually debt-like</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
@@ -294,10 +314,10 @@
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Deferred income</td><td>May be debt-like; the most debated item</td>
-          <td>Unfunded deferred income</td></tr>
+          <td>Deferred income</td></tr>
       
         <tr><td>Underspent / overdue capex</td><td>May be debt-like</td>
-          <td>Stretched capex creditors (over 60 days)</td></tr>
+          <td><span class="pill pill-amber">Not in schedule</span></td></tr>
       
         <tr><td>Customer deposits and refunds</td><td>May be debt-like</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
@@ -323,7 +343,7 @@
       <thead><tr><th>Item</th><th>Usual treatment</th><th>In this schedule</th></tr></thead>
       <tbody>
         <tr><td>Cash at bank</td><td>Cash if unrestricted</td>
-          <td>Cash and cash equivalents</td></tr>
+          <td>Cash at bank - operating</td></tr>
       
         <tr><td>Short-term deposits, treasury bills and marketable securities</td><td>Usually cash-like</td>
           <td><span class="pill pill-amber">Not in schedule</span></td></tr>
@@ -351,7 +371,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()

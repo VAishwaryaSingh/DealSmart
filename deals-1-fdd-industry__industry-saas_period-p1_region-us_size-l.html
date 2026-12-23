@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Alder (synthetic demo) — DealSmart</title>
+<title>Project Birch (synthetic demo) — DealSmart</title>
 <link rel="stylesheet" href="static/css/styles.css">
 
 </head>
@@ -22,8 +22,8 @@
     
 <div class="page-header">
   <div>
-    <h1 class="page-title">Project Alder (synthetic demo)</h1>
-    <p class="page-subtitle">IT services &middot; Fictional company and data, for demonstration only</p>
+    <h1 class="page-title">Project Birch (synthetic demo)</h1>
+    <p class="page-subtitle">Manufacturing &middot; Fictional UK manufacturer. Ledger, trial balance and monthly balance sheet are synthetic and agree with each other</p>
   </div>
 </div>
 
@@ -152,7 +152,7 @@
     
     <label for="period"><strong>Period</strong></label>
     <select id="period" name="period" class="filter" onchange="go(this.form)">
-      <option value="p0" >LTM to Jun 2025</option><option value="p1" selected>12 months to Jun 2024</option><option value="all" >All 24 months</option>
+      <option value="p0" >LTM to Dec 2025</option><option value="p1" selected>12 months to Dec 2024</option><option value="all" >All 24 months</option>
     </select>
     <noscript><button type="submit">Apply</button></noscript>
   </form>
@@ -161,11 +161,11 @@
   <div class="card card-pad">
     <div class="subnav">
       
-      <a class="" href="deals-1-fdd-industry__period-p1_region-us_size-l.html">Professional / IT services</a>
+      <a class="" href="deals-1-fdd-industry__industry-services_period-p1_region-us_size-l.html">Professional / IT services</a>
       
       <a class="on" href="deals-1-fdd-industry__industry-saas_period-p1_region-us_size-l.html">Software (SaaS)</a>
       
-      <a class="" href="deals-1-fdd-industry__industry-manufacturing_period-p1_region-us_size-l.html">Manufacturing</a>
+      <a class="" href="deals-1-fdd-industry__period-p1_region-us_size-l.html">Manufacturing</a>
       
       <a class="" href="deals-1-fdd-industry__industry-retail_period-p1_region-us_size-l.html">Retail / consumer</a>
       
@@ -177,7 +177,7 @@
       <input type="hidden" name="industry" value="saas">
       <label for="size"><strong>Revenue size band</strong></label>
       <select id="size" name="size" onchange="go(this.form)">
-        <option value="s" >Under £5M (this company)</option><option value="m" >£5M – £20M</option><option value="l" selected>£20M – £50M</option><option value="xl" >Over £50M</option>
+        <option value="s" >Under £5M</option><option value="m" >£5M – £20M (this company)</option><option value="l" selected>£20M – £50M</option><option value="xl" >Over £50M</option>
       </select>
       <label for="region" style="margin-left:18px;"><strong>Region</strong></label>
       <select id="region" name="region" onchange="go(this.form)">
@@ -186,7 +186,7 @@
       <noscript><button type="submit">Apply</button></noscript>
     </form>
     
-    <p class="page-subtitle">You are comparing against a different size band from this company's own (Under £5M).</p>
+    <p class="page-subtitle">You are comparing against a different size band from this company's own (£5M – £20M).</p>
   </div>
 
   <div class="card card-pad">
@@ -205,11 +205,11 @@
   
 
   <div class="card card-pad stmt-wrap">
-    <h3 style="font-family: var(--font-display); margin-top:0;">Software (SaaS), £20M – £50M: 12 months to Jun 2024</h3>
+    <h3 style="font-family: var(--font-display); margin-top:0;">Software (SaaS), £20M – £50M: 12 months to Dec 2024</h3>
     <p class="page-subtitle">
-      <span class="pos"><strong>3 good</strong></span> &middot;
-      <span class="neg"><strong>0 lacking</strong></span> &middot;
-      6 not compared
+      <span class="pos"><strong>1 good</strong></span> &middot;
+      <span class="neg"><strong>1 lacking</strong></span> &middot;
+      7 not compared
     </p>
     <table class="data-table bench">
       <thead><tr><th>Measure</th><th>Industry benchmark</th><th class="amount">This company</th><th>Position</th><th>Comment</th></tr></thead>
@@ -220,9 +220,9 @@
               <a class="pill pill-forest" href="https://www.thesaascfo.com/saas-metrics-benchmarks/" target="_blank" rel="noopener">The SaaS CFO 2026</a>
               
               <div class="page-subtitle" style="font-size:11.5px;">United States public-company average: 71.7%</div></td>
-          <td class="amount">78.7%</td>
-          <td><span class="pill pill-forest">Within range</span></td>
-          <td class="tone-good">In line with the benchmark.</td>
+          <td class="amount">36.6%</td>
+          <td><span class="pill pill-red">Below range</span></td>
+          <td class="tone-bad">Lacking: lower than the benchmark.</td>
         </tr>
       
         <tr class="indicative">
@@ -230,9 +230,9 @@
           <td><span class="mono">0% to 20%</span><br>
               <span class="pill pill-amber">Illustrative</span>
               <div class="page-subtitle" style="font-size:11.5px;">United States public-company average: 35.9%</div></td>
-          <td class="amount">42.9%</td>
-          <td><span class="pill pill-forest">Above range (indicative)</span></td>
-          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.</td>
+          <td class="amount">11.6%</td>
+          <td><span class="pill pill-forest">Within range (indicative)</span></td>
+          <td class="tone-good">In line with the benchmark.</td>
         </tr>
       
         <tr class="">
@@ -284,9 +284,9 @@
               <a class="pill pill-forest" href="https://www.thesaascfo.com/saas-metrics-benchmarks/" target="_blank" rel="noopener">The SaaS CFO 2026</a>
               
               </td>
-          <td class="amount">2.1%</td>
-          <td><span class="pill pill-forest">Below range</span></td>
-          <td class="tone-good">Better than the benchmark. Unusually far outside it: check cost classification and data completeness before relying on it.<div class="page-subtitle" style="font-size:11.5px;">From: Marketing and Advertising</div></td>
+          <td class="amount">&ndash;</td>
+          <td><span class="pill pill-muted">Not compared</span></td>
+          <td class="tone-none">No matching data in this ledger</td>
         </tr>
       
         <tr class="">
@@ -337,7 +337,7 @@
   
 <script>
 function go(form) {
-  var defaults = {'period': 'p0', 'industry': 'services', 'size': 's', 'region': 'europe'};
+  var defaults = {'period': 'p0', 'industry': 'manufacturing', 'size': 's', 'region': 'europe'};
   var query = Array.from(new FormData(form))
     .filter(function (p) { return p[1] && defaults[p[0]] !== p[1]; })
     .sort()
