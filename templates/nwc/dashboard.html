@@ -1,0 +1,142 @@
+{% extends "deal_workspace.html" %}
+{% from "net_debt/_macros.html" import k %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>{% endblock %}
+{% block module_content %}
+{% set s = a.summary %}{% set p = a.peg %}{% set sn = a.seasonality.normalised %}
+<div class="stack">
+  <div class="card card-pad" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+    <div class="page-subtitle" style="margin:0;">CapCurve &middot; {{ label(s.first_month) }} to {{ label(s.last_month) }} &middot; {{ s.months }} months &middot; &pound;'000</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-secondary" href="{{ url_for('nwc.export', deal_id=deal.id) }}">Export Excel</a>
+      <a class="btn btn-secondary write-only" href="#replace">Replace data</a>
+    </div>
+  </div>
+  {% if error %}<div class="card card-pad nd-warn">{{ error }}</div>{% endif %}
+  {% if data.illustrative %}<div class="card card-pad nd-warn"><strong>Synthetic sample, not a real company.</strong> The 36 months were generated to contain seasonality, a year-end push and a one-off.</div>{% endif %}
+  {% for n in data.notes %}<div class="card card-pad nd-warn">{{ n }}</div>{% endfor %}
+  {% if sn.years_observed < 3 %}<div class="card card-pad nd-warn">Fewer than three years of data: each calendar month is seen only twice, so the seasonal pattern is less certain.</div>{% endif %}
+
+  <div class="card card-pad">
+    <div class="stats">
+      <div><div class="page-subtitle">Proposed target peg</div><div class="value" style="color:var(--brass-hover)">&pound;{{ k(p.value) }}k</div></div>
+      <div><div class="page-subtitle">Range of methods</div><div class="value">{{ k(p.low) }} to {{ k(p.high) }}</div></div>
+      <div><div class="page-subtitle">Peg as % of LTM revenue</div><div class="value">{{ '%.1f'|format(peg_row.pct_revenue) }}%</div></div>
+      <div><div class="page-subtitle">Latest NWC ({{ label(s.last_month) }})</div><div class="value">{{ k(s.latest_nwc) }}</div></div>
+      <div><div class="page-subtitle">Latest less peg</div><div class="value">{{ k(s.latest_nwc - p.value) }}</div></div>
+    </div>
+    <p class="page-subtitle" style="margin-bottom:0;"><strong>Basis: {{ peg_row.label }}.</strong> {{ p.why }}
+      {% if sn.structural %}<span class="pill pill-amber">Structural seasonality</span>{% else %}<span class="pill pill-muted">No material seasonality</span>{% endif %}</p>
+    <div class="write-only" style="display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin-top:12px;">
+      <form class="nd-form" method="post" action="{{ url_for('nwc.settings', deal_id=deal.id) }}">
+        <label>Expected completion month
+          <select name="completion_month" onchange="this.form.submit()">
+            {% for name in month_names %}<option value="{{ loop.index }}" {{ 'selected' if loop.index == p.completion_month }}>{{ name }}</option>{% endfor %}
+          </select></label>
+      </form>
+      {% if has_net_debt %}
+      <form method="post" action="{{ url_for('nwc.use_in_net_debt', deal_id=deal.id) }}">
+        <button class="btn btn-primary" type="submit">Use peg and latest NWC in Net Debt</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card card-pad">
+    <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline;">
+      <h3 style="font-family: var(--font-display); margin:0;">NWC overview narrative</h3>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="pill {{ 'pill-brass' if nar.source == 'claude' else 'pill-muted' }}">{{ 'Drafted by Claude' if nar.source == 'claude' else 'Template text' }}</span>
+        <form class="write-only" method="post" action="{{ url_for('nwc.redraft', deal_id=deal.id) }}"><button class="btn btn-secondary" type="submit">Redraft</button></form>
+      </div>
+    </div>
+    {% if nar.note %}<p class="page-subtitle">{{ nar.note }}</p>{% endif %}
+    <p style="font-size:17px; font-weight:600; margin:14px 0 6px;">{{ nar.headline }}</p>
+    <p>{{ nar.summary }}</p>
+    <h4 style="margin:14px 0 4px;">Seasonality</h4><p style="margin-top:0;">{{ nar.seasonality }}</p>
+    <h4 style="margin:14px 0 4px;">Distorted months</h4><p style="margin-top:0;">{{ nar.anomalies }}</p>
+    <h4 style="margin:14px 0 4px;">Target peg</h4><p style="margin-top:0;">{{ nar.peg_rationale }}</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+      <div><h4 style="margin:14px 0 4px;">Negotiation points</h4><ul style="margin-top:0;">{% for t in nar.negotiation_points %}<li>{{ t }}</li>{% endfor %}</ul></div>
+      <div><h4 style="margin:14px 0 4px;">Diligence requests</h4><ul style="margin-top:0;">{% for t in nar.diligence_requests %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    </div>
+    <p class="page-subtitle" style="margin-bottom:0;">Figures are computed by CapCurve; the narrative may only quote them. Drafted {{ nar.created }}. Review before use.</p>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly NWC, 12-month average and normalised line</h3>
+    <p class="page-subtitle">Red markers are months excluded from the normal run-rate. The dashed line is NWC with those months replaced by interpolation.</p>
+    <div style="height:360px;"><canvas id="nwcChart" role="img" aria-label="Monthly net working capital with rolling average"></canvas></div>
+  </div>
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Seasonal index by calendar month</h3>
+    <p class="page-subtitle">How far NWC typically sits above or below trend in each month. Grey: as reported. Brass: with distorted months removed (used for the peg).</p>
+    <div style="height:300px;"><canvas id="seasonChart" role="img" aria-label="Seasonal index by month"></canvas></div>
+  </div>
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">DSO, DIO and DPO</h3>
+    <p class="page-subtitle">Month-end balance over trailing three months of revenue (DSO) or COGS (DIO, DPO), in days.</p>
+    <div style="height:300px;"><canvas id="daysChart" role="img" aria-label="Debtor, stock and creditor days"></canvas></div>
+  </div>
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Peg methods compared</h3>
+    <table class="data-table">
+      <thead><tr><th>Method</th><th class="amount">Amount</th><th class="amount">% of LTM revenue</th><th>Note</th></tr></thead>
+      <tbody>{% for c in p.candidates %}
+        <tr class="{{ 'nd-pick' if c.key == p.recommended }}"><td>{{ c.label }}{% if c.key == p.recommended %} <span class="pill pill-brass">Proposed</span>{% endif %}</td>
+          <td class="amount">{{ k(c.value) }}</td><td class="amount">{{ '%.1f'|format(c.pct_revenue) }}%</td><td>{{ c.note }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Flagged months</h3>
+    {% if a.flags %}
+    <table class="data-table">
+      <thead><tr><th>Month</th><th>Type</th><th class="amount">NWC</th><th class="amount">Distortion</th><th>Why</th></tr></thead>
+      <tbody>{% for f in a.flags %}
+        <tr><td>{{ label(f.month) }}</td><td><span class="pill {{ 'pill-amber' if f.kind == 'year_end' else 'pill-red' }}">{{ 'Year-end pattern' if f.kind == 'year_end' else 'One-off' }}</span></td>
+          <td class="amount">{{ k(f.nwc) }}</td><td class="amount">{{ k(f.amount) }}</td><td>{{ f.reason }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="page-subtitle">No months were flagged.</p>{% endif %}
+  </div>
+
+  <div class="card card-pad stmt-wrap">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Monthly data and metrics</h3>
+    <table class="data-table">
+      <thead><tr><th>Month</th><th class="amount">Revenue</th><th class="amount">Receivables</th><th class="amount">Inventory</th><th class="amount">Payables</th>
+        <th class="amount">NWC</th><th class="amount">12m avg</th><th class="amount">DSO</th><th class="amount">DIO</th><th class="amount">DPO</th></tr></thead>
+      <tbody>{% for r in a.series %}
+        <tr><td>{{ label(r.month) }}</td><td class="amount">{{ k(r.revenue) }}</td><td class="amount">{{ k(r.receivables) }}</td><td class="amount">{{ k(r.inventory) }}</td>
+          <td class="amount">{{ k(r.payables) }}</td><td class="amount"><strong>{{ k(r.nwc) }}</strong></td>
+          <td class="amount">{{ k(r.rolling12) if r.rolling12 is not none else '' }}</td>
+          <td class="amount">{{ '%.0f'|format(r.dso) }}</td><td class="amount">{{ '%.0f'|format(r.dio) }}</td><td class="amount">{{ '%.0f'|format(r.dpo) }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">How this works</h3>
+    <ol style="margin:0; padding-left:20px; line-height:1.6;">
+      <li><strong>NWC</strong> = trade receivables + inventory + other current assets &minus; trade payables &minus; other current liabilities. Cash, debt and debt-like items stay in Net Debt.</li>
+      <li><strong>Day counts</strong> use the month-end balance over the trailing three months of revenue or COGS (fewer at the start of the file).</li>
+      <li><strong>Decomposition</strong>: NWC = trend + seasonal + residual. Trend is a centred 12-month moving average; the seasonal index of a calendar month is the median of NWC less trend over the years, so one odd year cannot move it.</li>
+      <li><strong>Structural seasonality</strong> is flagged when the seasonal range is at least {{ 8 }}% of average NWC and at least 75% of year observations agree in direction.</li>
+      <li><strong>Distorted months</strong>: a residual more than 3 robust standard deviations out and over 7% of average NWC (one-off), or a December dip or spike against its neighbours of over 5% of average NWC repeating in the same direction in two or more years (window dressing).</li>
+      <li><strong>Peg</strong>: flagged months are replaced by interpolation, the seasonality is re-estimated on that clean series, and the proposed peg is the normalised 12-month average adjusted for the completion month when seasonality is structural. The range runs across all four methods.</li>
+      <li><strong>Narrative</strong>: Claude receives only the computed figures and is rejected if it quotes any other number. Without an API key, template text is shown.</li>
+    </ol>
+  </div>
+
+  <div class="card card-pad write-only" id="replace">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Replace data</h3>
+    <form method="post" action="{{ url_for('nwc.start', deal_id=deal.id) }}" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv,.xlsx" required>
+      <button class="btn btn-secondary" type="submit">Analyse</button>
+      <a href="{{ url_for('nwc.template', deal_id=deal.id) }}" style="margin-left:8px;">Template</a>
+    </form>
+  </div>
+</div>
+<script>window.__NWC__ = {{ chart | tojson }};</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/nwc_charts.js') }}"></script>{% endblock %}

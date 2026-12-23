@@ -14,7 +14,7 @@
       {% set status = module_statuses.get(key) %}
       {% if mod.available %}
       <a class="module-tile {% if key == active_module %}active{% endif %}"
-         href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal.id) if key == 'dealscout_fdd' else url_for('net_debt.schedule_page', deal_id=deal.id) if key == 'net_debt_builder' else '#' }}">
+         href="{{ url_for('dealscout_fdd.upload_page', deal_id=deal.id) if key == 'dealscout_fdd' else url_for('net_debt.schedule_page', deal_id=deal.id) if key == 'net_debt_builder' else url_for('nwc.dashboard', deal_id=deal.id) if key == 'nwc_analyzer' else '#' }}">
         <div class="tile-label">{{ mod.label }}</div>
         <div class="tile-tagline">{{ mod.tagline }}</div>
         {% if status %}

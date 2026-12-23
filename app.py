@@ -11,10 +11,12 @@ from routes.views import views_bp
 from routes.api import api_bp
 from routes.dealscout_fdd import dealscout_fdd_bp
 from routes.net_debt import net_debt_bp
+from routes.nwc import nwc_bp
 from routes.new_company import new_company_bp
 from services import database, workspace
 from services.dealscout_fdd import claude_utils
 from services.net_debt.db import init_tables as init_net_debt_tables
+from services.nwc.db import init_tables as init_nwc_tables
 from services.dealscout_fdd.tieout import init_table as init_tieout_table
 
 
@@ -63,10 +65,12 @@ def create_app():
     app.register_blueprint(api_bp)
     app.register_blueprint(dealscout_fdd_bp)
     app.register_blueprint(net_debt_bp)
+    app.register_blueprint(nwc_bp)
     app.register_blueprint(new_company_bp)
 
     init_db()
     init_net_debt_tables()
+    init_nwc_tables()
     init_tieout_table()
     return app
 

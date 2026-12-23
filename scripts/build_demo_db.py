@@ -38,6 +38,15 @@ for period in analytics.periods(full[0]):
 nd_db.save(deal, dict(settings=dict(example.SETTINGS), items=example.items(), mapping=example.mapping()))
 database.set_module_status(deal, "net_debt_builder", "complete")
 
+# CapCurve: the synthetic 36 month sample, ending at the same date as the net debt example (Sep-26)
+from services.nwc import db as nwc_db, engine as nwc_engine, narrative as nwc_narrative, parser as nwc_parser  # noqa: E402
+
+nwc_rows, nwc_notes = nwc_parser.parse((ROOT / "mock_data" / "sample_nwc_36m.csv").read_bytes(), "csv")
+nwc_analysis = nwc_engine.run(nwc_rows)
+nwc_db.save(deal, dict(rows=nwc_rows, notes=nwc_notes, analysis=nwc_analysis, illustrative=True,
+                       narrative=nwc_narrative.draft(nwc_analysis)))
+database.set_module_status(deal, "nwc_analyzer", "complete")
+
 # Project Birch: built from the sample trial balance through the same path as a visitor's New Deal
 from datetime import date  # noqa: E402
 from routes.new_company import _build  # noqa: E402

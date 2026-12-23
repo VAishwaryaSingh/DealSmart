@@ -1,0 +1,26 @@
+{% extends "deal_workspace.html" %}
+{% block module_content %}
+<div class="stack">
+  {% if error %}<div class="card card-pad nd-warn">{{ error }}</div>{% endif %}
+  <div class="card card-pad">
+    <h3 style="font-family: var(--font-display); margin-top:0;">NWC Peg Analyzer (CapCurve)</h3>
+    <p class="page-subtitle">Upload 24 to 36 months of balance sheet data. CapCurve calculates net working capital, DSO, DIO and DPO, separates
+      seasonality from trend, flags distorted months such as year-end window dressing, and proposes a target peg for the SPA with a
+      draft narrative. Amounts in &pound;'000.</p>
+    <form class="write-only" method="post" action="{{ url_for('nwc.start', deal_id=deal.id) }}">
+      <input type="hidden" name="source" value="sample">
+      <button class="btn btn-primary" type="submit">Load 36-month sample</button>
+    </form>
+  </div>
+  <div class="card card-pad write-only">
+    <h3 style="font-family: var(--font-display); margin-top:0;">Upload monthly balance sheet data</h3>
+    <p class="page-subtitle">One row per month: Month, Revenue, COGS, Trade receivables, Inventory, Trade payables, and optionally Other current assets and
+      Other current liabilities. Headers like "Debtors", "Stock" and "Creditors" are recognised.
+      <a href="{{ url_for('nwc.template', deal_id=deal.id) }}">Template</a> &middot; <a href="{{ url_for('nwc.sample', deal_id=deal.id) }}">Sample file</a></p>
+    <form method="post" action="{{ url_for('nwc.start', deal_id=deal.id) }}" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv,.xlsx" required>
+      <button class="btn btn-secondary" type="submit">Analyse</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

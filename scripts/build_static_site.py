@@ -25,6 +25,9 @@ for _d in DEALS:
     DOWNLOADS.update({f"/deals/{_d}/net-debt/export": f"net_debt_schedule_{_d}.xlsx",
                       f"/deals/{_d}/net-debt/template.csv": f"net_debt_template_{_d}.csv",
                       f"/deals/{_d}/net-debt/scan/sample.csv": f"sample_trial_balance_{_d}.csv"})
+DOWNLOADS[f"/deals/{DEAL}/nwc/export"] = "capcurve_nwc.xlsx"
+for _d in DEALS:
+    DOWNLOADS.update({f"/deals/{_d}/nwc/template.csv": "nwc_template.csv", f"/deals/{_d}/nwc/sample.csv": "sample_nwc_36m.csv"})
 DOWNLOADS[f"/deals/{DEAL}/fdd/export"] = "dealscout_databook.xlsx"
 DOWNLOADS[f"/deals/2/fdd/export"] = "dealscout_databook_2.xlsx"
 
@@ -86,7 +89,7 @@ def main():
     shutil.copytree(ROOT / "static", OUT / "static")
     client = app.test_client()
     base = f"/deals/{DEAL}"
-    queue = ["/", "/methodology", base, f"{base}/net-debt", f"{base}/fdd/reconciliation"]
+    queue = ["/", "/methodology", base, f"{base}/net-debt", f"{base}/nwc", f"{base}/fdd/reconciliation"]
     for other in DEALS:
         if other != DEAL:
             queue += [f"/deals/{other}", f"/deals/{other}/net-debt"]

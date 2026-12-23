@@ -6,8 +6,8 @@ MODULE_REGISTRY = {
     },
     "nwc_analyzer": {
         "label": "NWC Peg Analyzer",
-        "tagline": "Working capital trend & peg-setting",
-        "available": False,
+        "tagline": "CapCurve: 36-month trend, seasonality & target peg",
+        "available": True,
     },
     "net_debt_builder": {
         "label": "Net Debt Schedule",
