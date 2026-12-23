@@ -9,7 +9,7 @@ A portfolio project showing financial due diligence workflows. All sample compan
 ## What is built
 - **DealScout FDD:** EBITDA statement (Reported, Change, Adjusted), ledger reconciliation, trends and bridge, red flags, industry measures, revenue quality, Excel databook.
 - **Net Debt Schedule:** adjusted net debt, enterprise-to-equity bridge, buyer and seller positions, double-counting and completeness checks, Excel export.
-- **NWC Peg Analyzer (CapCurve):** 24 to 36 months of balance sheet data in; NWC, DSO, DIO and DPO, 12-month rolling average, seasonal decomposition, flagged months (year-end window dressing, one-offs), four target peg methods with a proposed peg, a draft NWC narrative (Claude, with template fallback) and Excel export. One click feeds the peg and latest NWC into the Net Debt bridge. Sample data is synthetic.
+- **NWC Peg Analyzer (CapCurve):** 24 to 36 months of balance sheet data in; NWC, DSO, DIO and DPO, 12-month rolling average, seasonal decomposition, flagged months (year-end window dressing, one-offs), four target peg methods with a proposed peg, a draft NWC narrative (Claude, with template fallback) and Excel export. Net Debt reads the peg and latest NWC from it live. Sample data is synthetic.
 - **Hidden liabilities scan:** reads balance sheet accounts from a trial balance, flags possible debt-like items and restricted cash against a knowledge base, and shows their effect on equity value. Amounts always come from the trial balance. Without an API key only account-name rules run.
 - Other modules in the sidebar are not built yet.
 

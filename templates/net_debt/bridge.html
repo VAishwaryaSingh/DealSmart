@@ -25,7 +25,7 @@
       {% endif %}
       </tbody>
     </table>
-    <p class="page-subtitle">NWC actual and the peg come from the NWC Peg Analyzer (CapCurve), or can be typed in on the Inputs page.</p>
+    <p class="page-subtitle">{% if s.nwc_source == 'capcurve' %}NWC actual and the peg are read live from the <a href="{{ url_for('nwc.dashboard', deal_id=deal.id) }}">NWC Peg Analyzer</a>; change them there. If an item moves from working capital to net debt, remove it from the monthly file too.{% else %}NWC actual and the peg are typed in on the Inputs page. Load monthly data in the NWC Peg Analyzer to read them from there instead.{% endif %}</p>
   </div>
 
   <div class="card card-pad stmt-wrap">

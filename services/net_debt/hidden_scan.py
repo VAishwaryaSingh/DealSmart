@@ -281,8 +281,10 @@ def apply(data, codes, dismiss=False):
             data["mapping"].append(dict(ref=f["code"], name=f["name"], net_debt=1, nwc=0, excluded=0))
         elif f["share"] >= 1:
             row.update(net_debt=1, nwc=0, excluded=0)
-        if was_nwc and section == "debt_like":
-            # the balance has left working capital: restate actual and peg on the same basis
+        if was_nwc and section == "debt_like" and settings.get("nwc_source") != "capcurve":
+            # the balance has left working capital: restate actual and peg on the same basis.
+            # Not done when NWC is read live from CapCurve: that file defines working capital, so an item moved to
+            # net debt must come out of the monthly file instead.
             settings["nwc_actual"] = round(settings["nwc_actual"] + f["amount_k"], 3)
             settings["nwc_peg"] = round(settings["nwc_peg"] + f["amount_k"], 3)
         f["status"] = "applied"

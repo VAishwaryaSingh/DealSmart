@@ -33,16 +33,15 @@ deal, _ = _build("Project Birch (synthetic demo)", "manufacturing",
                  (ledger.read_bytes(), "csv", ledger.name), (tb_file.read_bytes(), "csv", tb_file.name), None, date(2025, 12, 31))
 assert database.get_module_status(deal, "dealscout_fdd")["status"] == "complete"
 
-# Working capital peg from the 36 month file, fed into net debt the same way the button does
+# Working capital peg from the 36 month file; Net Debt reads actual NWC and the peg from it live
 rows, notes = nwc_parser.parse((ROOT / "mock_data" / "sample_nwc_36m.csv").read_bytes(), "csv")
 analysis = nwc_engine.run(rows, COMPLETION_MONTH)
 nwc_db.save(deal, dict(rows=rows, notes=notes, analysis=analysis, illustrative=True,
                        narrative=nwc_narrative.draft(analysis)))
 database.set_module_status(deal, "nwc_analyzer", "complete")
 
-doc = nd_db.load(deal)
-doc["settings"].update(multiple=6.5, basis="post", interest=[0, 210, 180], illustrative=False,
-                       nwc_actual=round(analysis["summary"]["latest_nwc"], 3), nwc_peg=round(analysis["peg"]["value"], 3))
+doc = nd_db.load(deal)   # settings already carry CapCurve's figures (read live)
+doc["settings"].update(multiple=6.5, basis="post", interest=[0, 210, 180], illustrative=False)
 refs = {i["ref"] for i in doc["items"] if i["ref"] and i["ref"].lower() != "memo"}
 doc["scan"] = hidden_scan.scan(doc["tb"], refs, use_claude=False)
 nd_db.save(deal, doc)

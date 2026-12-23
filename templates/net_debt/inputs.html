@@ -31,8 +31,14 @@
         {% for n in range(3) %}<label>{{ title }}, {{ s.dates[n] }}<input name="{{ key }}_{{ n }}" value="{{ num(s[key][n]) }}"></label>{% endfor %}
       {% endfor %}
       <label>EV / EBITDA multiple<input name="multiple" value="{{ num(s.multiple) }}"></label>
-      <label>Actual NWC<input name="nwc_actual" value="{{ num(s.nwc_actual) }}"></label>
-      <label>NWC peg<input name="nwc_peg" value="{{ num(s.nwc_peg) }}"></label>
+      {% if s.nwc_available %}
+      <label style="grid-column:1/-1; flex-direction:row; align-items:center; gap:8px;">
+        <input type="checkbox" name="nwc_manual" value="1" {{ 'checked' if s.nwc_manual }} style="width:auto;"
+               onchange="document.querySelectorAll('.nwc-typed').forEach(function (i) { i.disabled = !this.checked }, this)">
+        Type my own NWC figures instead of reading them from the NWC Peg Analyzer</label>
+      {% endif %}
+      <label>Actual NWC{% if s.nwc_source == 'capcurve' %} (live from CapCurve){% endif %}<input class="nwc-typed" name="nwc_actual" value="{{ num(s.nwc_actual) }}" {{ 'disabled' if s.nwc_source == 'capcurve' }}></label>
+      <label>NWC peg{% if s.nwc_source == 'capcurve' %} (live from CapCurve){% endif %}<input class="nwc-typed" name="nwc_peg" value="{{ num(s.nwc_peg) }}" {{ 'disabled' if s.nwc_source == 'capcurve' }}></label>
       <label>EBITDA basis<select name="basis"><option value="pre">Pre-IFRS 16</option><option value="post" {{ 'selected' if s.basis == 'post' }}>Post-IFRS 16</option></select></label>
       <label>Completion mechanism<select name="mechanism">{% for key, title in mechanisms.items() %}<option value="{{ key }}" {{ 'selected' if s.mechanism == key }}>{{ title }}</option>{% endfor %}</select></label>
       <label>Daily value accrual (locked box)<input name="daily_accrual" value="{{ num(s.daily_accrual) }}"></label>

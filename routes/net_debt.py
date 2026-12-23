@@ -234,7 +234,9 @@ def save_settings(deal_id):
     try:
         for key in ("ebitda_post", "rent", "interest"):
             s[key] = [schedule.number(form.get(f"{key}_{n}")) for n in (0, 1, 2)]
-        for key in ("multiple", "nwc_actual", "nwc_peg", "daily_accrual", "days", "leakage"):
+        s["nwc_manual"] = bool(form.get("nwc_manual"))
+        typed_nwc = s["nwc_manual"] or not s.get("nwc_available")     # otherwise CapCurve supplies them
+        for key in ("multiple", "daily_accrual", "days", "leakage") + (("nwc_actual", "nwc_peg") if typed_nwc else ()):
             s[key] = schedule.number(form.get(key))
     except ValueError:
         return _fail(deal_id, "Amounts must be numbers.", "inputs_page")

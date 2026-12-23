@@ -26,6 +26,8 @@
     </div>
     <p class="page-subtitle" style="margin-bottom:0;"><strong>Basis: {{ peg_row.label }}.</strong> {{ p.why }}
       {% if sn.structural %}<span class="pill pill-amber">Structural seasonality</span>{% else %}<span class="pill pill-muted">No material seasonality</span>{% endif %}</p>
+    {% if has_net_debt %}<p class="page-subtitle" style="margin:12px 0 0;">The Net Debt module reads this peg and the latest NWC live, so the equity bridge always uses these figures.
+      <a href="{{ url_for('net_debt.bridge_page', deal_id=deal.id) }}">See the equity bridge</a>.</p>{% endif %}
     <div class="write-only" style="display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin-top:12px;">
       <form class="nd-form" method="post" action="{{ url_for('nwc.settings', deal_id=deal.id) }}">
         <label>Expected completion month
@@ -33,11 +35,6 @@
             {% for name in month_names %}<option value="{{ loop.index }}" {{ 'selected' if loop.index == p.completion_month }}>{{ name }}</option>{% endfor %}
           </select></label>
       </form>
-      {% if has_net_debt %}
-      <form method="post" action="{{ url_for('nwc.use_in_net_debt', deal_id=deal.id) }}">
-        <button class="btn btn-primary" type="submit">Use peg and latest NWC in Net Debt</button>
-      </form>
-      {% endif %}
     </div>
   </div>
 

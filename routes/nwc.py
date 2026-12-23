@@ -95,20 +95,6 @@ def redraft(deal_id):
     return redirect(url_for("nwc.dashboard", deal_id=deal_id))
 
 
-@nwc_bp.route("/use-in-net-debt", methods=["POST"])
-def use_in_net_debt(deal_id):
-    _deal(deal_id)
-    data = db.load(deal_id) or abort(404)
-    nd = nd_db.load(deal_id)
-    if not nd:
-        return _fail(deal_id, "This deal has no net debt schedule yet. Start one in the Net Debt module first.")
-    a = data["analysis"]
-    nd["settings"]["nwc_actual"] = round(a["summary"]["latest_nwc"], 3)
-    nd["settings"]["nwc_peg"] = round(a["peg"]["value"], 3)
-    nd_db.save(deal_id, nd)
-    return redirect(url_for("net_debt.bridge_page", deal_id=deal_id))
-
-
 @nwc_bp.route("/template.csv")
 def template(deal_id):
     _deal(deal_id)
